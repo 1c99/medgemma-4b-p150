@@ -1,0 +1,263 @@
+{
+ "started": "2026-12-10T17:05:44Z",
+ "health": {
+  "status": "ok",
+  "model": "medgemma-4b-p150",
+  "backend": "tt",
+  "profile": "fast",
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "device_id": 0,
+   "simulator": false,
+   "decode_trace": true
+  },
+  "error": null
+ },
+ "info": {
+  "model": "medgemma-4b-p150",
+  "task": "medical image and text question answering (image-text-to-text)",
+  "status": "ok",
+  "backend": "tt",
+  "profile": "fast",
+  "precision": {
+   "name": "fast",
+   "vision_weight_dtype": "bfloat8_b",
+   "vision_matmul": {
+    "fidelity": "HiFi4",
+    "fp32_acc": true,
+    "approx": false,
+    "packer_l1_acc": true
+   },
+   "vision_sdpa": {
+    "fidelity": "HiFi4",
+    "fp32_acc": true,
+    "approx": false,
+    "packer_l1_acc": false
+   },
+   "vision_layernorm": {
+    "fidelity": "HiFi4",
+    "fp32_acc": true,
+    "approx": false,
+    "packer_l1_acc": false
+   },
+   "decoder_tensors": [
+    [
+     "FF1_FF3",
+     "BFP8"
+    ],
+    [
+     "FF2",
+     "BFP8"
+    ],
+    [
+     "WQKV",
+     "BFP8"
+    ],
+    [
+     "WO",
+     "BFP8"
+    ],
+    [
+     "KV_CACHE",
+     "BFP8"
+    ]
+   ],
+   "decoder_ops": [
+    [
+     "LI_FF1_FF3",
+     "HIFI2_FP16"
+    ],
+    [
+     "LI_FF2",
+     "HIFI2_FP16"
+    ],
+    [
+     "LI_QKV_PREFILL",
+     "HIFI2"
+    ],
+    [
+     "LI_O_PREFILL",
+     "HIFI2"
+    ],
+    [
+     "SDPA_PREFILL",
+     "HIFI4_FP16"
+    ],
+    [
+     "LI_QKV_DECODE",
+     "HIFI2"
+    ],
+    [
+     "LI_O_DECODE",
+     "HIFI2"
+    ],
+    [
+     "SDPA_DECODE",
+     "HIFI2_NA"
+    ]
+   ],
+   "lm_head_dtype": "bfloat8_b",
+   "sdpa_prefill_max_chunk": null,
+   "sdpa_decode_k_chunk": null
+  },
+  "hardware": "Tenstorrent Blackhole p150 (single chip) via tt-nn",
+  "weights": {
+   "repo": "google/medgemma-4b-it",
+   "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  },
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "device_id": 0,
+   "simulator": false,
+   "decode_trace": true
+  },
+  "mesh_shape": "1x1",
+  "input": {
+   "prompt": "text",
+   "image": "at most one 8-bit PNG or JPEG, at most 40000000 pixels, resized to 896x896",
+   "max_new_tokens": 1024,
+   "max_seq_len": 4096,
+   "batch_size": 1,
+   "max_body_bytes": 33554432
+  },
+  "output": {
+   "text": "greedy decoding",
+   "stop_token_ids": [
+    1,
+    106
+   ]
+  },
+  "warmup_ms": null,
+  "boot_ms": 6357.988605002902,
+  "source": {
+   "repo": "<owner>/medgemma-4b-p150",
+   "license": "Apache-2.0"
+  }
+ },
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "google/medgemma-4b-it",
+    "object": "model",
+    "owned_by": "<owner>"
+   }
+  ]
+ },
+ "sample": "text_long",
+ "predict_status": 200,
+ "predict": {
+  "model": "medgemma-4b-p150",
+  "weights": "google/medgemma-4b-it@290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "backend": "tt",
+  "profile": "fast",
+  "text": "The four chambers of the human heart are",
+  "token_ids": [
+   818,
+   2390,
+   46599,
+   529,
+   506,
+   3246,
+   3710,
+   659
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 26,
+   "completion_tokens": 8,
+   "total_tokens": 34
+  },
+  "timing_ms": {
+   "preprocess": 2.598,
+   "generate": 916.666,
+   "postprocess": 0.076,
+   "model_total": 919.34,
+   "decode": 0.005,
+   "lock_wait": 0.001,
+   "model_call": 919.678,
+   "total": 919.704
+  }
+ },
+ "predict_rtt_ms": 926.9,
+ "request_file": "~/ports/medgemma-4b-p150/code/tt_medgemma/samples/text_long.request.json",
+ "reference_file": "~/ports/medgemma-4b-p150/code/tt_medgemma/samples/text_long.reference.json",
+ "reference_token_ids": [
+  818,
+  2390,
+  46599,
+  529,
+  506,
+  3246,
+  3710,
+  659
+ ],
+ "reference_metrics": {
+  "first_token_match": 1.0,
+  "prefix_tokens": 8,
+  "tokens": 8,
+  "reference_tokens": 8,
+  "all_tokens_match": true
+ },
+ "chat_status": 200,
+ "chat": {
+  "id": "chatcmpl-717becb21c764f6989b131c75d01c3a7",
+  "object": "chat.completion",
+  "created": 1796922355,
+  "model": "google/medgemma-4b-it",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The four chambers of the human heart are"
+    },
+    "finish_reason": "length"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26,
+   "completion_tokens": 8,
+   "total_tokens": 34
+  },
+  "backend": "tt",
+  "profile": "fast",
+  "timing_ms": {
+   "preprocess": 0.507,
+   "generate": 188.007,
+   "postprocess": 0.059,
+   "model_total": 188.573,
+   "decode": 0.017,
+   "lock_wait": 0.0,
+   "model_call": 188.59,
+   "total": 188.625
+  }
+ },
+ "bad_requests": [
+  {
+   "path": "/predict",
+   "status": 400,
+   "body": {
+    "detail": "image.data: not valid base64"
+   }
+  },
+  {
+   "path": "/v1/chat/completions",
+   "status": 400,
+   "body": {
+    "detail": "temperature: only 0 (greedy decoding) is supported"
+   }
+  }
+ ],
+ "result": "PASS",
+ "fails": [],
+ "line": "PASS medgemma-4b-p150 backend=tt profile=fast sample=text_long tokens=8 first_token_match=1.0 all_tokens_match=True text='The four chambers of the human heart are'"
+}

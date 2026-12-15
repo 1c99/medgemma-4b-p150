@@ -1,0 +1,5 @@
+[2026-12-11T02:06:46+09:00] PORT=20301 bash packaging/sim_server_smoke.sh accurate image 8 packaging/evidence/p150/wavefive-r7-9700x/image_path/srv_acc_image; python -c "import json,sys; sys.exit(json.load(open('packaging/evidence/p150/wavefive-r7-9700x/image_path/srv_acc_image.smoke.json'))['predict_status'] != 200)"
+PASS medgemma-4b-p150 backend=tt profile=accurate sample=vqa_rad_test_0000 tokens=4 first_token_match=1.0 all_tokens_match=False text='No.'
+server exit 143
+smoke exit 0
+[2026-12-11T02:06:58+09:00] exit 0

@@ -1,0 +1,5 @@
+[2026-12-11T02:07:11+09:00] SKIP_CHAT=1 PORT=20301 SMOKE_ARGS="--request eval/sim/image_path/golden_pixels/cxr_describe.request.json --reference code/tt_medgemma/samples/cxr_describe.reference.json" bash packaging/sim_server_smoke.sh fast cxr 8 packaging/evidence/p150/wavefive-r7-9700x/image_path/srv_fast_cxr_goldpix; python -c "import json,sys; sys.exit(json.load(open('packaging/evidence/p150/wavefive-r7-9700x/image_path/srv_fast_cxr_goldpix.smoke.json'))['predict_status'] != 200)"
+FAIL medgemma-4b-p150 backend=tt profile=fast sample=cxr_describe tokens=8 first_token_match=0.0 all_tokens_match=False text='This is a standard PA (Posterior': first_token_match 0.0 < 1.0
+server exit 143
+smoke exit 1
+[2026-12-11T02:07:23+09:00] exit 0

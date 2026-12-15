@@ -1,0 +1,28 @@
+[2026-12-11T16:18:25+09:00] timeout 1100 python -m pytest code/tt_medgemma/tests/test_pcc_device.py -m device -v -p no:cacheprovider --junitxml=packaging/evidence/p150/wavefive-r7-9700x/device_tests_pcc.xml
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.3, pluggy-1.7.0 -- ~/tt-metal/python_env/bin/python
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: ~/ports/medgemma-4b-p150
+configfile: pyproject.toml
+plugins: repeat-0.9.4, dash-2.15.0, benchmark-5.2.3, cov-7.0.0, github-actions-annotate-failures-0.3.0, split-0.11.0, timeout-2.4.0, anyio-4.16.0
+collecting ... collected 49 items / 43 deselected / 6 selected
+
+code/tt_medgemma/tests/test_pcc_device.py::test_live_vision_head[accurate] PASSED [ 16%]
+code/tt_medgemma/tests/test_pcc_device.py::test_live_vision_head[fast] PASSED [ 33%]
+code/tt_medgemma/tests/test_pcc_device.py::test_live_decoder_layer0_and_head[accurate] PASSED [ 50%]
+code/tt_medgemma/tests/test_pcc_device.py::test_live_decoder_layer0_and_head[fast] PASSED [ 66%]
+code/tt_medgemma/tests/test_pcc_device.py::test_live_perturbed_decoder_fails[accurate] PASSED [ 83%]
+code/tt_medgemma/tests/test_pcc_device.py::test_live_perturbed_decoder_fails[fast] PASSED [100%]
+
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: ~/ports/medgemma-4b-p150/packaging/evidence/p150/wavefive-r7-9700x/device_tests_pcc.xml -
+=========== 6 passed, 43 deselected, 2 warnings in 61.12s (0:01:01) ============
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+[2026-12-11T16:19:31+09:00] exit 0

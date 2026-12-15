@@ -1,0 +1,24 @@
+{
+ "model": "medgemma-4b-p150",
+ "weights": "google/medgemma-4b-it@290cda5eeccbee130f987c4ad74a59ae6f196408",
+ "backend": "cpu_fp32",
+ "profile": "fast",
+ "text": "No",
+ "token_ids": [
+  3771,
+  107,
+  106
+ ],
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 295,
+  "completion_tokens": 3,
+  "total_tokens": 298
+ },
+ "timing_ms": {
+  "preprocess": "...",
+  "generate": "...",
+  "postprocess": "...",
+  "model_total": "..."
+ }
+}

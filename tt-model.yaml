@@ -1,0 +1,225 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): MedGemma-4B-it (google/medgemma-4b-it) on one Blackhole p150.
+# The package's own FastAPI app (tt_medgemma.server.app) serves POST /predict and a non-streaming subset of
+# POST /v1/chat/completions under uvicorn (kind tt-dit-server).
+#
+# Run every tt-model command from this directory: source paths and extra_code roots resolve against the working
+# directory, and --out must point outside it.
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+#   tt-model package --container tt-model.yaml --out <build dir>          (needs amd64 + Docker)
+#   code/scripts/container_smoke.sh <build dir>/medgemma-4b-p150 [port] --profile <fast|accurate>   (needs a p150)
+#   HF_TOKEN=<from env> tt-model push <build dir>/medgemma-4b-p150 --publish
+schema: "5.1"
+
+repo: "1c99/medgemma-4b-p150"
+name: "medgemma-4b-p150"
+
+# A pointer to the gated upstream weights, never baked into the image. serve pre-downloads exactly these files at
+# this commit with the user's HF login (the account must have accepted the Health AI Developer Foundations terms).
+# The tokenizer and chat-template files are fetched with the weights: prompts are rendered by the processor of this
+# snapshot, and no template text ships in this package.
+weights:
+  repo: "google/medgemma-4b-it"
+  revision: "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  allow_patterns: ["config.json", "generation_config.json", "model-*.safetensors", "model.safetensors.index.json",
+                   "preprocessor_config.json", "processor_config.json", "special_tokens_map.json", "tokenizer.json",
+                   "tokenizer_config.json", "added_tokens.json", "chat_template.jinja"]
+
+kind: tt-dit-server        # the package's own FastAPI app under uvicorn (no vLLM)
+arch: blackhole
+
+source:
+  tt_metal:
+    repo: "https://github.com/tenstorrent/tt-metal.git"
+    ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"     # v0.81.0-rc1
+  # The tt-metal models/ code the port imports (grep -rhoE '(from|import) +models\.[a-zA-Z0-9_.]+' code).
+  # Patches 0001 and 0002 are applied in-process to copies of nine of these files (tt_medgemma.tt.overlay); the
+  # image's tree stays unpatched, and the overlay checks each file against the pre-image blob its patch records.
+  code:
+    - models/common
+    - models/tt_transformers
+    - models/demos/multimodal/gemma3
+  # The port. Shipped file allowlist: code/tt_medgemma (API, server, host, fp32 CPU reference, TTNN backend, the
+  # two patches, samples, tests) and code/scripts, plus code/PYTHON.md. Nothing from refs/, eval/ or the bring-up
+  # notes ships; no weights, gated files or chat template are in code/.
+  extra_code:
+    - root: code
+      paths:
+        - tt_medgemma
+        - scripts
+        - PYTHON.md
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_medgemma.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the auto-pinned torch. numpy stays < 2
+  # (ttnn); transformers is the version tt-metal 18b718f8 pins.
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+    - "transformers==5.12.1"
+    - jinja2
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "290cda5eeccbee130f987c4ad74a59ae6f196408"   # the app reads TT_MODEL_WEIGHTS_REVISION first
+    TT_METAL_VISIBLE_DEVICES: "0"
+    MEDGEMMA_BACKEND: "tt"
+    # Code defaults, pinned (verify: below asserts each one)
+    MEDGEMMA_WARMUP: "text"
+    MEDGEMMA_MAX_BODY_MB: "32"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat8_b weights, LM head and KV cache (one prefill, then KV-cache decode per token); vision matmuls at HiFi4 and decoder matmuls at HiFi2, with fp32 accumulation (decoder MLP fp16); vision LayerNorm accumulated in fp32"
+    env:
+      MEDGEMMA_PROFILE: fast
+  - name: accurate
+    description: "bf16 weights and KV cache (one prefill, then KV-cache decode per token); HiFi4 matmuls and prefill attention with fp32 accumulation, decode attention at HiFi2 without accumulation (gemma3 requires it on one device); vision LayerNorm accumulated in fp32"
+    env:
+      MEDGEMMA_PROFILE: accurate
+default_profile: fast
+
+# Build-time assertions, run inside the finished image without a device or weights.
+verify:
+  - "import tt_medgemma.server.app as a; assert a.app"
+  - "from tt_medgemma.server.app import parse_mesh_shape as p; assert p('1x1') == p('(1, 1)') == p('1,1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, huggingface_hub, safetensors, transformers, jinja2, PIL, fastapi, uvicorn"
+  - "from transformers import AutoProcessor, Gemma3ForConditionalGeneration"
+  - "from tt_medgemma.api import MedGemma; assert MedGemma.DEFAULT_REVISION == '290cda5eeccbee130f987c4ad74a59ae6f196408'"
+  - "from tt_medgemma.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+  - "from tt_medgemma.api import MedGemma; from tt_medgemma.server.app import config_from_env as c; assert MedGemma.DEFAULT_WARMUP == 'text' and c({})['max_body_bytes'] == 32 << 20"
+  - "from tt_medgemma.tt.overlay import patch_files; assert [p.name[:4] for p in patch_files()] == ['0001', '0002']"
+  - "from pathlib import Path; from tt_medgemma.tt.overlay import check_pre_images; check_pre_images(Path('/opt/tt-metal'))"
+  - "import shutil; assert shutil.which('git') or shutil.which('patch'), 'the patch overlay needs git or patch'"
+  - "import ttnn; assert hasattr(ttnn, 'open_mesh_device') and hasattr(ttnn, 'DispatchCoreConfig')"
+
+card:
+  # The published README.md is generated from this block (render_model_card). Every number in performance and
+  # limitations is listed with its source file in packaging/CARD_SOURCES.md (packaging/card_numbers.py).
+  attribution: >-
+    Derived from [google/medgemma-4b-it](https://huggingface.co/google/medgemma-4b-it) by Google, unmodified
+    weights. Paper: [arXiv:2507.05201](https://arxiv.org/abs/2507.05201) (MedGemma Technical Report). See the
+    original model card for training and evaluation details.
+  description: >-
+    MedGemma 4B instruction-tuned (`google/medgemma-4b-it`, 4.3B parameters), a Gemma 3 vision-language model: a
+    SigLIP image encoder (27 blocks on an 896 x 896 image, 256 image tokens) with a linear projector into a 34-layer
+    Gemma 3 decoder (hidden size 2560, grouped-query attention, 262k-token vocabulary). One request goes in: a text
+    prompt, an optional system prompt and at most one medical image (for example a chest X-ray, a dermatology,
+    pathology or fundus photo). Out comes the greedy text answer, through `POST /predict` or a non-streaming subset
+    of `POST /v1/chat/completions`. Prompts are rendered by the processor and chat template of the pinned weights.
+  intended_use: >-
+    Research on medical image and text question answering with MedGemma on Tenstorrent hardware: prototyping,
+    offline evaluation against the fp32 CPU reference of the same weights, and engineering work on the port.
+  prerequisites: |
+    - A Hugging Face login (`hf auth login`) on an account that accepted the google/medgemma-4b-it terms
+    - For MedGemma-1.5-4B, the same account must also have accepted the google/medgemma-1.5-4b-it terms
+  quickstart: |
+    Send the VQA-RAD sample image shipped in this repo with its question to `/predict` on the serving port (20000 by default):
+
+    ```bash
+    curl -sLO https://huggingface.co/1c99/medgemma-4b-p150/resolve/main/code/tt_medgemma/samples/vqa_rad_test_0000.png
+    printf '{"system": "You are an expert radiologist.", "prompt": "is there evidence of an aortic aneurysm?\\nAnswer with a single word or short phrase.", "image": {"data": "%s"}, "max_new_tokens": 8}' \
+      "$(base64 -w0 vqa_rad_test_0000.png)" > req.json
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json
+    ```
+
+    `code/tt_medgemma/server/client.py` in this repo (standard library only) builds the same request from any PNG or
+    JPEG and prompt, for `/predict` or `/v1/chat/completions`.
+  usage: |
+    `POST /predict` takes one prompt with an optional image and returns the greedy answer. `GET /health` and
+    `GET /info` report the server, backend, profile and device state; `GET /v1/models` lists the weights repo.
+
+    | request field | meaning |
+    | --- | --- |
+    | `prompt` | the user's text (required) |
+    | `image` (optional) | `{"data": "<base64 PNG or JPEG>"}`; at most one image, 8 bits per channel (a 16-bit image is a 400), at most 40 MP, resized to 896 x 896 |
+    | `system` (optional) | system prompt, for example `You are an expert radiologist.` |
+    | `max_new_tokens` (optional) | 1 to 1024, default 64; prompt plus generated tokens at most 4096 |
+
+    Unknown fields are a 422. Response for the sample request above from the fp32 CPU reference backend of this
+    package (`MEDGEMMA_BACKEND=cpu_fp32`); the served image runs the tt backend, reports `"backend": "tt"` and returns
+    the same fields:
+
+    ```json
+    {"model": "medgemma-4b-p150", "weights": "google/medgemma-4b-it@290cda5eeccbee130f987c4ad74a59ae6f196408",
+     "backend": "cpu_fp32", "profile": "fast", "text": "No", "token_ids": [3771, 107, 106], "finish_reason": "stop",
+     "usage": {"prompt_tokens": 295, "completion_tokens": 3, "total_tokens": 298},
+     "timing_ms": {"preprocess": "...", "generate": "...", "postprocess": "...", "model_total": "...", "decode": "...", "lock_wait": "...", "model_call": "...", "total": "..."}}
+    ```
+
+    - `text` is the decoded answer without special tokens; `token_ids` are the generated ids, the stop token
+      included; `finish_reason` is `stop` (a stop token was generated) or `length` (`max_new_tokens` reached).
+    - `timing_ms`: `decode` is request parsing and image decoding, `lock_wait` the time queued behind other requests
+      for the chip, `model_call` the model, `total` the whole request, in milliseconds.
+
+    `POST /v1/chat/completions` accepts this subset of the OpenAI chat API, non-streaming:
+
+    - `model` (ignored), `messages` with roles `system`, `user` and `assistant`, `max_tokens`, and `temperature`
+      (0 only: decoding is greedy).
+    - Content is a string, or a list of `{"type": "text", "text": ...}` and
+      `{"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}` parts; remote image URLs are refused.
+    - Any other field (`stream`, `n`, `tools`, sampling parameters) is a 400. The response is a `chat.completion` with
+      `choices[0].message.content`, `finish_reason`, `usage` and `timing_ms`.
+
+    Errors: 400 for bad input (an image that is not an 8-bit PNG or JPEG or is over 40 MP, more than one image, a
+    prompt that is too long, an unsupported chat field, chat turns out of order), 413 for a body over
+    `MEDGEMMA_MAX_BODY_MB`, 422 for a `/predict` schema error, 503 while the model starts, 500 for an inference failure with
+    its detail. A Python API with the same outputs (`tt_medgemma.MedGemma`) is described in
+    [`code/PYTHON.md`](code/PYTHON.md).
+
+    `MEDGEMMA_MODEL=medgemma-1.5-4b-it` selects MedGemma-1.5-4B (`google/medgemma-1.5-4b-it` at
+    `91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b`) for the server, the Python API and every script, with the same request
+    and response fields. Set `TT_WEIGHTS_REVISION` to that commit as well: the serving environment pins MedGemma-4B's
+    revision, and the image pre-downloads only MedGemma-4B's weights, so MedGemma-1.5-4B's are fetched at startup with
+    the HF login. MedGemma-1.5-4B ran on the p150 from the source tree; it was not run inside the image.
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Vision tower and projector, one image (p50, N=10): 270.1 ms (`fast`), 271.9 ms (`accurate`)
+    - Prefill, 295-token image prompt (p50, N=10): 66.2 ms (`fast`), 85.5 ms (`accurate`)
+    - Decode, one token, traced (p50, N=96): 20.0 ms (`fast`), 29.8 ms (`accurate`)
+    - Time to first token, Python `model(...)`, image prompt (p50, N=10): 355.5 ms (`fast`), 375.7 ms (`accurate`)
+    - Served `POST /predict`, chest X-ray, 8 new tokens, client wall (p50, N=10): 561.7 ms (`fast`), 650.7 ms (`accurate`)
+    - MedGemma-1.5-4B decode, one token, traced (p50, N=96): 19.9 ms (`fast`), 29.6 ms (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. Do not use its outputs as a MedGemma accuracy benchmark.
+    - Batch 1 on one chip, one request at a time. At most one image per request; prompt plus generated tokens at most 4096. Greedy decoding only: no sampling, no streaming, no tool calling.
+    - The weights are gated: accept the Health AI Developer Foundations terms on Hugging Face before the first run.
+    - On the pinned tt-metal a p150a does not open with Ethernet dispatch; set `TT_DISPATCH_CORE_TYPE=worker`. The first start on a chip converts the weights into the tt weight cache before it serves.
+    - MedGemma-1.5-4B runs on 2D images only; its 3D CT input is out of scope.
+    - Prompts longer than 512 tokens have little device evidence. No prompt padded to 1024 or 4096 rows ran on the device.
+  licensing: |
+    - Weights: [google/medgemma-4b-it](https://huggingface.co/google/medgemma-4b-it) at commit `290cda5eeccbee130f987c4ad74a59ae6f196408`, under the [Health AI Developer Foundations Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms), gated. Downloaded at serve time with your Hugging Face login, not redistributed here. Using or serving the model is subject to those terms and their use restrictions.
+    - Weights, MedGemma-1.5-4B (selected with `MEDGEMMA_MODEL=medgemma-1.5-4b-it`): [google/medgemma-1.5-4b-it](https://huggingface.co/google/medgemma-1.5-4b-it) at commit `91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b`, under the same [Health AI Developer Foundations Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms), gated. Downloaded with your Hugging Face login, not redistributed here, and subject to those terms.
+    - Upstream code: the MedQA prompt template and answer-parsing patterns in `code/tt_medgemma/host/` come from [Google-Health/medgemma](https://github.com/Google-Health/medgemma) `notebooks/evaluate_on_medqa.ipynb` (Apache-2.0). The tt-metal model code (`models/tt_transformers`, `models/demos/multimodal/gemma3`) is used from tt-metal.
+    - Port and serving code (`code/`) and the tt-metal patches in `patches/`: Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified; the two patches in `patches/` are applied in-process at run time.
+    - Samples: `code/tt_medgemma/samples/vqa_rad_test_0000.png` is VQA-RAD test row 0 (`flaviagiammarino/vqa-rad`, CC0-1.0); `vqa_rad_test_0000.request.json` carries that row's question (CC0-1.0); `chest_xray_pa_3-8-2010.png` is from Wikimedia Commons (CC0); `text_question.request.json` was written for this package (Apache-2.0); the `*.medgemma-1.5-4b-it.reference.json` files are outputs of the fp32 CPU reference of MedGemma-1.5-4B (`google/medgemma-1.5-4b-it`), the `*.standin-tiny.reference.json` files outputs of a random-weight stand-in, and the other `*.reference.json` files outputs of the fp32 CPU reference of MedGemma-4B.
+    - Media: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+  license:
+    id: other
+    name: Health AI Developer Foundations Terms of Use
+    link: https://developers.google.com/health-ai-developer-foundations/terms
+  pipeline_tag: "image-text-to-text"
+  base_model:
+    - "google/medgemma-4b-it"
+    - "google/medgemma-1.5-4b-it"

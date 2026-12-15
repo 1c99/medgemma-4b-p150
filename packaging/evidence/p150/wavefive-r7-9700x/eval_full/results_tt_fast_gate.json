@@ -1,0 +1,2864 @@
+{
+ "model": "google/medgemma-4b-it@290cda5e",
+ "repo": "google/medgemma-4b-it",
+ "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+ "standin": false,
+ "backend": "tt_fast",
+ "torch": "2.11.0+cpu",
+ "threads": 8,
+ "command": "~/ports/medgemma-4b-p150/code/scripts/eval.py --backend tt --tt-profile fast --split gate --tasks medqa,vqa_rad --limit 100 --out ~/mg_n100_tmp_fast/test_split_answer_agreement_ga0/tt.json",
+ "split_seed": 20261021,
+ "load_s": 3.634938350001903,
+ "splits": {
+  "gate": {
+   "medqa": {
+    "metrics": {
+     "accuracy": 0.45,
+     "n": 100,
+     "mode": "letter",
+     "unparsed": 0
+    },
+    "wall_s": 51.03124888599996,
+    "items": [
+     {
+      "row": 310,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.6172491959987383,
+      "letter_logits": [
+       36.0,
+       28.25,
+       24.0,
+       22.25
+      ]
+     },
+     {
+      "row": 328,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 1.9949546129973896,
+      "letter_logits": [
+       39.0,
+       32.0,
+       25.5,
+       30.0
+      ]
+     },
+     {
+      "row": 442,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4884837970021181,
+      "letter_logits": [
+       29.0,
+       30.25,
+       39.5,
+       28.0
+      ]
+     },
+     {
+      "row": 1172,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.499399951997475,
+      "letter_logits": [
+       28.25,
+       30.0,
+       27.75,
+       39.0
+      ]
+     },
+     {
+      "row": 383,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.4990725610005029,
+      "letter_logits": [
+       37.0,
+       29.5,
+       29.5,
+       27.75
+      ]
+     },
+     {
+      "row": 564,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.49359064400050556,
+      "letter_logits": [
+       37.0,
+       33.5,
+       27.0,
+       24.0
+      ]
+     },
+     {
+      "row": 22,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.49774872100169887,
+      "letter_logits": [
+       27.0,
+       25.5,
+       37.0,
+       29.0
+      ]
+     },
+     {
+      "row": 218,
+      "gold": "D",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.4945717880000302,
+      "letter_logits": [
+       35.0,
+       28.5,
+       26.0,
+       32.5
+      ]
+     },
+     {
+      "row": 529,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.49552263599980506,
+      "letter_logits": [
+       25.0,
+       40.5,
+       24.75,
+       24.5
+      ]
+     },
+     {
+      "row": 526,
+      "gold": "C",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.49205146999884164,
+      "letter_logits": [
+       39.5,
+       34.0,
+       33.5,
+       30.0
+      ]
+     },
+     {
+      "row": 812,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.4967815019990667,
+      "letter_logits": [
+       29.0,
+       28.5,
+       33.0,
+       40.0
+      ]
+     },
+     {
+      "row": 1039,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.4934878749991185,
+      "letter_logits": [
+       30.0,
+       36.0,
+       22.75,
+       23.0
+      ]
+     },
+     {
+      "row": 1211,
+      "gold": "C",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.4924229199968977,
+      "letter_logits": [
+       39.5,
+       29.0,
+       29.0,
+       25.75
+      ]
+     },
+     {
+      "row": 340,
+      "gold": "D",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.5020562120007526,
+      "letter_logits": [
+       33.5,
+       30.5,
+       26.0,
+       22.5
+      ]
+     },
+     {
+      "row": 169,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4925948210002389,
+      "letter_logits": [
+       27.0,
+       28.0,
+       34.5,
+       24.5
+      ]
+     },
+     {
+      "row": 349,
+      "gold": "B",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.5010137610006495,
+      "letter_logits": [
+       36.5,
+       38.5,
+       39.5,
+       29.5
+      ]
+     },
+     {
+      "row": 420,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.49144394799805013,
+      "letter_logits": [
+       38.5,
+       36.5,
+       31.5,
+       29.5
+      ]
+     },
+     {
+      "row": 336,
+      "gold": "A",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.0697587390022818,
+      "letter_logits": [
+       35.0,
+       38.5,
+       28.5,
+       28.0
+      ]
+     },
+     {
+      "row": 741,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.5012342419977358,
+      "letter_logits": [
+       38.0,
+       28.25,
+       25.0,
+       26.5
+      ]
+     },
+     {
+      "row": 970,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4990653120003117,
+      "letter_logits": [
+       29.5,
+       28.0,
+       36.0,
+       27.0
+      ]
+     },
+     {
+      "row": 149,
+      "gold": "D",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.5090256259973103,
+      "letter_logits": [
+       34.5,
+       27.25,
+       36.5,
+       28.25
+      ]
+     },
+     {
+      "row": 1254,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.49405876400123816,
+      "letter_logits": [
+       27.0,
+       39.5,
+       27.5,
+       25.5
+      ]
+     },
+     {
+      "row": 495,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.4922979930015572,
+      "letter_logits": [
+       32.5,
+       31.0,
+       29.5,
+       40.0
+      ]
+     },
+     {
+      "row": 211,
+      "gold": "B",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5508542759998818,
+      "letter_logits": [
+       32.0,
+       31.0,
+       28.0,
+       40.0
+      ]
+     },
+     {
+      "row": 1143,
+      "gold": "C",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.49952612899869564,
+      "letter_logits": [
+       32.5,
+       40.0,
+       33.0,
+       31.0
+      ]
+     },
+     {
+      "row": 1205,
+      "gold": "D",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.068611842001701,
+      "letter_logits": [
+       28.0,
+       25.75,
+       36.5,
+       26.25
+      ]
+     },
+     {
+      "row": 1103,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4983366720007325,
+      "letter_logits": [
+       26.0,
+       24.5,
+       34.5,
+       23.75
+      ]
+     },
+     {
+      "row": 43,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.495436762997997,
+      "letter_logits": [
+       33.0,
+       24.5,
+       24.5,
+       25.0
+      ]
+     },
+     {
+      "row": 765,
+      "gold": "C",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.490071969001292,
+      "letter_logits": [
+       35.0,
+       27.75,
+       24.5,
+       21.75
+      ]
+     },
+     {
+      "row": 436,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4924652410009003,
+      "letter_logits": [
+       29.0,
+       27.0,
+       36.5,
+       25.75
+      ]
+     },
+     {
+      "row": 1158,
+      "gold": "D",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.49943163900024956,
+      "letter_logits": [
+       27.0,
+       33.5,
+       26.5,
+       25.0
+      ]
+     },
+     {
+      "row": 184,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5014066199983063,
+      "letter_logits": [
+       32.5,
+       28.5,
+       26.5,
+       38.0
+      ]
+     },
+     {
+      "row": 469,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.49928122400160646,
+      "letter_logits": [
+       27.75,
+       28.0,
+       25.5,
+       36.5
+      ]
+     },
+     {
+      "row": 410,
+      "gold": "C",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.49311736099843984,
+      "letter_logits": [
+       25.5,
+       35.5,
+       25.25,
+       25.0
+      ]
+     },
+     {
+      "row": 846,
+      "gold": "C",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5002088689980155,
+      "letter_logits": [
+       30.5,
+       33.0,
+       33.5,
+       39.5
+      ]
+     },
+     {
+      "row": 949,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.4940456560034363,
+      "letter_logits": [
+       42.5,
+       31.25,
+       30.5,
+       28.0
+      ]
+     },
+     {
+      "row": 505,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.5055785559998185,
+      "letter_logits": [
+       27.75,
+       35.0,
+       24.5,
+       23.0
+      ]
+     },
+     {
+      "row": 703,
+      "gold": "D",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.503578338000807,
+      "letter_logits": [
+       26.5,
+       26.5,
+       37.0,
+       35.0
+      ]
+     },
+     {
+      "row": 1201,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.49147952900239034,
+      "letter_logits": [
+       26.0,
+       27.5,
+       36.5,
+       26.25
+      ]
+     },
+     {
+      "row": 948,
+      "gold": "C",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.5020017710012326,
+      "letter_logits": [
+       26.5,
+       36.5,
+       31.5,
+       25.0
+      ]
+     },
+     {
+      "row": 569,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.49924785400071414,
+      "letter_logits": [
+       24.0,
+       36.5,
+       25.0,
+       27.0
+      ]
+     },
+     {
+      "row": 269,
+      "gold": "C",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.491380935000052,
+      "letter_logits": [
+       33.0,
+       22.75,
+       25.5,
+       22.5
+      ]
+     },
+     {
+      "row": 1055,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4900941160012735,
+      "letter_logits": [
+       30.5,
+       25.25,
+       33.0,
+       23.25
+      ]
+     },
+     {
+      "row": 491,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.498269526000513,
+      "letter_logits": [
+       38.0,
+       27.25,
+       31.0,
+       29.5
+      ]
+     },
+     {
+      "row": 904,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.4904850399980205,
+      "letter_logits": [
+       33.5,
+       37.0,
+       24.5,
+       25.5
+      ]
+     },
+     {
+      "row": 364,
+      "gold": "A",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.49210427399884793,
+      "letter_logits": [
+       28.5,
+       24.25,
+       34.0,
+       25.25
+      ]
+     },
+     {
+      "row": 585,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.4975696119981876,
+      "letter_logits": [
+       26.5,
+       26.5,
+       27.25,
+       36.5
+      ]
+     },
+     {
+      "row": 849,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.49389335999876494,
+      "letter_logits": [
+       33.0,
+       33.0,
+       29.0,
+       39.5
+      ]
+     },
+     {
+      "row": 1034,
+      "gold": "B",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.48760057800245704,
+      "letter_logits": [
+       28.0,
+       25.25,
+       34.5,
+       24.5
+      ]
+     },
+     {
+      "row": 2,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.5022864210004627,
+      "letter_logits": [
+       24.75,
+       36.0,
+       24.5,
+       25.5
+      ]
+     },
+     {
+      "row": 1109,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 4.89721981600087,
+      "letter_logits": [
+       39.5,
+       30.0,
+       28.5,
+       27.5
+      ]
+     },
+     {
+      "row": 817,
+      "gold": "C",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.48814894600218395,
+      "letter_logits": [
+       37.0,
+       34.5,
+       34.5,
+       38.0
+      ]
+     },
+     {
+      "row": 826,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.5001034349988913,
+      "letter_logits": [
+       27.5,
+       38.0,
+       34.5,
+       25.0
+      ]
+     },
+     {
+      "row": 98,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.4958486079995055,
+      "letter_logits": [
+       24.25,
+       34.5,
+       22.0,
+       22.0
+      ]
+     },
+     {
+      "row": 576,
+      "gold": "D",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.4997662140012835,
+      "letter_logits": [
+       26.0,
+       25.5,
+       36.0,
+       35.0
+      ]
+     },
+     {
+      "row": 822,
+      "gold": "C",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.500478000001749,
+      "letter_logits": [
+       30.25,
+       35.5,
+       29.25,
+       39.5
+      ]
+     },
+     {
+      "row": 854,
+      "gold": "B",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.49829184400005033,
+      "letter_logits": [
+       34.0,
+       34.5,
+       39.0,
+       28.5
+      ]
+     },
+     {
+      "row": 183,
+      "gold": "D",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.49718942799881916,
+      "letter_logits": [
+       28.5,
+       35.5,
+       27.5,
+       28.5
+      ]
+     },
+     {
+      "row": 343,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.49195833900012076,
+      "letter_logits": [
+       34.5,
+       33.5,
+       32.0,
+       25.0
+      ]
+     },
+     {
+      "row": 1255,
+      "gold": "A",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.5045771849981975,
+      "letter_logits": [
+       30.0,
+       32.5,
+       24.75,
+       27.5
+      ]
+     },
+     {
+      "row": 431,
+      "gold": "B",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5008448930020677,
+      "letter_logits": [
+       27.5,
+       27.0,
+       24.25,
+       37.5
+      ]
+     },
+     {
+      "row": 966,
+      "gold": "B",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5051557959995989,
+      "letter_logits": [
+       26.0,
+       29.0,
+       25.75,
+       36.0
+      ]
+     },
+     {
+      "row": 16,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.49911137399976724,
+      "letter_logits": [
+       30.0,
+       31.5,
+       36.0,
+       46.5
+      ]
+     },
+     {
+      "row": 512,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.062381935997109395,
+      "letter_logits": [
+       37.0,
+       32.0,
+       26.0,
+       24.5
+      ]
+     },
+     {
+      "row": 90,
+      "gold": "D",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.5007316989976971,
+      "letter_logits": [
+       27.75,
+       34.5,
+       25.0,
+       30.0
+      ]
+     },
+     {
+      "row": 806,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.4946834280017356,
+      "letter_logits": [
+       42.5,
+       29.0,
+       27.0,
+       25.25
+      ]
+     },
+     {
+      "row": 829,
+      "gold": "D",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.5015947159990901,
+      "letter_logits": [
+       35.5,
+       26.5,
+       32.5,
+       32.0
+      ]
+     },
+     {
+      "row": 954,
+      "gold": "B",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5052113460005785,
+      "letter_logits": [
+       34.0,
+       35.0,
+       35.0,
+       38.0
+      ]
+     },
+     {
+      "row": 679,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.2788039619990741,
+      "letter_logits": [
+       38.0,
+       30.5,
+       37.5,
+       31.25
+      ]
+     },
+     {
+      "row": 857,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.0597142549995624,
+      "letter_logits": [
+       29.0,
+       28.5,
+       42.0,
+       27.5
+      ]
+     },
+     {
+      "row": 262,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.499232629998005,
+      "letter_logits": [
+       32.5,
+       30.0,
+       30.5,
+       38.5
+      ]
+     },
+     {
+      "row": 1150,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.06908418500097468,
+      "letter_logits": [
+       36.5,
+       28.75,
+       25.5,
+       24.0
+      ]
+     },
+     {
+      "row": 543,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.501509811001597,
+      "letter_logits": [
+       29.0,
+       25.75,
+       39.0,
+       25.0
+      ]
+     },
+     {
+      "row": 1202,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.49768149000010453,
+      "letter_logits": [
+       34.0,
+       29.0,
+       31.0,
+       37.5
+      ]
+     },
+     {
+      "row": 41,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.5070441060015582,
+      "letter_logits": [
+       28.5,
+       25.75,
+       38.5,
+       26.0
+      ]
+     },
+     {
+      "row": 170,
+      "gold": "C",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.49106997899798444,
+      "letter_logits": [
+       31.75,
+       26.5,
+       26.5,
+       35.0
+      ]
+     },
+     {
+      "row": 81,
+      "gold": "A",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.4971523759995762,
+      "letter_logits": [
+       30.5,
+       27.0,
+       36.0,
+       30.25
+      ]
+     },
+     {
+      "row": 814,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.06091356800243375,
+      "letter_logits": [
+       28.0,
+       28.5,
+       25.75,
+       38.5
+      ]
+     },
+     {
+      "row": 867,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.5012868150006398,
+      "letter_logits": [
+       29.25,
+       29.0,
+       27.25,
+       36.0
+      ]
+     },
+     {
+      "row": 79,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.5032034659998317,
+      "letter_logits": [
+       26.0,
+       24.75,
+       35.0,
+       26.0
+      ]
+     },
+     {
+      "row": 1130,
+      "gold": "A",
+      "pred": "A",
+      "correct": 1.0,
+      "s": 0.4927011569998285,
+      "letter_logits": [
+       39.5,
+       29.5,
+       28.0,
+       26.5
+      ]
+     },
+     {
+      "row": 716,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.06132158699983847,
+      "letter_logits": [
+       32.0,
+       26.75,
+       36.0,
+       31.0
+      ]
+     },
+     {
+      "row": 500,
+      "gold": "B",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.4928879250001046,
+      "letter_logits": [
+       34.0,
+       30.5,
+       27.5,
+       42.0
+      ]
+     },
+     {
+      "row": 185,
+      "gold": "D",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.503658109002572,
+      "letter_logits": [
+       35.5,
+       26.5,
+       26.0,
+       27.5
+      ]
+     },
+     {
+      "row": 916,
+      "gold": "A",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.06904182200014475,
+      "letter_logits": [
+       27.0,
+       25.25,
+       35.5,
+       23.75
+      ]
+     },
+     {
+      "row": 1189,
+      "gold": "C",
+      "pred": "C",
+      "correct": 1.0,
+      "s": 0.4934375150005508,
+      "letter_logits": [
+       28.0,
+       25.5,
+       40.5,
+       26.5
+      ]
+     },
+     {
+      "row": 783,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.5014393929996004,
+      "letter_logits": [
+       39.0,
+       31.5,
+       29.0,
+       32.0
+      ]
+     },
+     {
+      "row": 548,
+      "gold": "D",
+      "pred": "D",
+      "correct": 1.0,
+      "s": 0.0718860590022814,
+      "letter_logits": [
+       33.0,
+       29.0,
+       28.5,
+       37.0
+      ]
+     },
+     {
+      "row": 819,
+      "gold": "D",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.49213995200261706,
+      "letter_logits": [
+       29.0,
+       30.25,
+       36.0,
+       29.0
+      ]
+     },
+     {
+      "row": 230,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.4932314609977766,
+      "letter_logits": [
+       25.0,
+       39.5,
+       24.75,
+       25.5
+      ]
+     },
+     {
+      "row": 362,
+      "gold": "D",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.49443945200255257,
+      "letter_logits": [
+       36.0,
+       30.0,
+       27.0,
+       27.75
+      ]
+     },
+     {
+      "row": 962,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.5005461559994728,
+      "letter_logits": [
+       29.5,
+       38.0,
+       26.25,
+       25.5
+      ]
+     },
+     {
+      "row": 577,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.5006384760017681,
+      "letter_logits": [
+       39.0,
+       26.25,
+       26.0,
+       26.0
+      ]
+     },
+     {
+      "row": 731,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.061073281001881696,
+      "letter_logits": [
+       25.25,
+       34.5,
+       28.5,
+       25.0
+      ]
+     },
+     {
+      "row": 942,
+      "gold": "A",
+      "pred": "C",
+      "correct": 0.0,
+      "s": 0.5021994929993525,
+      "letter_logits": [
+       28.5,
+       27.25,
+       39.0,
+       27.25
+      ]
+     },
+     {
+      "row": 558,
+      "gold": "B",
+      "pred": "B",
+      "correct": 1.0,
+      "s": 0.5019889350005542,
+      "letter_logits": [
+       24.0,
+       37.0,
+       23.5,
+       24.5
+      ]
+     },
+     {
+      "row": 593,
+      "gold": "C",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.24309755799913546,
+      "letter_logits": [
+       44.0,
+       35.0,
+       33.5,
+       31.0
+      ]
+     },
+     {
+      "row": 554,
+      "gold": "A",
+      "pred": "B",
+      "correct": 0.0,
+      "s": 0.5018491570008337,
+      "letter_logits": [
+       28.75,
+       40.0,
+       25.75,
+       25.5
+      ]
+     },
+     {
+      "row": 12,
+      "gold": "B",
+      "pred": "A",
+      "correct": 0.0,
+      "s": 0.4944589349979651,
+      "letter_logits": [
+       36.5,
+       34.5,
+       27.0,
+       25.5
+      ]
+     },
+     {
+      "row": 238,
+      "gold": "A",
+      "pred": "D",
+      "correct": 0.0,
+      "s": 0.493116915000428,
+      "letter_logits": [
+       38.0,
+       37.5,
+       33.5,
+       43.0
+      ]
+     }
+    ]
+   },
+   "vqa_rad": {
+    "metrics": {
+     "closed_accuracy": 0.7142857142857143,
+     "n_closed": 49,
+     "open_exact_match": 0.23529411764705882,
+     "open_token_f1": 0.3298786181139122,
+     "n_open": 51
+    },
+    "wall_s": 51.29188289100057,
+    "items": [
+     {
+      "row": 96,
+      "question": "which side of the diaphragm is elevated?",
+      "gold": "right",
+      "pred": "Right",
+      "token_ids": [
+       7225,
+       107,
+       106
+      ],
+      "s": 7.902024728002289,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 67,
+      "question": "what organ system is the pathology?",
+      "gold": "pulmonary/lymphatic",
+      "pred": "Pulmonary",
+      "token_ids": [
+       87383,
+       33523,
+       107,
+       106
+      ],
+      "s": 0.8740631610016862,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 284,
+      "question": "is this image abnormal?",
+      "gold": "yes",
+      "pred": "Abnormal",
+      "token_ids": [
+       4619,
+       7382,
+       107,
+       106
+      ],
+      "s": 0.8678461150011572,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 50,
+      "question": "where is the tip of the port-a-cath catheter located?",
+      "gold": "mid left subclavian vein",
+      "pred": "Left subclavian vein",
+      "token_ids": [
+       9057,
+       185001,
+       45691,
+       38281,
+       107,
+       106
+      ],
+      "s": 0.9110444069992809,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.8571428571428571
+     },
+     {
+      "row": 135,
+      "question": "is the cardiac silhouette within normal size limits?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.8473576249998587,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 286,
+      "question": "what is on the anterior wall of the right chest?",
+      "gold": "mediport",
+      "pred": "Right lung",
+      "token_ids": [
+       7225,
+       17195,
+       107,
+       106
+      ],
+      "s": 0.8758016709980438,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 429,
+      "question": "is there a rib fracture?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.8568037420009205,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 227,
+      "question": "is cardiomegaly present?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.37749908899786533,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 169,
+      "question": "what is the hypodensity in the liver?",
+      "gold": "gallbladder",
+      "pred": "Hypodense lesion",
+      "token_ids": [
+       67901,
+       590,
+       1867,
+       54856,
+       107,
+       106
+      ],
+      "s": 0.9171998929996334,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 209,
+      "question": "name one organ that is captured by this image.",
+      "gold": "intestines",
+      "pred": "Small bowel",
+      "token_ids": [
+       24497,
+       59202,
+       107,
+       106
+      ],
+      "s": 0.4038974840004812,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 268,
+      "question": "is there a mediastinal shift?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3773754869980621,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 378,
+      "question": "this image is taken in what plane?",
+      "gold": "axial",
+      "pred": "Axial",
+      "token_ids": [
+       48347,
+       706,
+       107,
+       106
+      ],
+      "s": 0.40399986100237584,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 99,
+      "question": "does the lesion appear to be wedge-shaped?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38148675200136495,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 0,
+      "question": "is there evidence of an aortic aneurysm?",
+      "gold": "yes",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.403699983999104,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 181,
+      "question": "is there an enhancing lesion in the liver?",
+      "gold": "no",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.4024876219991711,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 142,
+      "question": "which hemisphere of the brain are the lesions located in?",
+      "gold": "right hemisphere",
+      "pred": "Right",
+      "token_ids": [
+       7225,
+       107,
+       106
+      ],
+      "s": 0.3827438799999072,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.6666666666666666
+     },
+     {
+      "row": 384,
+      "question": "this image is consistent with what condition?",
+      "gold": "appendicitis",
+      "pred": "Peritonitis",
+      "token_ids": [
+       5141,
+       231906,
+       107,
+       106
+      ],
+      "s": 0.3966352529969299,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 437,
+      "question": "is the gallbladder present?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3827598460011359,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 389,
+      "question": "do you see cardiomegaly?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3829947659978643,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 100,
+      "question": "is the lesion wedge-shaped?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.37661843100067927,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 300,
+      "question": "are there ekg leads on this patient?",
+      "gold": "yes",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.38387907699870993,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 392,
+      "question": "is the image of the gastrointestinal system?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3821997429986368,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 117,
+      "question": "how would you measure the length of the kidneys?",
+      "gold": "coronal plane?",
+      "pred": "Image analysis",
+      "token_ids": [
+       1779,
+       3671,
+       107,
+       106
+      ],
+      "s": 0.3984786930013797,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 264,
+      "question": "is there contrast used?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3837522659996466,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 183,
+      "question": "what does the least dense region represent",
+      "gold": "maxillary sinuses",
+      "pred": "Fluid",
+      "token_ids": [
+       150330,
+       107,
+       106
+      ],
+      "s": 0.3841228540004522,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 370,
+      "question": "what pathology is seen in this image?",
+      "gold": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy",
+      "pred": "Small bowel obstruction",
+      "token_ids": [
+       24497,
+       59202,
+       62302,
+       107,
+       106
+      ],
+      "s": 0.41776476399900275,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 337,
+      "question": "how big is the mass in cm?",
+      "gold": "2.5cm x 1.7cm x 1.6cm",
+      "pred": "Cannot determine size from this image.",
+      "token_ids": [
+       58686,
+       6054,
+       2425,
+       699,
+       672,
+       2471,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.5007250279995787,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 5,
+      "question": "are the kidneys present in this image?",
+      "gold": "no",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38267397099843947,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 423,
+      "question": "are lung markings present in the entire thoracic cavity?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.37841366100110463,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 380,
+      "question": "are the ventricles an abnormal size?",
+      "gold": "no",
+      "pred": "Normal",
+      "token_ids": [
+       15585,
+       107,
+       106
+      ],
+      "s": 0.3828737869989709,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 295,
+      "question": "where is the location of the mass?",
+      "gold": "anterior mediastinum",
+      "pred": "Left lung",
+      "token_ids": [
+       9057,
+       17195,
+       107,
+       106
+      ],
+      "s": 0.4037205090025964,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 376,
+      "question": "is this a ct or an mri?",
+      "gold": "mri",
+      "pred": "CT",
+      "token_ids": [
+       1692,
+       107,
+       106
+      ],
+      "s": 0.37680628599991906,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 81,
+      "question": "from what structure is the large hypodense mass emanating from?",
+      "gold": "the base of the cecum",
+      "pred": "Aorta",
+      "token_ids": [
+       236776,
+       41005,
+       107,
+       106
+      ],
+      "s": 0.404225812999357,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 310,
+      "question": "what modality was used for this image?",
+      "gold": "mri",
+      "pred": "MRI",
+      "token_ids": [
+       99845,
+       107,
+       106
+      ],
+      "s": 0.3840887420010404,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 42,
+      "question": "does this mass likely represent a neoplastic process?",
+      "gold": "no",
+      "pred": "Possible",
+      "token_ids": [
+       69626,
+       107,
+       106
+      ],
+      "s": 0.3821091739991971,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 65,
+      "question": "describe the pathology",
+      "gold": "cardiomegaly with pulmonary edema",
+      "pred": "Cardiomegaly",
+      "token_ids": [
+       9789,
+       236747,
+       229865,
+       5626,
+       107,
+       106
+      ],
+      "s": 0.4422899429991958,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.4
+     },
+     {
+      "row": 149,
+      "question": "the lesion is isointense to what object normally found in the brain?",
+      "gold": "csf",
+      "pred": "CSF",
+      "token_ids": [
+       81716,
+       107,
+       106
+      ],
+      "s": 0.3822387699983665,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 445,
+      "question": "where is the subcutaneous air collection?",
+      "gold": "on the right shoulder.",
+      "pred": "Right chest",
+      "token_ids": [
+       7225,
+       15350,
+       107,
+       106
+      ],
+      "s": 0.40430493299936643,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.4
+     },
+     {
+      "row": 115,
+      "question": "is the trachea midline?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38436499400268076,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 26,
+      "question": "is there leakage of blood?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3821532570000272,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 444,
+      "question": "are the borders of the heart clearly visualized?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38462373899892555,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 87,
+      "question": "can the optic nerve be visualized in this mri image?",
+      "gold": "yes",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.8610516219996498,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 121,
+      "question": "what plane is the above image acquired in?",
+      "gold": "axial",
+      "pred": "Axial",
+      "token_ids": [
+       48347,
+       706,
+       107,
+       106
+      ],
+      "s": 0.4047054919974471,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 119,
+      "question": "what type of imaging modality is used to acquire the above image?",
+      "gold": "mri - t2 weighted",
+      "pred": "MRI",
+      "token_ids": [
+       99845,
+       107,
+       106
+      ],
+      "s": 0.3789864629980002,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.5
+     },
+     {
+      "row": 58,
+      "question": "is there fluid in the lung?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38457328799995594,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 443,
+      "question": "what structure lies directly posterior to the appendix in this image?",
+      "gold": "psoas muscle",
+      "pred": "Ileum",
+      "token_ids": [
+       169583,
+       597,
+       107,
+       106
+      ],
+      "s": 0.40376119400025345,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 450,
+      "question": "where is the lesion located?",
+      "gold": "anterior mediastinum",
+      "pred": "Right lung",
+      "token_ids": [
+       7225,
+       17195,
+       107,
+       106
+      ],
+      "s": 0.40077731700148433,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 287,
+      "question": "is there hydronephrosis in the patient's kidneys?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3842674760016962,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 362,
+      "question": "are the lungs hyperinflated?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38584864199947333,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 369,
+      "question": "what is the sequence of this mri?",
+      "gold": "t2-weighted",
+      "pred": "T2-weighted",
+      "token_ids": [
+       236774,
+       236778,
+       236772,
+       65580,
+       107,
+       106
+      ],
+      "s": 0.4371660069991776,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 223,
+      "question": "how is the patient oriented?",
+      "gold": "posterior-anterior",
+      "pred": "Patient-oriented",
+      "token_ids": [
+       52420,
+       236772,
+       29963,
+       107,
+       106
+      ],
+      "s": 0.4243073439974978,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 138,
+      "question": "evidence of hemorrhage in the kidneys?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3858110180008225,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 318,
+      "question": "is the left kidney abnormal?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3789259220029635,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 432,
+      "question": "is the diaphragm obscured?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3848684010008583,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 212,
+      "question": "is there a left apical pneumothorax?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3837636630014458,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 381,
+      "question": "is the size of the ventricles abnormal?",
+      "gold": "no",
+      "pred": "Normal",
+      "token_ids": [
+       15585,
+       107,
+       106
+      ],
+      "s": 0.37819368499913253,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 421,
+      "question": "is the surrounding phlegmon normal?",
+      "gold": "no",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.40405584299878683,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 419,
+      "question": "what kind of image is this?",
+      "gold": "x-ray",
+      "pred": "Chest X-ray",
+      "token_ids": [
+       175237,
+       1684,
+       236772,
+       1254,
+       107,
+       106
+      ],
+      "s": 0.44581151400052477,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.6666666666666666
+     },
+     {
+      "row": 368,
+      "question": "is this in the posterior anterior plane?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.11688937199869542,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 317,
+      "question": "is the spleen present?",
+      "gold": "on the patient's left",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3767414239991922,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 148,
+      "question": "the lesion seen in the image above is isointense to what object that is normally found in the brain?",
+      "gold": "csf",
+      "pred": "CSF",
+      "token_ids": [
+       81716,
+       107,
+       106
+      ],
+      "s": 0.38224224599980516,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 28,
+      "question": "what bright white structures form an x?",
+      "gold": "lateral ventricles",
+      "pred": "Cerebral cortex",
+      "token_ids": [
+       236780,
+       627,
+       31514,
+       57061,
+       107,
+       106
+      ],
+      "s": 0.44080852499973844,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 243,
+      "question": "are the borders of the mass well-defined?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3771843409995199,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 274,
+      "question": "term for the enhancement of the luminal surface seen in the image?",
+      "gold": "mucosal hyperemia",
+      "pred": "Enhancement",
+      "token_ids": [
+       66647,
+       16296,
+       107,
+       106
+      ],
+      "s": 0.4028081350006687,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 154,
+      "question": "what organ system is visualized in the above image?",
+      "gold": "brain",
+      "pred": "Brain",
+      "token_ids": [
+       68316,
+       107,
+       106
+      ],
+      "s": 0.38243139699989115,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 236,
+      "question": "what structures are involved?",
+      "gold": "caudate, putamen, left parietal",
+      "pred": "Brain",
+      "token_ids": [
+       68316,
+       107,
+       106
+      ],
+      "s": 0.37653505300113466,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 342,
+      "question": "is this patient in a supine position?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3821470260008937,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 6,
+      "question": "is the colon more prominent on the patient's right or left side?",
+      "gold": "left",
+      "pred": "Left",
+      "token_ids": [
+       9057,
+       107,
+       106
+      ],
+      "s": 0.38175132399919676,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 411,
+      "question": "where is the diffuse pleural thickening?",
+      "gold": "right lung",
+      "pred": "Right lung",
+      "token_ids": [
+       7225,
+       17195,
+       107,
+       106
+      ],
+      "s": 0.40383228099744883,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 155,
+      "question": "how was this image taken?",
+      "gold": "ct",
+      "pred": "CT scan",
+      "token_ids": [
+       1692,
+       13952,
+       107,
+       106
+      ],
+      "s": 0.402629608001007,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.6666666666666666
+     },
+     {
+      "row": 210,
+      "question": "what is wrong with the ventricles?",
+      "gold": "lateral and third ventricular hydrocephalus",
+      "pred": "Normal",
+      "token_ids": [
+       15585,
+       107,
+       106
+      ],
+      "s": 0.3817313799991098,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 418,
+      "question": "does this represent adequate inspiratory effort?",
+      "gold": "yes",
+      "pred": "Adequate",
+      "token_ids": [
+       111859,
+       140109,
+       107,
+       106
+      ],
+      "s": 0.3980203300016001,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 276,
+      "question": "the hyperattenuating ovoid mass is lateral to what structure?",
+      "gold": "ascending colon",
+      "pred": "Left kidney",
+      "token_ids": [
+       9057,
+       29491,
+       107,
+       106
+      ],
+      "s": 0.40232782599923667,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 48,
+      "question": "is the mediastinum visualized?",
+      "gold": "no",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38210457199966186,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 364,
+      "question": "does the left hemidiaphragm appear flat?",
+      "gold": "yes",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.39768005599762546,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 160,
+      "question": "what imaging modality was used to take this image?",
+      "gold": "xray",
+      "pred": "X-ray",
+      "token_ids": [
+       236917,
+       236772,
+       1254,
+       107,
+       106
+      ],
+      "s": 0.4234928089972527,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 198,
+      "question": "what is better identified on a pa cxr vs a lateral cxr?",
+      "gold": "right vs left sided pathology",
+      "pred": "Lateral CXR",
+      "token_ids": [
+       226017,
+       52074,
+       236794,
+       107,
+       106
+      ],
+      "s": 0.42239912600052776,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 372,
+      "question": "are the sulci abnormal?",
+      "gold": "no",
+      "pred": "Normal",
+      "token_ids": [
+       15585,
+       107,
+       106
+      ],
+      "s": 0.3763180880014261,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 147,
+      "question": "the tissue in the hyperattenuating ovoid mass on the patient's right is similar density wise to what tissue that is normally found?",
+      "gold": "adipose tissue",
+      "pred": "Muscle",
+      "token_ids": [
+       224662,
+       107,
+       106
+      ],
+      "s": 0.8566026849985064,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 79,
+      "question": "are there hyper attenuating material along the aortic walls?",
+      "gold": "yes",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3857800510013476,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 282,
+      "question": "which kidney has fluid around it?",
+      "gold": "right",
+      "pred": "Left kidney",
+      "token_ids": [
+       9057,
+       29491,
+       107,
+       106
+      ],
+      "s": 0.39875033299904317,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 320,
+      "question": "which side of the lungs are hyperinflated?",
+      "gold": "bilateral lungs",
+      "pred": "Right",
+      "token_ids": [
+       7225,
+       107,
+       106
+      ],
+      "s": 0.38308591500026523,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 80,
+      "question": "what type of mri sequence is displayed in this image?",
+      "gold": "t2 weighted mri",
+      "pred": "T2-weighted",
+      "token_ids": [
+       236774,
+       236778,
+       236772,
+       65580,
+       107,
+       106
+      ],
+      "s": 0.4416735429986147,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 272,
+      "question": "is the aorta dilated?",
+      "gold": "no",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.3980453350013704,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 439,
+      "question": "where is free air trapped subcutaneously in this image?",
+      "gold": "above the clavicles bilaterally",
+      "pred": "Subcutaneous emphysema",
+      "token_ids": [
+       5096,
+       86091,
+       1092,
+       213027,
+       107,
+       106
+      ],
+      "s": 0.4429889479979465,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 225,
+      "question": "in what plane was this image taken?",
+      "gold": "axial",
+      "pred": "Axial",
+      "token_ids": [
+       48347,
+       706,
+       107,
+       106
+      ],
+      "s": 0.40108062500075903,
+      "kind": "open",
+      "em": 1.0,
+      "f1": 1.0
+     },
+     {
+      "row": 332,
+      "question": "is the gastric bubble shown on the left or right side of the patient?",
+      "gold": "right side",
+      "pred": "Right",
+      "token_ids": [
+       7225,
+       107,
+       106
+      ],
+      "s": 0.3780755909974687,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.6666666666666666
+     },
+     {
+      "row": 360,
+      "question": "what are the hyperdense lesions noted at the edges of the aorta?",
+      "gold": "calcified atherosclerosis",
+      "pred": "Aortocaval lymphadenopathy",
+      "token_ids": [
+       236776,
+       632,
+       629,
+       45727,
+       16665,
+       17544,
+       43796,
+       107,
+       106
+      ],
+      "s": 0.5004526789998636,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 35,
+      "question": "is there small bowel thickening present?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3856484690004436,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 101,
+      "question": "does this patient have evidence of pneumoperitoneum?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.37686650099931285,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 413,
+      "question": "is the mass calcified?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.38310984800045844,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 195,
+      "question": "is the skull fractured?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3823462619984639,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 139,
+      "question": "is there any hemorrhage seen within the kidneys?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.3766988570023386,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 63,
+      "question": "is there a mass",
+      "gold": "yes",
+      "pred": "No.",
+      "token_ids": [
+       3771,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.40416850300243823,
+      "kind": "closed",
+      "correct": 0.0
+     },
+     {
+      "row": 365,
+      "question": "is there flattening of the left hemidiaphragm?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.3829981199996837,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 262,
+      "question": "which ventricle is the mass located in?",
+      "gold": "4th ventricle",
+      "pred": "Right",
+      "token_ids": [
+       7225,
+       107,
+       106
+      ],
+      "s": 0.3769239569992351,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 141,
+      "question": "where are the brain lesions located?",
+      "gold": "right hemisphere",
+      "pred": "Multiple, bilateral lesions.",
+      "token_ids": [
+       48873,
+       236764,
+       40368,
+       38821,
+       236761,
+       107,
+       106
+      ],
+      "s": 0.46083596799871884,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 189,
+      "question": "is the lesion on the left or right?",
+      "gold": "right",
+      "pred": "Left",
+      "token_ids": [
+       9057,
+       107,
+       106
+      ],
+      "s": 0.3834974309975223,
+      "kind": "open",
+      "em": 0.0,
+      "f1": 0.0
+     },
+     {
+      "row": 178,
+      "question": "can a mass in the pancreatic head cause a liver injury?",
+      "gold": "yes",
+      "pred": "Yes",
+      "token_ids": [
+       10784,
+       107,
+       106
+      ],
+      "s": 0.37702980800168007,
+      "kind": "closed",
+      "correct": 1.0
+     },
+     {
+      "row": 15,
+      "question": "is there consolidation in the lungs?",
+      "gold": "no",
+      "pred": "No",
+      "token_ids": [
+       3771,
+       107,
+       106
+      ],
+      "s": 0.38245009499951266,
+      "kind": "closed",
+      "correct": 1.0
+     }
+    ]
+   }
+  }
+ }
+}

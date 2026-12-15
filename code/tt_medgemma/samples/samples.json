@@ -1,0 +1,14 @@
+{
+  "vqa_rad_test_0000.png": {
+    "source": "flaviagiammarino/vqa-rad@bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9 test row 0",
+    "license": "CC0-1.0",
+    "question": "is there evidence of an aortic aneurysm?",
+    "answer": "yes",
+    "sha256": "d56f4ac9dc43ed55d308a8fcff3a45513900e0f7648bbc86a7ff4d1270f9705f"
+  },
+  "chest_xray_pa_3-8-2010.png": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Chest_Xray_PA_3-8-2010.png",
+    "license": "CC0 (Stillwaterising, via Wikimedia Commons)",
+    "sha256": "a43431b089a6dfab031c10eceef6c821e4f326913bf9015f73f4a1f0446d2be1"
+  }
+}

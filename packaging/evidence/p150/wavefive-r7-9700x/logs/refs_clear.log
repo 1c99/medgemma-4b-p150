@@ -1,0 +1,2 @@
+[2026-12-11T16:18:22+09:00] rm -f packaging/evidence/p150/wavefive-r7-9700x/runs/*.jsonl packaging/evidence/p150/wavefive-r7-9700x/gemma3-image-mask/check_tt_fast.jsonl packaging/evidence/p150/wavefive-r7-9700x/gemma3-image-mask/check_tt_accurate.jsonl
+[2026-12-11T16:18:25+09:00] exit 0

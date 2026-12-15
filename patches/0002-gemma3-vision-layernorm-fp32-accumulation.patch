@@ -1,0 +1,87 @@
+Gemma3 vision: accumulate LayerNorm in fp32
+
+Base: tenstorrent/tt-metal 18b718f8cc9c9f15ecec754e28489d1dc915dd81 (v0.81.0-rc1), applies after 0001. Apply with `git apply`.
+Why: upstream TtLayerNorm runs HiFi4 with fp32_dest_acc_en=False; on SigLIP block 0 of MedGemma that LayerNorm scores
+PCC 0.976 vs fp32 (eval/sim/diag_vision_l0_acc_upstream_ln.jsonl) and 0.99988 with fp32 accumulation (diag_vision_l0_acc.jsonl).
+Test: code/scripts/check_patch_0002.py (device) shows the patched upstream LayerNorm equals this port's measured one.
+
+diff --git a/models/demos/multimodal/gemma3/tt/gemma_image_block.py b/models/demos/multimodal/gemma3/tt/gemma_image_block.py
+index 535a76c..d68a140 100644
+--- a/models/demos/multimodal/gemma3/tt/gemma_image_block.py
++++ b/models/demos/multimodal/gemma3/tt/gemma_image_block.py
+@@ -42,6 +42,7 @@ class TtGemmaImageTransformerBlock(LightweightModule):
+             weight_cache_path=weight_cache_path,
+             weight_dtype=dtype,
+             eps=configuration.norm_eps,
++            compute_kernel_config=configuration.compute_kernel_config_layernorm_fp32,
+         )
+ 
+         self.attn = TtGemmaImageAttention(
+@@ -62,6 +63,7 @@ class TtGemmaImageTransformerBlock(LightweightModule):
+             weight_cache_path=weight_cache_path,
+             weight_dtype=dtype,
+             eps=configuration.norm_eps,
++            compute_kernel_config=configuration.compute_kernel_config_layernorm_fp32,
+         )
+ 
+         self.mlp = TtGemmaImageFeedForward(
+diff --git a/models/demos/multimodal/gemma3/tt/gemma_vision_block.py b/models/demos/multimodal/gemma3/tt/gemma_vision_block.py
+index 06a7664..085fb06 100644
+--- a/models/demos/multimodal/gemma3/tt/gemma_vision_block.py
++++ b/models/demos/multimodal/gemma3/tt/gemma_vision_block.py
+@@ -76,6 +76,7 @@ class TtSiglipGemmaVisionModel(LightweightModule):
+             weight_cache_path=configuration.weight_cache_path(dtype),
+             weight_dtype=dtype,
+             eps=configuration.norm_eps,
++            compute_kernel_config=configuration.compute_kernel_config_layernorm_fp32,
+         )
+ 
+     def forward(self, images):
+diff --git a/models/demos/multimodal/gemma3/tt/model_config.py b/models/demos/multimodal/gemma3/tt/model_config.py
+index 44d6504..1eb9a57 100644
+--- a/models/demos/multimodal/gemma3/tt/model_config.py
++++ b/models/demos/multimodal/gemma3/tt/model_config.py
+@@ -126,6 +126,15 @@ class ModelArgs(TTModelArgs):
+         if dummy_weights and self.tokenizer is None:
+             self.tokenizer = self.create_tokenizer()
+ 
++        # SigLIP's residual stream has outlier channels (|x| ~ 230 in MedGemma's tower); a bf16-accumulated
++        # LayerNorm there drops PCC to ~0.976 on one norm, so the vision LayerNorms accumulate in fp32.
++        self.compute_kernel_config_layernorm_fp32 = ttnn.init_device_compute_kernel_config(
++            mesh_device.arch(),
++            math_fidelity=ttnn.MathFidelity.HiFi4,
++            math_approx_mode=False,
++            fp32_dest_acc_en=True,
++            packer_l1_acc=False,
++        )
+         self.use_qk_fused = False  # For Gemma 3, we do not use qk fused ops (rotary embedding + paged cache update)
+         self.model_config["LM_HEAD_OUTPUT_MEMCFG"] = ttnn.DRAM_MEMORY_CONFIG
+         if self.base_model_name == "gemma-3-4b" and self.device_name == "N150":
+diff --git a/models/tt_transformers/tt/multimodal/llama_layernorm.py b/models/tt_transformers/tt/multimodal/llama_layernorm.py
+index 04fab66..0c60555 100644
+--- a/models/tt_transformers/tt/multimodal/llama_layernorm.py
++++ b/models/tt_transformers/tt/multimodal/llama_layernorm.py
+@@ -20,10 +20,13 @@ class TtLayerNorm(LightweightModule):
+         weight_dtype=ttnn.bfloat8_b,
+         model_config=None,
+         eps: float = 1e-05,
++        compute_kernel_config=None,
+     ):
+         super().__init__()
+         self.device = device
+         self.eps = eps
++        # Interleaved path only. None keeps the historical HiFi4 without fp32 accumulation.
++        self.compute_kernel_config = compute_kernel_config
+ 
+         torch_weight = (
+             state_dict[f"{state_dict_prefix}weight"].unsqueeze(0).view(1, 1, dim).expand([1, SHARD_HEIGHT, dim])
+@@ -105,7 +108,8 @@ class TtLayerNorm(LightweightModule):
+                 weight=self.weight,
+                 bias=self.bias,
+                 epsilon=self.eps,
+-                compute_kernel_config=ttnn.WormholeComputeKernelConfig(
++                compute_kernel_config=self.compute_kernel_config
++                or ttnn.WormholeComputeKernelConfig(
+                     math_fidelity=ttnn.MathFidelity.HiFi4,
+                     math_approx_mode=False,
+                     fp32_dest_acc_en=False,
