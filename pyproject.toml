@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: Apache-2.0
+# Python package of medgemma-4b-p150, from the root of the model repo:
+#     pip install -e .                    # the Python API
+#     pip install -e ".[server,test]"     # + the HTTP server and the tests
+#
+# Install it into an environment that already has tt-metal's ttnn and torch (2.11.0+cpu at 18b718f8): ttnn and torch
+# are not declared, so pip never replaces the tt-metal build's own torch. The container image installs the same set
+# through tt-model.yaml runtime.packages. requirements.lock is this file resolved for linux x86_64 / Python 3.12
+# (see its header). This file stays at the repo root: tt-model copies code/ over /opt/tt-metal, whose own
+# pyproject.toml a code/pyproject.toml would replace.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-medgemma"
+dynamic = ["version"]
+description = "MedGemma-4B-it on Tenstorrent Blackhole p150 (tt-nn): Python API, HTTP server, fp32 CPU reference"
+readme = "code/PYTHON.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.4,<2",          # ttnn needs numpy 1.x
+    "pillow",
+    "huggingface_hub",           # weights pointer: google/medgemma-4b-it@290cda5eeccbee130f987c4ad74a59ae6f196408
+    "safetensors",
+    "transformers==5.12.1",      # the version tt-metal 18b718f8 pins; processor, chat template, fp32 reference
+    "jinja2",                    # chat-template rendering
+]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "pydantic>=2"]
+test = ["pytest", "httpx"]
+eval = ["pandas", "pyarrow", "datasets"]   # code/scripts/eval.py and fetch_samples.py (not in the image)
+
+[project.urls]
+"Weights" = "https://huggingface.co/google/medgemma-4b-it"
+
+[tool.setuptools.dynamic]
+version = { attr = "tt_medgemma.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["tt_medgemma*"]
+exclude = ["tt_medgemma.tests*"]
+
+[tool.setuptools.package-data]
+"tt_medgemma" = ["samples/*"]
+"tt_medgemma.tt" = ["patches/*.patch"]
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["code/tt_medgemma/tests"]
+markers = ["device: needs ttnn and a p150 or the ttsim simulator"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["packaging/evidence"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Single-letter names and assigned lambdas are kept in the numeric code; they read like the reference math.
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Device tests import ttnn-backed modules after pytest.importorskip; quickstarts parse arguments before heavy imports.
+"**/tests/*.py" = ["E402"]
+"examples/*.py" = ["E402"]
+"**/__init__.py" = ["F401"]

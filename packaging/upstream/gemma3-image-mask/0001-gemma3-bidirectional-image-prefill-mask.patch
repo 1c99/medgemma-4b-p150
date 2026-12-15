@@ -1,0 +1,240 @@
+Gemma3: bidirectional attention among image tokens in prefill (HF token_type_ids semantics)
+
+Base: tenstorrent/tt-metal 18b718f8cc9c9f15ecec754e28489d1dc915dd81 (v0.81.0-rc1). Apply with `git apply`.
+Tested by code/tt_medgemma/tests/test_image_mask*.py in this repo.
+
+diff --git a/models/demos/multimodal/gemma3/tt/gemma_e2e_model.py b/models/demos/multimodal/gemma3/tt/gemma_e2e_model.py
+index 629be5d..3c5d4b0 100644
+--- a/models/demos/multimodal/gemma3/tt/gemma_e2e_model.py
++++ b/models/demos/multimodal/gemma3/tt/gemma_e2e_model.py
+@@ -10,6 +10,7 @@ import ttnn
+ from models.common.sampling.generator import SamplingGenerator
+ from models.common.utility_functions import is_blackhole
+ from models.demos.multimodal.gemma3.tt.gemma_vision_model import TtGemmaTransformerVision
++from models.demos.multimodal.gemma3.tt.prefill_mask import prefill_masks, prefill_masks_to_device
+ from models.tt_transformers.tt.common import sample_top_p
+ from models.tt_transformers.tt.generator import Generator
+ from models.tt_transformers.tt.model import Transformer
+@@ -192,6 +193,14 @@ class TtGemmaModel(Transformer):
+         else:
+             tt_page_table = None
+ 
++        # Image tokens attend bidirectionally within their image (HF Gemma3 token_type_ids semantics).
++        # Only the non-chunked prefill SDPA takes a mask; a prompt prefilled in chunks keeps causal attention.
++        self._active_prefill_attn_masks = None
++        if start_pos == 0 and chunk_page_table is None and batch_rows == 1:
++            masks = prefill_masks(pt_tokens[0] == self.args.image_token_index, self.args.sliding_window)
++            if masks[0] is not None:
++                self._active_prefill_attn_masks = prefill_masks_to_device(masks, self.mesh_device)
++
+         if chunk_page_table is not None:
+             tt_chunk_page_table = ttnn.from_torch(
+                 chunk_page_table,
+@@ -205,6 +214,12 @@ class TtGemmaModel(Transformer):
+ 
+         return tokens_embd, tt_rot_mats_prefill_global, tt_rot_mats_prefill_local, tt_page_table, tt_chunk_page_table
+ 
++    def ttnn_prefill_forward(self, x, *args, **kwargs):
++        masks, self._active_prefill_attn_masks = getattr(self, "_active_prefill_attn_masks", None), None
++        if masks is not None and kwargs.get("chunk_start_idx") is None:
++            kwargs["attn_mask_global"], kwargs["attn_mask_local"] = masks
++        return super().ttnn_prefill_forward(x, *args, **kwargs)
++
+     def compute_vision_token(self, pixel_values, batch_size=3):
+         """
+         Process vision tokens in batches to avoid OOM for large number of images.
+diff --git a/models/demos/multimodal/gemma3/tt/prefill_mask.py b/models/demos/multimodal/gemma3/tt/prefill_mask.py
+new file mode 100644
+index 0000000..bb436e3
+--- /dev/null
++++ b/models/demos/multimodal/gemma3/tt/prefill_mask.py
+@@ -0,0 +1,59 @@
++# SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc.
++
++# SPDX-License-Identifier: Apache-2.0
++"""Gemma3 prefill attention masks with bidirectional attention inside each image.
++
++HF `Gemma3Model` builds its prefill masks as OR(causal, same_image) for global layers and
++AND(sliding_window, OR(causal, same_image)) for local layers, where `same_image` lets every
++`<image_soft_token>` attend to every other soft token of the same image, including later ones
++(`create_masks_for_vision_model` in transformers 5.x modeling_gemma3.py). Plain causal prefill gives image
++tokens a different representation than the checkpoint was trained with.
++"""
++
++import torch
++
++MASKED = -1e9  # finite large negative, as in tt-metal's own SDPA attn_mask tests
++
++
++def image_block_ids(is_image: torch.Tensor) -> torch.Tensor:
++    """[S] bool -> [S] int: k for tokens of the k-th contiguous image run (k >= 1), 0 for text."""
++    starts = is_image & ~torch.cat([torch.zeros(1, dtype=torch.bool), is_image[:-1]])
++    return torch.where(is_image, torch.cumsum(starts.long(), 0), torch.zeros_like(is_image, dtype=torch.long))
++
++
++def prefill_masks(is_image: torch.Tensor, sliding_window: int | None):
++    """Additive [1, 1, S, S] float masks (global, local) for one prompt, or (None, None) without images.
++    `local` is None when the model has no sliding-window layers."""
++    if not bool(is_image.any()):
++        return None, None
++    s = is_image.shape[-1]
++    q = torch.arange(s).view(-1, 1)
++    k = torch.arange(s).view(1, -1)
++    block = image_block_ids(is_image)
++    same_image = (block.view(-1, 1) == block.view(1, -1)) & (block.view(-1, 1) > 0)
++    causal = k <= q
++
++    def additive(allowed):
++        return torch.where(allowed, 0.0, MASKED).view(1, 1, s, s)
++
++    glob = additive(causal | same_image)
++    local = additive((causal | same_image) & (q - k < sliding_window)) if sliding_window else None
++    return glob, local
++
++
++def prefill_masks_to_device(masks, mesh_device):
++    import ttnn
++
++    return tuple(
++        None
++        if m is None
++        else ttnn.from_torch(
++            m,
++            device=mesh_device,
++            dtype=ttnn.bfloat16,
++            layout=ttnn.TILE_LAYOUT,
++            memory_config=ttnn.DRAM_MEMORY_CONFIG,
++            mesh_mapper=ttnn.ReplicateTensorToMesh(mesh_device),
++        )
++        for m in masks
++    )
+diff --git a/models/tt_transformers/tt/attention.py b/models/tt_transformers/tt/attention.py
+index f9146a3..b27523c 100644
+--- a/models/tt_transformers/tt/attention.py
++++ b/models/tt_transformers/tt/attention.py
+@@ -1177,7 +1177,11 @@ class Attention(LightweightModule):
+         chunk_page_table=None,
+         chunk_start_idx=None,
+         kv_cache=None,
++        attn_mask=None,
+     ):
++        # attn_mask: optional additive [1, 1, S, S] prefill mask (0 = attend, large negative = blocked).
++        # When given it replaces the built-in causal (and sliding-window) masking, so it must encode both.
++        # Gemma3 uses it to let image tokens attend bidirectionally within their image.
+         # For batched prefill, x_11SH has shape [B, 1, S, H] where B is batch_size
+         # concat before QKV matmul, then reshape back to batch after
+         batch_size = x_11SH.shape[0]
+@@ -1376,6 +1380,8 @@ class Attention(LightweightModule):
+         if chunk_start_idx is not None:
+             if self.sliding_window is not None:
+                 raise NotImplementedError("Sliding window not supported for chunked prefill SDPA")
++            if attn_mask is not None:
++                raise NotImplementedError("attn_mask is not supported for chunked prefill SDPA")
+             if isinstance(chunk_start_idx, ttnn.Tensor):
+                 attn_output_84SD = ttnn.transformer.chunked_scaled_dot_product_attention(
+                     input_tensor_q=q_heads_1QSD_8b,
+@@ -1405,8 +1411,9 @@ class Attention(LightweightModule):
+                 q_heads_1QSD_8b,
+                 k_heads_1KSD_8b,
+                 v_heads_1VSD_8b,
+-                is_causal=True,
+-                sliding_window_size=self.sliding_window,
++                is_causal=attn_mask is None,
++                attn_mask=attn_mask,
++                sliding_window_size=self.sliding_window if attn_mask is None else None,
+                 scale=self.scale,
+                 compute_kernel_config=self.sdpa_prefill_compute_kernel_cfg,
+                 program_config=self.args.get_attn_sdpa_program_config(Mode.PREFILL, sdpa_seq_len, None, None),
+@@ -1500,6 +1507,7 @@ class Attention(LightweightModule):
+         chunk_page_table=None,
+         chunk_start_idx=None,
+         kv_cache=None,
++        attn_mask=None,
+     ):
+         if mode == Mode.PREFILL:
+             return self.forward_prefill(
+@@ -1510,6 +1518,7 @@ class Attention(LightweightModule):
+                 chunk_page_table=chunk_page_table,
+                 chunk_start_idx=chunk_start_idx,
+                 kv_cache=kv_cache,
++                attn_mask=attn_mask,
+             )
+         else:
+             return self.forward_decode(x, current_pos, rot_mats, page_table=page_table, kv_cache=kv_cache)
+diff --git a/models/tt_transformers/tt/decoder.py b/models/tt_transformers/tt/decoder.py
+index 62c58a8..0e08ff2 100644
+--- a/models/tt_transformers/tt/decoder.py
++++ b/models/tt_transformers/tt/decoder.py
+@@ -304,6 +304,8 @@ class TransformerBlock(LightweightModule):
+         chunk_start_idx=None,
+         kv_cache=None,
+         batch_size=1,
++        attn_mask_global=None,
++        attn_mask_local=None,
+     ) -> ttnn.Tensor:
+         TG = self.args.is_galaxy
+         residual = x
+@@ -316,9 +318,9 @@ class TransformerBlock(LightweightModule):
+         ), f"decoder input memcfg mismatch: {x.memory_config()} != {skip_mem_cfg}"
+ 
+         # Choose the correct rotation matrices based on the mode
+-        rot_mats = (
+-            rot_mats_local if (hasattr(self.attention, "is_sliding") and self.attention.is_sliding) else rot_mats_global
+-        )
++        is_sliding = hasattr(self.attention, "is_sliding") and self.attention.is_sliding
++        rot_mats = rot_mats_local if is_sliding else rot_mats_global
++        attn_mask = attn_mask_local if is_sliding else attn_mask_global
+ 
+         # Norms take fractured inputs and output replicated across devices
+         attn_norm_config = self.args.get_norm_config("attn", mode, self.prefetcher)
+@@ -338,6 +340,7 @@ class TransformerBlock(LightweightModule):
+             chunk_page_table=chunk_page_table,
+             chunk_start_idx=chunk_start_idx,
+             kv_cache=kv_cache,
++            **({"attn_mask": attn_mask} if attn_mask is not None else {}),
+         )
+         # To match the batch-related reshape inside the attention module
+         # Use the batch_size parameter instead of inferring from shape[-3]
+diff --git a/models/tt_transformers/tt/model.py b/models/tt_transformers/tt/model.py
+index f06bfce..2e9ab95 100644
+--- a/models/tt_transformers/tt/model.py
++++ b/models/tt_transformers/tt/model.py
+@@ -861,6 +861,8 @@ class Transformer(LightweightModule):
+         kv_cache=None,
+         batch_size=1,
+         page_tables_per_layer=None,
++        attn_mask_global=None,
++        attn_mask_local=None,
+     ):
+         """
+         This method will take device tensors and any other args to run forward.
+@@ -887,6 +889,8 @@ class Transformer(LightweightModule):
+             kv_cache=kv_cache,
+             batch_size=batch_size,
+             page_tables_per_layer=page_tables_per_layer,
++            attn_mask_global=attn_mask_global,
++            attn_mask_local=attn_mask_local,
+         )
+ 
+     def _page_table_mesh_mapper(self, B):
+@@ -1119,6 +1123,8 @@ class Transformer(LightweightModule):
+         kv_cache=None,
+         batch_size=1,
+         page_tables_per_layer=None,
++        attn_mask_global=None,
++        attn_mask_local=None,
+     ):
+         if mode == Mode.DECODE:
+             # Run prefetcher if it is enabled
+@@ -1177,6 +1183,11 @@ class Transformer(LightweightModule):
+                 chunk_start_idx=chunk_start_idx,
+                 kv_cache=kv_cache[i] if kv_cache is not None else None,
+                 batch_size=batch_size,
++                **(
++                    {"attn_mask_global": attn_mask_global, "attn_mask_local": attn_mask_local}
++                    if mode == Mode.PREFILL and (attn_mask_global is not None or attn_mask_local is not None)
++                    else {}
++                ),
+             )
+ 
+         if mode == Mode.DECODE:

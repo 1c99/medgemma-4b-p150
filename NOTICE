@@ -1,0 +1,38 @@
+medgemma-4b-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository, and the tt-metal patches in patches/, are licensed under the Apache
+License, Version 2.0 (see LICENSE). It is unofficial and is not affiliated with or endorsed by Tenstorrent, Google
+or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  google/medgemma-4b-it, commit 290cda5eeccbee130f987c4ad74a59ae6f196408
+  https://huggingface.co/google/medgemma-4b-it
+  google/medgemma-1.5-4b-it, commit 91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b (selected with
+  MEDGEMMA_MODEL=medgemma-1.5-4b-it)
+  https://huggingface.co/google/medgemma-1.5-4b-it
+  Both are gated and governed by the Health AI Developer Foundations Terms of Use
+  (https://developers.google.com/health-ai-developer-foundations/terms). They are downloaded at run time with your
+  own Hugging Face token after you accept those terms on the model page, and are not redistributed here. Their chat
+  templates are not in this repository either. Cite the MedGemma Technical Report, arXiv:2507.05201.
+  The *.reference.json sample files, eval result summaries and evidence logs contain outputs of these models.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0. The two patches
+  in patches/ are applied in-process at run time; the tt-metal tree itself is unmodified.
+  tt-metal models/tt_transformers and models/demos/multimodal/gemma3 are used from tt-metal, Apache-2.0.
+  The MedQA prompt template and answer-parsing patterns in code/tt_medgemma/host/ come from
+  Google-Health/medgemma notebooks/evaluate_on_medqa.ipynb (https://github.com/Google-Health/medgemma), Apache-2.0.
+  Hugging Face transformers (Gemma 3 modules, the fp32 CPU reference), Apache-2.0, a dependency.
+
+Data
+  code/tt_medgemma/samples/vqa_rad_test_0000.png and the questions in eval files are from VQA-RAD (Lau et al. 2018,
+  via flaviagiammarino/vqa-rad at bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9), CC0-1.0.
+  code/tt_medgemma/samples/chest_xray_pa_3-8-2010.png is Chest_Xray_PA_3-8-2010.png by Stillwaterising, Wikimedia
+  Commons (https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png), CC0.
+  media/demo_cpu_fp32.png renders the VQA-RAD sample, CC0-1.0; see media/ATTRIBUTION.md.
+  MedQA states no licence, so no MedQA text is in this repository; scripts download it at run time.
+  Details and checksums: code/tt_medgemma/samples/README.md.
+  The repository holds no patient data beyond these public, de-identified dataset images.

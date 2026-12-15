@@ -1,0 +1,116 @@
+# Resolved from pyproject.toml (dependencies + the server extra) for linux x86_64, Python 3.12:
+#   uv pip compile pyproject.toml --extra server --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-header -o requirements.lock
+# Not the image's lock: tt-model package writes that one (runtime.lock), and torch/ttnn come from tt-metal 18b718f8.
+annotated-doc==0.0.5
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.15.1
+    # via
+    #   httpx
+    #   starlette
+certifi==2026.10.19
+    # via
+    #   httpcore
+    #   httpx
+click==8.5.0
+    # via
+    #   huggingface-hub
+    #   uvicorn
+fastapi==0.161.1
+    # via tt-medgemma (pyproject.toml)
+filelock==4.2.4
+    # via huggingface-hub
+fsspec==2026.9.0
+    # via huggingface-hub
+h11==0.16.0
+    # via
+    #   httpcore
+    #   uvicorn
+hf-xet==1.7.0
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpx==0.28.1
+    # via huggingface-hub
+huggingface-hub==1.33.0
+    # via
+    #   tt-medgemma (pyproject.toml)
+    #   tokenizers
+    #   transformers
+idna==3.20
+    # via
+    #   anyio
+    #   httpx
+jinja2==3.1.6
+    # via tt-medgemma (pyproject.toml)
+markdown-it-py==4.2.0
+    # via rich
+markupsafe==3.0.4
+    # via jinja2
+mdurl==0.1.2
+    # via markdown-it-py
+numpy==1.26.4
+    # via
+    #   tt-medgemma (pyproject.toml)
+    #   transformers
+opentelemetry-api==1.45.1
+    # via fastapi
+packaging==26.3
+    # via
+    #   huggingface-hub
+    #   transformers
+pillow==13.0.0
+    # via tt-medgemma (pyproject.toml)
+pydantic==2.14.1
+    # via
+    #   tt-medgemma (pyproject.toml)
+    #   fastapi
+pydantic-core==2.50.1
+    # via pydantic
+pygments==2.21.0
+    # via rich
+pyyaml==6.0.3
+    # via
+    #   huggingface-hub
+    #   transformers
+regex==2026.9.29
+    # via transformers
+rich==15.0.0
+    # via typer
+safetensors==0.8.0
+    # via
+    #   tt-medgemma (pyproject.toml)
+    #   transformers
+shellingham==1.5.4
+    # via typer
+starlette==1.9.0
+    # via fastapi
+tokenizers==0.22.2
+    # via transformers
+tqdm==4.70.1
+    # via
+    #   huggingface-hub
+    #   transformers
+transformers==5.12.1
+    # via tt-medgemma (pyproject.toml)
+typer==0.27.3
+    # via transformers
+typing-extensions==4.16.0
+    # via
+    #   anyio
+    #   fastapi
+    #   huggingface-hub
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.4
+    # via
+    #   fastapi
+    #   pydantic
+uvicorn==0.54.0
+    # via tt-medgemma (pyproject.toml)

@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# goldens over 5 MB stay local; their sha256 lives in goldens/manifest.json
+code/tt_medgemma/tests/goldens/**/large/
+eval/**/*.log
+refs/tt-skills/
+refs/google-health-medgemma/quick_start_with_hugging_face.ipynb
+# stand-in goldens are random-weight tensors; only their manifest is committed
+code/tt_medgemma/tests/goldens/standin-tiny/*/
+# medgemma goldens: 331 MB would pass the 5 MB rule, and they are HAI-DEF model derivatives; manifest only
+code/tt_medgemma/tests/goldens/medgemma-4b-it/*/
+code/tt_medgemma/tests/goldens/medgemma-1.5-4b-it/*/
+# gated HAI-DEF repo file: kept locally for diffing, never committed
+refs/medgemma-4b-it.chat_template.jinja
+# extra pip packages for the ttsim VM (pip install --target .vm-site)
+.vm-site/
+# tt-metal runtime output written to the cwd
+generated/
+.simsnap/
+
+# quickstart.py output
+examples/output/
+
+# agent session state and setuptools build output
+.omc/
+*.egg-info/
+
+# device activations from p150 runs (HAI-DEF model derivatives, 2.6 MB each), of either checkpoint; the runs that made them are committed
+packaging/evidence/p150/features/
+packaging/evidence/p150/*/features/
