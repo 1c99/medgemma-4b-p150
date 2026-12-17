@@ -1,7 +1,6 @@
 # Samples
 
-> **Release v0.1.** The `*.reference.json` files described here are not in this release; they ship with the
-> accuracy results in v0.2.
+> **Release v0.1.1.** The `*.reference.json` files described here are not in this release.
 
 
 | file | source | licence | sha256 |

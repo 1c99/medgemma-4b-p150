@@ -30,3 +30,4 @@ examples/output/
 # device activations from p150 runs (HAI-DEF model derivatives, 2.6 MB each), of either checkpoint; the runs that made them are committed
 packaging/evidence/p150/features/
 packaging/evidence/p150/*/features/
+eval/cache/

@@ -36,3 +36,5 @@ Data
   MedQA states no licence, so no MedQA text is in this repository; scripts download it at run time.
   Details and checksums: code/tt_medgemma/samples/README.md.
   The repository holds no patient data beyond these public, de-identified dataset images.
+
+Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.

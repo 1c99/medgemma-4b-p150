@@ -1,0 +1,51 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs
+# (jobs/p150_wavefive.jobs: pcc_device, e2e_fast, e2e_accurate, m15_pcc_device, speed_dev_*).
+schema: tt-med-ci/1
+port: medgemma-4b-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  TT_MEDGEMMA_DATA: "{data}"
+  HF_HUB_CACHE: "{data}/weights"
+  MEDGEMMA_TT_CACHE: "{data}/tt_cache"
+  TT_DISPATCH_CORE_TYPE: worker
+device_suite:
+  - step: pcc
+    pytest: ["-q", "-m", "device", "code/tt_medgemma/tests/test_pcc_device.py"]
+    env: {}
+  - step: e2e_fast
+    pytest: ["-q", "code/tt_medgemma/tests/test_e2e_device.py", "--basetemp={out}/tmp"]
+    env: {MEDGEMMA_PROFILE: fast}
+  - step: e2e_accurate
+    pytest: ["-q", "code/tt_medgemma/tests/test_e2e_device.py", "--basetemp={out}/tmp"]
+    env: {MEDGEMMA_PROFILE: accurate}
+  - step: m15_pcc
+    pytest: ["-q", "-m", "device", "code/tt_medgemma/tests/test_pcc_device.py"]
+    env: {MEDGEMMA_MODEL: medgemma-1.5-4b-it}
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/speed_table.py", "--part", "device", "--profile", "fast", "--iters", "10", "--out",
+           "{out}"]
+    metrics:
+      - {name: decode_step_p50, path: [{row: decode_step_device}, ms, p50], unit: ms, better: lower, n: 96,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl}
+  - run: accurate
+    argv: ["python", "code/scripts/speed_table.py", "--part", "device", "--profile", "accurate", "--iters", "10", "--out",
+           "{out}"]
+    metrics:
+      - {name: decode_step_p50, path: [{row: decode_step_device}, ms, p50], unit: ms, better: lower, n: 96,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl}
+  - run: m15_fast
+    argv: ["python", "code/scripts/speed_table.py", "--part", "device", "--profile", "fast", "--iters", "10", "--out",
+           "{out}"]
+    env: {MEDGEMMA_MODEL: medgemma-1.5-4b-it}
+    metrics:
+      - {name: decode_step_p50, path: [{row: decode_step_device}, ms, p50], unit: ms, better: lower, n: 96,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/medgemma-1.5-4b-it/p150_fast.jsonl}
+  - run: m15_accurate
+    argv: ["python", "code/scripts/speed_table.py", "--part", "device", "--profile", "accurate", "--iters", "10", "--out",
+           "{out}"]
+    env: {MEDGEMMA_MODEL: medgemma-1.5-4b-it}
+    metrics:
+      - {name: decode_step_p50, path: [{row: decode_step_device}, ms, p50], unit: ms, better: lower, n: 96,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/medgemma-1.5-4b-it/p150_accurate.jsonl}

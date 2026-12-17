@@ -1,8 +1,8 @@
 # Python API: MedGemma-4B-it on Blackhole
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. Commands below that compare with them (the smoke test's reference check, the device
+> accuracy tests) need those files.
 
 
 Use this API from Python code (a pipeline, a notebook, an evaluation script). You do not need the HTTP server: the
@@ -137,12 +137,12 @@ From the repository root, with `code/` on `PYTHONPATH` (or the package installed
   code/tt_medgemma/tests/test_e2e_device.py`. The e2e test runs `from_pretrained(backend="tt")` on the shipped samples
   and `code/scripts/eval.py` on rows of the VQA-RAD and MedQA splits (data from `code/scripts/fetch_samples.py`), each
   against the fp32 CPU reference on the same inputs.
-- The frozen gates ship with the accuracy results in v0.2.
+- The frozen gates are not part of the public release; the accuracy results ship in a later release.
 
 ## Limits
 
 - Batch 1, one chip, one image per call, 4096 tokens of prompt plus output, greedy decoding only.
 - Device outputs differ slightly from the fp32 CPU reference: an answer whose two most likely tokens are close can
   change (the model card's Limitations section has the measured numbers).
-- Not run on Tenstorrent hardware: every device result of this package comes from the ttsim simulator.
+- Speed was measured on one p150a (WAVEFIVE test PC, `docs/PERFORMANCE.md`); accuracy validation is in progress.
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.

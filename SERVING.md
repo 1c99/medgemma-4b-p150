@@ -1,8 +1,8 @@
 # Serving MedGemma-4B-it on Blackhole with tt-model-manager
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. Commands below that compare with them (the smoke test's reference check, the device
+> accuracy tests) need those files.
 
 
 This repo is the source of the tt-model container package `1c99/medgemma-4b-p150` (`kind: tt-dit-server`, schema
@@ -154,11 +154,11 @@ after a failed start, 500 for an inference failure (with its detail) or a non-fi
 
 ## 4. Caveats
 
-- Not run on Tenstorrent hardware. The `tt` backend ran on the ttsim simulator only; the container image was not
+- The `tt` backend was served on the p150a of the WAVEFIVE test PC (`docs/PERFORMANCE.md`); the container image was not
   built and `container_smoke.sh` was not run.
 - Generation prefills once (filling each layer's KV cache) and then runs one decode forward per further token
   (tt_transformers' decode path at the pinned tag). KV decode keeps all 34 decoder layers resident on the device,
-  because the cache lives in each layer. Device evidence for decode is ttsim only (the model card lists it).
+  because the cache lives in each layer. Decode speed on the p150a is in `docs/PERFORMANCE.md`.
   `MEDGEMMA_DECODE=reprefill` instead re-runs the full prefill for every token, a debug fallback.
 - The tt weight cache lives in the container's home directory by default and is rebuilt when the container is
   recreated; set `TT_MEDGEMMA_DATA` to a persistent mount to keep it.

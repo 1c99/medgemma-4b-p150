@@ -1,7 +1,0 @@
-[2026-12-11T02:20:25+09:00] export MEDGEMMA_MODEL=medgemma-1.5-4b-it; python code/scripts/run_vision_stages.py --profile fast --mode chain --blocks 1 --perturb-weights 0.05 --out packaging/evidence/p150/wavefive-r7-9700x/medgemma-1.5-4b-it/runs/negctl_vision_chain_fast_perturbed.jsonl
-Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 37535.30it/s]
-{"event": "built", "model": "medgemma-1.5-4b-it", "sim_wall_s": 4.1441521369997645, "profile": "fast", "sample": "vqa_rad_test_0000", "mode": "chain", "tt_metal": "18b718f8", "negative_control": "vision weights + N(0, 0.05*std)"}
-{"stage": "vision.embeddings", "pcc": 0.9991583185754666, "max_abs": 1.5100555419921875, "nrmse": 0.03661736473441124, "golden_absmax": 232.61691284179688, "rows": "all", "sim_wall_s": 0.057126802999846404, "profile": "fast", "sample": "vqa_rad_test_0000", "mode": "chain", "tt_metal": "18b718f8", "negative_control": "vision weights + N(0, 0.05*std)"}
-{"stage": "vision.layer00", "pcc": 0.9819052681054323, "max_abs": 18.799118041992188, "nrmse": 0.18858787417411804, "golden_absmax": 229.22557067871094, "rows": "all", "sim_wall_s": 0.06712894700103789, "profile": "fast", "sample": "vqa_rad_test_0000", "mode": "chain", "tt_metal": "18b718f8", "negative_control": "vision weights + N(0, 0.05*std)"}
-{"event": "done", "profile": "fast", "sample": "vqa_rad_test_0000", "mode": "chain", "tt_metal": "18b718f8", "negative_control": "vision weights + N(0, 0.05*std)"}
-[2026-12-11T02:20:31+09:00] exit 0
