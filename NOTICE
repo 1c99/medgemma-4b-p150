@@ -26,6 +26,7 @@ Third-party code used or followed
   The MedQA prompt template and answer-parsing patterns in code/tt_medgemma/host/ come from
   Google-Health/medgemma notebooks/evaluate_on_medqa.ipynb (https://github.com/Google-Health/medgemma), Apache-2.0.
   Hugging Face transformers (Gemma 3 modules, the fp32 CPU reference), Apache-2.0, a dependency.
+  tt-med-common (code/tt_medgemma/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 
 Data
   code/tt_medgemma/samples/vqa_rad_test_0000.png and the questions in eval files are from VQA-RAD (Lau et al. 2018,
