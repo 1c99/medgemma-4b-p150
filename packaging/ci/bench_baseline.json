@@ -1,0 +1,105 @@
+{
+ "schema": "tt-med-bench-baseline/1",
+ "port": "medgemma-4b-p150",
+ "host": "wavefive-r7-9700x",
+ "threshold": 0.15,
+ "source": "committed p150a evidence; AICLK was not recorded in those runs",
+ "metrics": {
+  "fast/decode_step_p50": {
+   "value": 19.973,
+   "unit": "ms",
+   "better": "lower",
+   "n": 96,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl",
+   "path": [
+    {
+     "row": "decode_step_device"
+    },
+    "ms",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0007,
+    "values": [
+     19.616,
+     19.629
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "accurate/decode_step_p50": {
+   "value": 29.776,
+   "unit": "ms",
+   "better": "lower",
+   "n": 96,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl",
+   "path": [
+    {
+     "row": "decode_step_device"
+    },
+    "ms",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0003,
+    "values": [
+     29.599,
+     29.609
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "m15_fast/decode_step_p50": {
+   "value": 19.921,
+   "unit": "ms",
+   "better": "lower",
+   "n": 96,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/medgemma-1.5-4b-it/p150_fast.jsonl",
+   "path": [
+    {
+     "row": "decode_step_device"
+    },
+    "ms",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0013,
+    "values": [
+     19.654,
+     19.628
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "m15_accurate/decode_step_p50": {
+   "value": 29.617,
+   "unit": "ms",
+   "better": "lower",
+   "n": 96,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/medgemma-1.5-4b-it/p150_accurate.jsonl",
+   "path": [
+    {
+     "row": "decode_step_device"
+    },
+    "ms",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0003,
+    "values": [
+     29.585,
+     29.577
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  }
+ }
+}

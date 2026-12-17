@@ -70,10 +70,51 @@ def check_pre_images(home: Path) -> None:
             assert got.startswith(want), f"{home / rel} is blob {got[:12]}, {patch.name} expects {want} (tt-metal 18b718f8)"
 
 
+def _lines(text: str) -> list[str]:
+    return re.findall(r"[^\n]*\n|[^\n]+$", text)
+
+
+def _apply_unified(patch: Path, root: Path) -> None:
+    """Apply a git unified diff with exact context and no fuzz, for a host with neither git nor patch (the serving
+    container). Only what these patches use: edits of existing files and new files."""
+    for section in re.split(r"^diff --git ", patch.read_bytes().decode("utf-8"), flags=re.M)[1:]:
+        dest = root / re.search(r"^\+\+\+ b/(\S+)$", section, flags=re.M).group(1)
+        new_file = re.search(r"^--- /dev/null$", section, flags=re.M) is not None
+        old = [] if new_file else _lines(dest.read_bytes().decode("utf-8"))
+        out, pos = [], 0
+        for hunk in re.split(r"^(?=@@ )", section, flags=re.M)[1:]:
+            header, *body = _lines(hunk)
+            start, count = re.match(r"@@ -(\d+)(?:,(\d+))? ", header).groups()
+            start = int(start) - (0 if count == "0" else 1)
+            want, got, last = [], [], ()
+            for line in body:
+                if line.startswith("\\"):
+                    for side in last:
+                        side[-1] = side[-1].rstrip("\n")
+                    continue
+                text = line[1:] if line.endswith("\n") else line[1:] + "\n"
+                last = {" ": (want, got), "-": (want,), "+": (got,)}[line[0]]
+                for side in last:
+                    side.append(text)
+            if old[start:start + len(want)] != want:
+                raise RuntimeError(f"{patch.name}: hunk {header.strip()} does not apply to {dest}")
+            out += old[pos:start] + got
+            pos = start + len(want)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes("".join(out + old[pos:]).encode("utf-8"))
+
+
 def _apply(patch: Path, root: Path) -> None:
     """git apply inside an enclosing git work tree resolves paths against that tree's root, skips every hunk and
-    exits 0; the ceiling keeps git from looking above `root`."""
-    tool = (["git", "apply", "--whitespace=nowarn"] if shutil.which("git") else ["patch", "-p1", "--forward", "-i"])
+    exits 0; the ceiling keeps git from looking above `root`. The serving container has neither git nor patch, so
+    there the patch is applied in Python; check_post_images verifies the result whichever way it was applied."""
+    if shutil.which("git"):
+        tool = ["git", "apply", "--whitespace=nowarn"]
+    elif shutil.which("patch"):
+        tool = ["patch", "-p1", "--forward", "-i"]
+    else:
+        _apply_unified(patch, root)
+        return
     env = {**os.environ, "GIT_CEILING_DIRECTORIES": str(root.parent)}
     subprocess.run([*tool, str(patch)], cwd=root, env=env, check=True)
 

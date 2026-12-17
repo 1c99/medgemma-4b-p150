@@ -36,6 +36,8 @@ source:
   # Patches 0001 and 0002 are applied in-process to copies of nine of these files (tt_medgemma.tt.overlay); the
   # image's tree stays unpatched, and the overlay checks each file against the pre-image blob its patch records.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common
     - models/tt_transformers
     - models/demos/multimodal/gemma3
@@ -98,7 +100,7 @@ verify:
   - "from tt_medgemma.api import MedGemma; from tt_medgemma.server.app import config_from_env as c; assert MedGemma.DEFAULT_WARMUP == 'text' and c({})['max_body_bytes'] == 32 << 20"
   - "from tt_medgemma.tt.overlay import patch_files; assert [p.name[:4] for p in patch_files()] == ['0001', '0002']"
   - "from pathlib import Path; from tt_medgemma.tt.overlay import check_pre_images; check_pre_images(Path('/opt/tt-metal'))"
-  - "import shutil; assert shutil.which('git') or shutil.which('patch'), 'the patch overlay needs git or patch'"
+  - "import tempfile; from pathlib import Path; from tt_medgemma.tt import overlay; ps = overlay.patch_files(); overlay._build(Path(tempfile.mkdtemp()) / 'o', Path('/opt/tt-metal'), ps, sorted({f for p in ps for f in overlay.touched(p)}), 'verify')"
   - "import ttnn; assert hasattr(ttnn, 'open_mesh_device') and hasattr(ttnn, 'DispatchCoreConfig')"
 
 card:
@@ -121,6 +123,7 @@ card:
   prerequisites: |
     - A Hugging Face login (`hf auth login`) on an account that accepted the google/medgemma-4b-it terms
     - For MedGemma-1.5-4B, the same account must also have accepted the google/medgemma-1.5-4b-it terms
+    - About 8.6 GB of free disk for the weights, fetched at serve time
   quickstart: |
     Send the VQA-RAD sample image shipped in this repo with its question to `/predict` on the serving port (20000 by default):
 
@@ -217,7 +220,7 @@ card:
     - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
   license:
     id: other
-    name: Health AI Developer Foundations Terms of Use
+    name: Health AI Developer Foundations
     link: https://developers.google.com/health-ai-developer-foundations/terms
   pipeline_tag: "image-text-to-text"
   base_model:

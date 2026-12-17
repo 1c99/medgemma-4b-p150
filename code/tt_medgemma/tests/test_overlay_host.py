@@ -56,6 +56,24 @@ def test_patch_applies_inside_an_outer_git_work_tree(fake):
     assert sys.modules[f"{PKG}.mod"].VALUE == 2
 
 
+def test_patch_applies_without_git_or_patch(fake, monkeypatch):
+    monkeypatch.setattr(overlay.shutil, "which", lambda name: None)  # the serving container ships neither
+    root = overlay.install()
+    assert (root / REL).read_text() == PATCHED
+    assert sys.modules[f"{PKG}.mod"].VALUE == 2
+
+
+def test_shipped_patches_apply_without_git_or_patch(tmp_path, monkeypatch):
+    try:
+        home = overlay.tt_metal_home()
+        overlay.check_pre_images(home)
+    except (RuntimeError, AssertionError, OSError):
+        pytest.skip("needs the pinned tt-metal tree")
+    paths = sorted({p for patch in overlay.patch_files() for p in overlay.touched(patch)})
+    monkeypatch.setattr(overlay.shutil, "which", lambda name: None)
+    overlay._build(tmp_path / "ovl", home, overlay.patch_files(), paths, "test")  # raises unless every post-image matches
+
+
 def test_build_that_misses_a_post_image_is_not_marked_applied(fake, monkeypatch):
     monkeypatch.setattr(overlay, "_apply", lambda patch, root: None)  # git apply that skipped every hunk, rc 0
     with pytest.raises(RuntimeError, match="post-image"):

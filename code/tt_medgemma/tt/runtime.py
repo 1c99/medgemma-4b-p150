@@ -97,7 +97,7 @@ def set_env(profile: Profile, cache_tag: str = "", weights_dir: Path | None = No
 
 DISPATCH_ENV = "TT_DISPATCH_CORE_TYPE"
 DISPATCH_MODES = ("eth", "worker", "auto")
-ETH_PATCH_MARKER = "single_chip_arch_1cq_no_dispatch_s"  # the sam3 p150 template's probe (refs/sam3-p150)
+ETH_PATCH_MARKER = "single_chip_arch_1cq_no_dispatch_s"  # a symbol the Blackhole ETH-dispatch patch adds to tt-metal
 
 
 def eth_dispatch_available() -> bool:
