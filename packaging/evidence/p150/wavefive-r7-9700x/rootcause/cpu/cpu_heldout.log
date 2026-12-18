@@ -1,0 +1,13 @@
+fp32 medqa:75: S=197 T=1 2.8s
+fp32 medqa:323: S=240 T=1 2.4s
+fp32 medqa:477: S=194 T=1 2.0s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+fp32 vqa_rad:83: S=293 T=3 17.8s
+fp32 vqa_rad:179: S=295 T=3 17.2s
+fp32 vqa_rad:261: S=293 T=3 17.5s
+bf16 medqa:75: S=197 T=1 13.8s
+bf16 medqa:323: S=240 T=1 16.8s
+bf16 medqa:477: S=194 T=1 13.5s
+bf16 vqa_rad:83: S=293 T=3 143.5s
+bf16 vqa_rad:179: S=295 T=3 137.2s
+bf16 vqa_rad:261: S=293 T=3 136.8s

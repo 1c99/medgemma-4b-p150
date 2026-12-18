@@ -6,6 +6,47 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- `code/scripts/rootcause_cpu.py`, `code/scripts/rootcause_device.py` and `code/scripts/rootcause_table.py`: the
+  development scripts of the root-cause run of the `accurate` profile (the fp32 reference tokens teacher-forced through
+  the CPU references and through the device, with every decoder layer read back). The package does not use them at
+  run time.
+- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+  [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
+  the reference manifest `eval/v2/reference_manifest.v2.json`.
+- The post-fix measurement of the fixed `accurate` profile, a separate run of the same check that does not replace the
+  verdict: `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.2026-12-17-fix.json`.
+- Task accuracy against the dataset answers, first run and post-fix, as context next to the verdict:
+  `packaging/evidence/p150/wavefive-r7-9700x/task-accuracy/`.
+- The root-cause record of the `accurate` profile's drift from fp32:
+  `packaging/evidence/p150/wavefive-r7-9700x/rootcause/`.
+- Speed of the fixed `accurate` profile: `packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-17/speed/`
+  and its decode trace.
+
+### Changed
+
+- `accurate` profile: decoder activations in bf16 (tt_transformers wrote the prefill Q, the attention output
+  projection, the gated MLP product and the down projection in bfloat8_b), the MLP GELU in its tanh form (GELU_TANH)
+  instead of the fast-approximate lookup table, and decoder RMSNorm and the LM head at HiFi4 with fp32 accumulation:
+  the four settings where the device's drift from fp32 entered (`packaging/evidence/p150/wavefive-r7-9700x/rootcause/`).
+  Decode SDPA also runs at HiFi4 with fp32 accumulation. Traced decode on the p150a goes from 29.8 to 32.2 ms per
+  token (`docs/PERFORMANCE.md`). `fast` is unchanged.
+- The container package pins `torch==2.11.0` (the CPU wheel, tt-metal `18b718f8`'s own pin), and its verify step
+  checks it.
+- The README's Validation section is now an Accuracy section, and `docs/VALIDATION.md` points to `docs/ACCURACY.md`.
+- The README speed table and the model card read the `accurate` columns from the 2026-12-17 measurement of the fixed
+  profile (`packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-17/speed/`); `fast` still reads the
+  2026-12-11 run.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub on 2026-12-18
+  (`gr00t-h-p150`, `cosmos-h-dreams-p150`, `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150` and
+  `totalsegmentator-p150`) and no unpublished one (the earlier list had 404 links).
+
 ## [0.1.2] - 2026-12-17
 
 ### Removed

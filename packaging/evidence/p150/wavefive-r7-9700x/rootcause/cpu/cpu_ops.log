@@ -1,0 +1,6 @@
+fp32 medqa:75: S=197 T=1 2.1s
+fp32 medqa:323: S=240 T=1 2.5s
+fp32 medqa:477: S=194 T=1 2.0s
+bf16 medqa:75: S=197 T=1 13.8s
+bf16 medqa:323: S=240 T=1 16.9s
+bf16 medqa:477: S=194 T=1 13.6s

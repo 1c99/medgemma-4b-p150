@@ -35,7 +35,7 @@ from dataclasses import dataclass
 import torch
 
 from tt_medgemma.tt.profiles import Profile
-from tt_medgemma.tt.runtime import decode_trace_default, ttnn_dtype
+from tt_medgemma.tt.runtime import apply_lm_head_kernel, decode_trace_default, decoder_norm_kernel, ttnn_dtype
 
 TILE_SEQ = 128  # tt_transformers prefill asserts seq_len % 128 == 0
 
@@ -69,12 +69,14 @@ class TextDecoder:
         import ttnn
         from models.tt_transformers.tt.model import Transformer
 
-        self.ttnn, self.mesh, self.args, self.state_dict = ttnn, mesh, args, state_dict
+        self.ttnn, self.mesh, self.args, self.state_dict, self.profile = ttnn, mesh, args, state_dict, profile
         self.dtype = ttnn_dtype(profile.lm_head_dtype)
         shell_args = copy.copy(args)
         shell_args.n_layers = 0  # embedding, RoPE, norm and LM head only; layers come from layer()
-        self.shell = Transformer(args=shell_args, dtype=self.dtype, mesh_device=mesh, state_dict=state_dict,
-                                 weight_cache_path=args.weight_cache_path(self.dtype))
+        with decoder_norm_kernel(mesh, profile):
+            self.shell = Transformer(args=shell_args, dtype=self.dtype, mesh_device=mesh, state_dict=state_dict,
+                                     weight_cache_path=args.weight_cache_path(self.dtype))
+        apply_lm_head_kernel(self.shell.lm_head, mesh, profile)
         self.n_layers = args.n_layers
         self.resident = resident_default() if resident is None else resident
         self._blocks = {}
@@ -84,9 +86,11 @@ class TextDecoder:
     def layer(self, i: int):
         from models.tt_transformers.tt.decoder import TransformerBlock
 
-        return TransformerBlock(args=self.args, mesh_device=self.mesh, tt_ccl=self.shell.tt_ccl, dtype=self.dtype,
-                                state_dict=self.state_dict, weight_cache_path=self.args.weight_cache_path(self.dtype),
-                                layer_num=i, transformation_mats=self.shell.trans_mats_dict)
+        with decoder_norm_kernel(self.mesh, self.profile):
+            return TransformerBlock(args=self.args, mesh_device=self.mesh, tt_ccl=self.shell.tt_ccl, dtype=self.dtype,
+                                    state_dict=self.state_dict,
+                                    weight_cache_path=self.args.weight_cache_path(self.dtype),
+                                    layer_num=i, transformation_mats=self.shell.trans_mats_dict)
 
     def block(self, i: int):
         if not self.resident:

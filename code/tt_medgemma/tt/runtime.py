@@ -182,6 +182,47 @@ def _apply_decoder_precision(args, profile: Profile) -> None:
     args.model_config["DECODERS_OPTIMIZATIONS"] = args.optimizations
 
 
+def apply_mlp_activation(args, profile: Profile) -> None:
+    """tt_transformers maps gelu_pytorch_tanh to GELU with fast_and_approximate_mode (UnaryWithParam(GELU, 1.0)), a
+    piecewise-linear LUT; a profile without `mlp_gelu_approx` runs ttnn's GELU_TANH, the tanh form in fp32 that
+    gelu_pytorch_tanh names."""
+    if profile.mlp_gelu_approx:
+        return
+    import ttnn
+
+    act = args.mlp_activation_type
+    if getattr(act, "op_type", act) != ttnn.UnaryOpType.GELU:
+        raise RuntimeError(f"profile {profile.name}: expected a GELU MLP activation, ModelArgs has {act}")
+    args.mlp_activation_type = ttnn.UnaryWithParam(ttnn.UnaryOpType.GELU_TANH)
+
+
+@contextmanager
+def decoder_norm_kernel(mesh, profile: Profile):
+    """tt_transformers' RMSNorm fixes its kernel (HiFi2, fp32 accumulation) in __init__; the decoder's norms built
+    inside this block (the four block norms, the q/k norms and the final norm) take the profile's `decoder_norm`."""
+    if profile.decoder_norm is None:
+        yield
+        return
+    from models.common.rmsnorm import RMSNorm
+
+    cfg, init = kernel_config(mesh, profile.decoder_norm), RMSNorm.__init__
+
+    def init_with_kernel(self, *args, **kwargs):
+        init(self, *args, **kwargs)
+        self.compute_kernel_config_hifi2 = cfg  # the one kernel RMSNorm.forward passes to ttnn.rms_norm
+    RMSNorm.__init__ = init_with_kernel
+    try:
+        yield
+    finally:
+        RMSNorm.__init__ = init
+
+
+def apply_lm_head_kernel(lm_head, mesh, profile: Profile) -> None:
+    """tt_transformers' LMHead runs HiFi2 without fp32 accumulation; a profile's `lm_head` kernel replaces it."""
+    if profile.lm_head is not None:
+        lm_head.compute_kernel_config = kernel_config(mesh, profile.lm_head)
+
+
 def cap_sdpa_prefill_chunks(args, profile: Profile) -> None:
     """Wrap ModelArgs' prefill SDPA program config so no q/k chunk exceeds the profile's cap."""
     cap = profile.sdpa_prefill_max_chunk
@@ -212,12 +253,13 @@ def pin_sdpa_decode_chunk(args, profile: Profile) -> None:
 
 def make_args(mesh, profile: Profile, max_seq_len: int = 1024, cache_tag: str = "", weights_dir: Path | None = None):
     """gemma3 ModelArgs with the profile's decoder precision written over gemma3's single-device
-    defaults (it forces SDPA prefill to HiFi4 without fp32 acc and SDPA decode to HiFi2-NA)."""
+    defaults (it forces SDPA prefill to HiFi4 without fp32 acc and SDPA decode to HiFi2-NA), and its MLP GELU."""
     set_env(profile, cache_tag, weights_dir)
     from models.demos.multimodal.gemma3.tt.model_config import ModelArgs
 
     args = ModelArgs(mesh, max_batch_size=1, max_seq_len=max_seq_len)
     _apply_decoder_precision(args, profile)
+    apply_mlp_activation(args, profile)
     cap_sdpa_prefill_chunks(args, profile)
     pin_sdpa_decode_chunk(args, profile)
     return args
