@@ -27,7 +27,7 @@ def test_the_p150_speed_table_is_the_speed_records_render_and_cites_each_value(c
     assert table.startswith(f"| {profile} profile, batch 1 | value |")
     cells = [ln.rsplit("|", 2)[-2].strip() for ln in table.splitlines()[2:]]
     assert cells and all(" ms" in c and "p150" in c for c in cells)
-    cited = {t for t, f, _ in cn.sources if f == f"{W}/speed/p150_{profile}.jsonl"}
+    cited = {t for t, f, _ in cn.sources if f == f"{cn.proot(profile)}/speed/p150_{profile}.jsonl"}
     assert set(cells) <= cited
 
 
@@ -50,11 +50,11 @@ def test_the_p150_runs_table_counts_passed_tests_and_failed_gates(cn):
 def test_the_p150_runs_table_reports_decode_top1_misses_apart_from_the_gates(cn):
     import json
 
-    rep = json.loads((EVIDENCE / "stage_report.json").read_text())["runs"]
     rows = {ln.split("|")[1].strip(): [c.strip() for c in ln.split("|")[2:4]] for ln in cn.p150_runs_table().splitlines()}
     gates = next(v for k, v in rows.items() if k.startswith("Per-stage reruns inside their frozen gates"))
     top1 = next(v for k, v in rows.items() if k.startswith("KV-cache decode reruns with fp32's top-1"))
     for i, p in enumerate(("fast", "accurate")):
+        rep = json.loads((REPO / cn.proot(p) / "stage_report.json").read_text())["runs"]
         gated = [v for k, v in rep.items() if f"_{p}_" in k and (v.get("gated") or v.get("negative_control"))]
         decode = [v for k, v in rep.items() if k.startswith(f"decode_{p}_")]
         assert gates[i] == f"{sum(v['verdict'] in ('pass', 'negative control fails its gates') for v in gated)}/{len(gated)}"
@@ -88,8 +88,8 @@ def test_the_medgemma_1_5_table_cites_its_own_fp32_reference_and_device_runs(cn)
     files = {f for _, f, _ in cn.sources}
     assert "eval/medgemma-1.5-4b-it/results_fp32_cpu.json" in files
     for p in ("fast", "accurate"):
-        ran = (EVIDENCE / "medgemma-1.5-4b-it" / "eval_full" / f"results_tt_{p}_gate.json").is_file()
-        assert ran == (f"{W}/medgemma-1.5-4b-it/eval_full/results_tt_{p}_gate.json" in files)
+        ran = (REPO / cn.proot(p) / "medgemma-1.5-4b-it" / "eval_full" / f"results_tt_{p}_gate.json").is_file()
+        assert ran == (f"{cn.proot(p)}/medgemma-1.5-4b-it/eval_full/results_tt_{p}_gate.json" in files)
     body = [ln.split("|")[1:-1] for ln in lines[2:]]
     assert len(body) == 6 and all(len(c) == 5 and c[4].strip().isdigit() for c in body)
 

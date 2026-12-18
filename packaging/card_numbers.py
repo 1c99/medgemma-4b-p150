@@ -6,7 +6,9 @@
 
 Not shipped. Sources: eval/results_fp32_cpu.json (fp32 CPU, phase 1), eval/sim/*.json and eval/sim/runs/*.jsonl
 (ttsim), packaging/evidence/sim_tt.*.smoke.json (the tt server run), code/tt_medgemma/tests/*.gates.json, and the
-p150 runs: packaging/evidence/p150/wavefive-r7-9700x/ (the WAVEFIVE test PC; speed under its speed/).
+p150 runs: packaging/evidence/p150/wavefive-r7-9700x/ (the WAVEFIVE test PC; speed under its speed/). The `accurate`
+columns of the p150 tables read accurate-fix-2026-12-17/ under it: the accurate row of commit adfb639, measured
+2026-12-17 (the 2026-12-11 accurate files measured the old row and only feed the before/after speed table).
 """
 
 import argparse
@@ -250,6 +252,12 @@ def limitation_numbers() -> dict:
 
 
 P150 = "packaging/evidence/p150/wavefive-r7-9700x"
+ACC = f"{P150}/accurate-fix-2026-12-17"  # the accurate row of adfb639, measured on 2026-12-17
+
+
+def proot(profile: str) -> str:
+    """Evidence root of a profile's p150 rows: `accurate` changed on 2026-12-17 (adfb639) and was re-measured."""
+    return ACC if profile == "accurate" else P150
 
 
 def _speed_module():
@@ -263,7 +271,7 @@ def _speed_module():
 
 def p150_speed_table(profile: str, f: str = "", label: str = "") -> str:
     """speed_table.py --render of <P150>/speed/p150_<profile>.jsonl (latest record per row), cited."""
-    st, f = _speed_module(), f or f"{P150}/speed/p150_{profile}.jsonl"
+    st, f = _speed_module(), f or f"{proot(profile)}/speed/p150_{profile}.jsonl"
     records = [json.loads(x) for x in (ROOT / f).read_text().splitlines() if x.strip()]
     latest = {r["row"]: r for r in records if r["profile"] == profile}
     lines = [f"| {label}{profile} profile, batch 1 | value |", "|---|---|"]
@@ -275,8 +283,8 @@ def p150_speed_table(profile: str, f: str = "", label: str = "") -> str:
 
 
 def _p150_eval(profile: str, split: str) -> tuple[dict, dict, str]:
-    f = f"{P150}/eval_full/results_tt_{profile}_{split}.json"
-    c = f"{P150}/eval_full/compare_fp32_vs_tt_{profile}_{split}.json"
+    f = f"{proot(profile)}/eval_full/results_tt_{profile}_{split}.json"
+    c = f"{proot(profile)}/eval_full/compare_fp32_vs_tt_{profile}_{split}.json"
     return json.loads((ROOT / f).read_text())["splits"][split], json.loads((ROOT / c).read_text())["splits"][split], f
 
 
@@ -296,7 +304,7 @@ def p150_eval_table() -> str:
         for task, name in (("medqa", "Answer agreement with fp32 CPU, MedQA letter"),
                            ("vqa_rad", "Answer text = fp32 CPU, VQA-RAD (all 100 questions, exact generated text)")):
             cells = [cite(f"{res[p][1][task]['prediction_agreement']:.2f}",
-                          f"{P150}/eval_full/compare_fp32_vs_tt_{p}_{split}.json",
+                          f"{proot(p)}/eval_full/compare_fp32_vs_tt_{p}_{split}.json",
                           f"splits.{split}.{task}.prediction_agreement") for p in ("fast", "accurate")]
             n = cite(str(res["fast"][1][task]["n"]), f"{P150}/eval_full/compare_fp32_vs_tt_fast_{split}.json",
                      f"splits.{split}.{task}.n")
@@ -317,49 +325,55 @@ def _junit(name: str, where: str = P150) -> str:
 
 
 def p150_runs_table() -> str:
-    rep = json.loads((ROOT / f"{P150}/stage_report.json").read_text())["runs"]
-    srf = f"{P150}/stage_report.json"
+    reps = {p: json.loads((ROOT / f"{proot(p)}/stage_report.json").read_text())["runs"] for p in ("fast", "accurate")}
+    srfs = {p: f"{proot(p)}/stage_report.json" for p in ("fast", "accurate")}
+    srf = f"{P150}/stage_report.json`, `{ACC}/stage_report.json"
     mask = {}
     for p in ("fast", "accurate"):
-        f = f"{P150}/gemma3-image-mask/check_tt_{p}.jsonl"
+        f = f"{proot(p)}/gemma3-image-mask/check_tt_{p}.jsonl"
         v = [json.loads(x) for x in (ROOT / f).read_text().splitlines() if '"verdict"' in x]
         ok = next(x for x in v if x["variant"] == "patched")["pass"] and not next(
             x for x in v if x["variant"] == "negctl_no_causality")["pass"]
         mask[p] = cite("pass" if ok else "FAIL", f, "event=verdict: patched pass, negctl_no_causality fails")
 
     def verdicts(profile: str, pred) -> str:
-        runs = {k: v for k, v in rep.items() if f"_{profile}_" in k and pred(k)}
+        rep = reps[profile]
+        runs = {k: v for k, v in rep.items() if f"_{profile}_" in k and pred(rep[k])}
         ok = [k for k, v in runs.items() if v["verdict"] in ("pass", "negative control fails its gates")]
-        return cite(f"{len(ok)}/{len(runs)}", srf, f"runs[{profile}, {pred.__doc__}] verdict pass or control fails")
+        return cite(f"{len(ok)}/{len(runs)}", srfs[profile], f"runs[{profile}, {pred.__doc__}] verdict pass or control fails")
 
-    def gated(k):
+    def gated(r):
         """gated runs and negative controls"""
-        return bool(rep[k].get("gated") or rep[k].get("negative_control"))
+        return bool(r.get("gated") or r.get("negative_control"))
 
     def top1(profile: str) -> str:
-        runs = {k: v for k, v in rep.items() if k.startswith(f"decode_{profile}_")}
+        runs = {k: v for k, v in reps[profile].items() if k.startswith(f"decode_{profile}_")}
         ok = [k for k, v in runs.items() if not v["top1_violations"]]
-        return cite(f"{len(ok)}/{len(runs)}", srf, f"runs[decode_{profile}_*] with no top1_violations")
+        return cite(f"{len(ok)}/{len(runs)}", srfs[profile], f"runs[decode_{profile}_*] with no top1_violations")
 
     lines = ["| check on the p150 | fast | accurate | evidence |", "| --- | --- | --- | --- |",
              f"| `test_pcc_device.py -m device` (vision and decoder stages, perturbed-weights control; both profiles in one run) "
-             f"| {_junit('device_tests_pcc')} | (same run) | `{P150}/device_tests_pcc.xml` |",
+             f"| {_junit('device_tests_pcc')} | {_junit('device_tests_pcc', ACC)} | `{P150}/device_tests_pcc.xml`, "
+             f"`{ACC}/device_tests_pcc.xml` |",
              f"| `test_e2e_device.py` (shipped samples' first token, gate and held-out answer agreement at N 1) | "
-             f"{_junit('device_tests_e2e_fast')} | {_junit('device_tests_e2e_accurate')} | `{P150}/device_tests_e2e_*.xml` |",
+             f"{_junit('device_tests_e2e_fast')} | {_junit('device_tests_e2e_accurate', ACC)} | `{P150}/device_tests_e2e_fast.xml`, "
+             f"`{ACC}/device_tests_e2e_accurate.xml` |",
              f"| Gemma3 image-mask check, decoder layer 0 (patch 0001 tracks HF with the mask, unpatched tracks HF without "
-             f"it, the no-causality control fails) | {mask['fast']} | {mask['accurate']} | `{P150}/gemma3-image-mask/` |",
+             f"it, the no-causality control fails) | {mask['fast']} | {mask['accurate']} | `{P150}/gemma3-image-mask/`, "
+             f"`{ACC}/gemma3-image-mask/` |",
              f"| Per-stage reruns inside their frozen gates (negative controls: failing them) | {verdicts('fast', gated)} | "
              f"{verdicts('accurate', gated)} | `{srf}` |",
              f"| KV-cache decode reruns with fp32's top-1 at prefill and every decode step (prompts: text, long text, "
              f"chest X-ray, VQA-RAD image) | {top1('fast')} | {top1('accurate')} | `{srf}` |",
              f"| `test_e2e_device.py` at `MEDGEMMA_E2E_N=100` (the N=100 gates, both tasks, 100 rows per split and task) | "
-             f"{_junit('device_tests_e2e_n100_fast', N100)} | {_junit('device_tests_e2e_n100_accurate', N100)} | `{N100}/` |",
+             f"{_junit('device_tests_e2e_n100_fast', N100)} | {_junit('device_tests_e2e_n100_accurate', ACC + '/e2e_n100')} | "
+             f"`{N100}/`, `{ACC}/e2e_n100/` |",
              f"| Traced decode logits bitwise equal to untraced (fp32 bits), teacher-forced on the same tokens (six "
              f"requests in serving order: text, text, VQA-RAD image, chest X-ray, long text, text; 16 steps each; a request "
-             f"that captures a trace runs that step eagerly) | {trace_equal(TRACE, 'fast')} | {trace_equal(TRACE, 'accurate')} "
-             f"| `{TRACE}/decode_trace_*.jsonl` |",
-             f"| Server smoke, `POST /predict` answered (8 new tokens) | {smokes('fast')} | {smokes('acc')} | "
-             f"`{P150}/image_path/` |"]
+             f"that captures a trace runs that step eagerly) | {trace_equal(TRACE, 'fast')} | {trace_equal(ACC + '/trace', 'accurate')} "
+             f"| `{TRACE}/decode_trace_fast.jsonl`, `{ACC}/trace/decode_trace_accurate.jsonl` |",
+             f"| Server smoke, `POST /predict` answered (8 new tokens) | {smokes('fast')} | {smokes('acc', ACC)} | "
+             f"`{P150}/image_path/`, `{ACC}/image_path/` |"]
     return "\n".join(lines)
 
 
@@ -371,10 +385,10 @@ def trace_equal(where: str, profile: str) -> str:
                 f"(+{len(steps) - len(replayed)} capture steps eager)", f, "event=step rows with replayed, bitwise_equal")
 
 
-def smokes(tag: str) -> str:
-    files = sorted((ROOT / f"{P150}/image_path").glob(f"srv_{tag}_*.smoke.json"))
+def smokes(tag: str, where: str = P150) -> str:
+    files = sorted((ROOT / f"{where}/image_path").glob(f"srv_{tag}_*.smoke.json"))
     ok = sum(json.loads(x.read_text()).get("predict_status") == 200 for x in files)
-    return cite(f"{ok}/{len(files)}", f"{P150}/image_path/srv_{tag}_*.smoke.json", "predict_status 200")
+    return cite(f"{ok}/{len(files)}", f"{where}/image_path/srv_{tag}_*.smoke.json", "predict_status 200")
 
 
 def n100_table(model: str = "") -> str:
@@ -398,7 +412,7 @@ def n100_table(model: str = "") -> str:
                               ("vqa_rad", "gate", "VQA-RAD, gate split"), ("vqa_rad", "heldout", "VQA-RAD, held-out split")):
         cells = []
         for p in ("fast", "accurate"):
-            f = f"{P150}/{sub}eval_full/results_tt_{p}_{split}.json"
+            f = f"{proot(p)}/{sub}eval_full/results_tt_{p}_{split}.json"
             v = e2e_mod.task_agreement(json.loads((ROOT / f).read_text()), fp32, split, task)
             g = gates[f"{p}:{split}.{task}_answer_agreement"]
             cells.append(cite(f"{v:.2f}", f, f"test_e2e_device.task_agreement vs {fp32f}") + ", >= "
@@ -437,7 +451,7 @@ def m15_eval_table() -> str:
                 ("medqa", "accuracy", "n", "MedQA 4-option accuracy (letter scoring)", ".2f")):
             cells = []
             for p in ("fast", "accurate"):
-                f = f"{P150}/{M15}/eval_full/results_tt_{p}_{split}.json"
+                f = f"{proot(p)}/{M15}/eval_full/results_tt_{p}_{split}.json"
                 if (ROOT / f).is_file():
                     m = json.loads((ROOT / f).read_text())["splits"][split][task]["metrics"]
                     cells.append(cite(format(m[key], fmt), f, f"splits.{split}.{task}.metrics.{key}"))
@@ -453,15 +467,18 @@ M15_P150 = f"{P150}/{M15}"
 
 
 def m15_runs_table() -> str:
-    """MedGemma-1.5-4B on the p150: its device tests against its own frozen gates, the stage report, traced decode."""
-    rep = json.loads((ROOT / f"{M15_P150}/stage_report.json").read_text())["runs"]
-    srf = f"{M15_P150}/stage_report.json"
-    tests = f"{M15_P150}/tests"
+    """MedGemma-1.5-4B on the p150: its device tests against its own frozen gates, the stage report, traced decode.
+    `accurate` reads the 2026-12-17 runs of the adfb639 row (proot)."""
+    m15 = {p: f"{proot(p)}/{M15}" for p in ("fast", "accurate")}
+    reps = {p: json.loads((ROOT / f"{m15[p]}/stage_report.json").read_text())["runs"] for p in m15}
+    srfs = {p: f"{m15[p]}/stage_report.json" for p in m15}
+    tests = {p: f"{m15[p]}/tests" for p in m15}
+    srf = f"{srfs['fast']}`, `{srfs['accurate']}"
 
     def count(profile: str, pred, ok, what: str) -> str:
-        runs = {k: v for k, v in rep.items() if f"_{profile}_" in k and pred(k, v)}
+        runs = {k: v for k, v in reps[profile].items() if f"_{profile}_" in k and pred(k, v)}
         good = [k for k, v in runs.items() if ok(v)]
-        return cite(f"{len(good)}/{len(runs)}", srf, f"runs[{profile}, {what}]")
+        return cite(f"{len(good)}/{len(runs)}", srfs[profile], f"runs[{profile}, {what}]")
 
     def gated(profile: str) -> str:
         return count(profile, lambda k, v: v.get("gated") and not v.get("negative_control"),
@@ -472,8 +489,9 @@ def m15_runs_table() -> str:
                      lambda v: v["verdict"] == "negative control fails its gates", "controls with a gated stage that fail it")
 
     def ungated_controls(profile: str) -> str:
-        names = sorted(k for k, v in rep.items() if f"_{profile}_" in k and v.get("negative_control") and not v.get("gated"))
-        return cite(f"{len(names)} ({', '.join(f'`{n}`' for n in names)})", srf,
+        names = sorted(k for k, v in reps[profile].items()
+                       if f"_{profile}_" in k and v.get("negative_control") and not v.get("gated"))
+        return cite(f"{len(names)} ({', '.join(f'`{n}`' for n in names)})", srfs[profile],
                     f"runs[{profile}, negative_control and not gated]")
 
     def top1(profile: str) -> str:
@@ -488,9 +506,11 @@ def m15_runs_table() -> str:
         f"| gemma3 `ModelArgs` of both checkpoints, attributes compared / differing apart from names and paths | "
         f"{differ} / {unexpected} | (fast only) | `{M15_P150}/model_args_diff.json` |",
         f"| `test_pcc_device.py -m device` (vision and decoder stages against the MedGemma-1.5-4B gates, perturbed-weights "
-        f"control; both profiles in one run) | {_junit('device_tests_pcc', tests)} | (same run) | `{tests}/` |",
+        f"control; both profiles in one run) | {_junit('device_tests_pcc', tests['fast'])} | "
+        f"{_junit('device_tests_pcc', tests['accurate'])} | `{tests['fast']}/`, `{tests['accurate']}/` |",
         f"| `test_e2e_device.py` at `MEDGEMMA_E2E_N=100` (the MedGemma-1.5-4B N=100 gates) | "
-        f"{_junit('device_tests_e2e_n100_fast', tests)} | {_junit('device_tests_e2e_n100_accurate', tests)} | `{tests}/` |",
+        f"{_junit('device_tests_e2e_n100_fast', tests['fast'])} | {_junit('device_tests_e2e_n100_accurate', tests['accurate'])} "
+        f"| `{tests['fast']}/`, `{tests['accurate']}/` |",
         f"| Runs gated and inside their frozen gates | {gated('fast')} | "
         f"{gated('accurate')} | `{srf}` |",
         f"| Negative controls with a gated stage, failing it | {controls('fast')} | {controls('accurate')} | `{srf}` |",
@@ -499,7 +519,34 @@ def m15_runs_table() -> str:
         f"| KV-cache decode runs with fp32's top-1 at prefill and every decode step (prompts: text, long text, chest "
         f"X-ray, VQA-RAD image) | {top1('fast')} | {top1('accurate')} | `{srf}` |",
         f"| Traced decode logits bitwise equal to untraced (fp32 bits), six requests in serving order, 16 steps each | "
-        f"{trace_equal(f'{M15_P150}/trace', 'fast')} | {trace_equal(f'{M15_P150}/trace', 'accurate')} | `{M15_P150}/trace/` |"])
+        f"{trace_equal(m15['fast'] + '/trace', 'fast')} | {trace_equal(m15['accurate'] + '/trace', 'accurate')} | "
+        f"`{m15['fast']}/trace/`, `{m15['accurate']}/trace/` |"])
+
+
+def speed_cost_table() -> str:
+    """The accurate row's speed before (2026-12-11, the old row) and after (2026-12-17, the adfb639 row), p50."""
+    st = _speed_module()
+
+    def p50(f: str) -> dict:
+        recs = [json.loads(x) for x in (ROOT / f).read_text().splitlines() if x.strip()]
+        return {r["row"]: r for r in recs if r["profile"] == "accurate"}
+
+    files = {(m, w): (f"{w}/speed/{m}p150_accurate.jsonl") for m in ("", f"{M15}/") for w in (P150, ACC)}
+    recs = {k: p50(f) for k, f in files.items()}
+    lines = ["| accurate profile, p50 before (old row, 2026-12-11) -> after (adfb639 row, 2026-12-17) | MedGemma-4B | "
+             "MedGemma-1.5-4B |", "|---|---|---|"]
+    for key, row in st.ROWS.items():
+        cells = []
+        for m in ("", f"{M15}/"):
+            a, b = recs[(m, P150)].get(key), recs[(m, ACC)].get(key)
+            if not (a and b):
+                cells.append("not run")
+                continue
+            x, y = a["ms"]["p50"], b["ms"]["p50"]
+            cells.append(cite(f"{x:.1f}", files[(m, P150)], f"row={key} p50 ({a['time']})") + " -> "
+                         + cite(f"{y:.1f}", files[(m, ACC)], f"row={key} p50 ({b['time']})") + f" ms ({100 * (y / x - 1):+.1f}%)")
+        lines.append(f"| {row.label} | {cells[0]} | {cells[1]} |")
+    return "\n".join(lines)
 
 
 def m15_tables() -> list[str]:
@@ -508,9 +555,8 @@ def m15_tables() -> list[str]:
     tables = [m15_eval_table(), n100_table(M15)]
     if (ROOT / f"{M15_P150}/stage_report.json").is_file() and (ROOT / f"{M15_P150}/tests/device_tests_pcc.xml").is_file():
         tables.append(m15_runs_table())
-    speed = P150 + "/speed/{M15}/p150_{p}.jsonl"
     for p in ("fast", "accurate"):
-        f = speed.format(M15=M15, p=p)
+        f = f"{proot(p)}/speed/{M15}/p150_{p}.jsonl"
         if (ROOT / f).is_file():
             tables.append(p150_speed_table(p, f, "MedGemma-1.5-4B, "))
     return tables
@@ -519,8 +565,8 @@ def m15_tables() -> list[str]:
 def p150_tables() -> list[str]:
     if not (ROOT / f"{P150}/speed/p150_fast.jsonl").is_file():
         return []
-    return [p150_runs_table(), p150_eval_table(), n100_table(), p150_speed_table("fast"), p150_speed_table("accurate")] \
-        + m15_tables()
+    return [p150_runs_table(), p150_eval_table(), n100_table(), p150_speed_table("fast"), p150_speed_table("accurate"),
+            speed_cost_table()] + m15_tables()
 
 
 def write_card(acc: str, stages: str, neg: str, lim: dict, extra: list[str] = ()) -> None:

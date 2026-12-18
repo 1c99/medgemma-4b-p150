@@ -1,6 +1,7 @@
 # Samples
 
-> **Release v0.1.1.** The `*.reference.json` files described here are not in this release.
+> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
+> results are in `docs/ACCURACY.md`.
 
 
 | file | source | licence | sha256 |

@@ -33,6 +33,10 @@ def test_manifest_runtime_packages_are_project_dependencies(project):
     manifest = yaml.safe_load((ROOT / "tt-model.yaml").read_text())
     deps = {name(x): x for x in project["dependencies"]}
     for req in manifest["runtime"]["packages"]:
+        if name(req) == "torch":
+            # The images torch is tt-metal 18b718f8s pin (CPU wheel); the pip project takes torch from the tt-metal env.
+            assert req == "torch==2.11.0", req
+            continue
         assert deps.get(name(req)) == req, f"runtime.packages {req!r} != pyproject {deps.get(name(req))!r}"
     assert manifest["weights"]["revision"] == manifest["serve"]["env"]["TT_WEIGHTS_REVISION"]
 

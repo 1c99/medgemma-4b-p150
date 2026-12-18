@@ -1,0 +1,1633 @@
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=96 open gold='right' pred='Right'
+vqa_rad row=67 open gold='pulmonary/lymphatic' pred='Chest'
+vqa_rad row=284 closed gold='yes' pred='Abnormal'
+vqa_rad row=50 open gold='mid left subclavian vein' pred='Left subclavian vein'
+vqa_rad row=135 closed gold='yes' pred='Yes'
+vqa_rad row=286 open gold='mediport' pred='Rib'
+vqa_rad row=429 closed gold='no' pred='No'
+vqa_rad row=227 closed gold='yes' pred='Yes'
+vqa_rad row=169 open gold='gallbladder' pred='Hypodense lesion'
+vqa_rad row=209 open gold='intestines' pred='Small bowel'
+vqa_rad row=268 closed gold='no' pred='No'
+vqa_rad row=378 open gold='axial' pred='Axial'
+vqa_rad row=99 closed gold='yes' pred='Yes'
+vqa_rad row=0 closed gold='yes' pred='No.'
+vqa_rad row=181 closed gold='no' pred='No.'
+vqa_rad row=142 open gold='right hemisphere' pred='Right'
+vqa_rad row=384 open gold='appendicitis' pred='Peritonitis'
+vqa_rad row=437 closed gold='yes' pred='Yes'
+vqa_rad row=389 closed gold='no' pred='No'
+vqa_rad row=100 closed gold='yes' pred='Yes'
+vqa_rad row=300 closed gold='yes' pred='No'
+vqa_rad row=392 closed gold='yes' pred='Yes'
+vqa_rad row=117 open gold='coronal plane?' pred='Transverse diameter'
+vqa_rad row=264 closed gold='yes' pred='Yes'
+vqa_rad row=183 open gold='maxillary sinuses' pred='Fluid'
+vqa_rad row=370 open gold='soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy' pred='Small bowel obstruction'
+vqa_rad row=337 open gold='2.5cm x 1.7cm x 1.6cm' pred='Unknown'
+vqa_rad row=5 closed gold='no' pred='Yes'
+vqa_rad row=423 closed gold='yes' pred='Yes'
+vqa_rad row=380 closed gold='no' pred='Normal'
+vqa_rad row=295 open gold='anterior mediastinum' pred='Left lung'
+vqa_rad row=376 open gold='mri' pred='CT'
+vqa_rad row=81 open gold='the base of the cecum' pred='Aorta'
+vqa_rad row=310 open gold='mri' pred='MRI'
+vqa_rad row=42 closed gold='no' pred='Possible'
+vqa_rad row=65 open gold='cardiomegaly with pulmonary edema' pred='Cardiomegaly'
+vqa_rad row=149 open gold='csf' pred='CSF'
+vqa_rad row=445 open gold='on the right shoulder.' pred='Right chest'
+vqa_rad row=115 closed gold='yes' pred='Yes'
+vqa_rad row=26 closed gold='no' pred='No'
+vqa_rad row=444 closed gold='yes' pred='Yes'
+vqa_rad row=87 closed gold='yes' pred='No'
+vqa_rad row=121 open gold='axial' pred='Axial'
+vqa_rad row=119 open gold='mri - t2 weighted' pred='MRI'
+vqa_rad row=58 closed gold='yes' pred='Yes'
+vqa_rad row=443 open gold='psoas muscle' pred='Ileum'
+vqa_rad row=450 open gold='anterior mediastinum' pred='Right lung'
+vqa_rad row=287 closed gold='no' pred='No'
+vqa_rad row=362 closed gold='yes' pred='Yes'
+vqa_rad row=369 open gold='t2-weighted' pred='T2-weighted'
+vqa_rad row=223 open gold='posterior-anterior' pred='Patient-oriented'
+vqa_rad row=138 closed gold='no' pred='Hemorrhage'
+vqa_rad row=318 closed gold='yes' pred='Yes'
+vqa_rad row=432 closed gold='no' pred='No'
+vqa_rad row=212 closed gold='yes' pred='Yes'
+vqa_rad row=381 closed gold='no' pred='Normal'
+vqa_rad row=421 closed gold='no' pred='No.'
+vqa_rad row=419 open gold='x-ray' pred='Chest X-ray'
+vqa_rad row=368 closed gold='yes' pred='PA'
+vqa_rad row=317 open gold="on the patient's left" pred='Yes'
+vqa_rad row=148 open gold='csf' pred='Cerebrospinal fluid'
+vqa_rad row=28 open gold='lateral ventricles' pred='Cerebrospinal fluid'
+vqa_rad row=243 closed gold='no' pred='No'
+vqa_rad row=274 open gold='mucosal hyperemia' pred='Enhancement'
+vqa_rad row=154 open gold='brain' pred='Brain'
+vqa_rad row=236 open gold='caudate, putamen, left parietal' pred='Brain'
+vqa_rad row=342 closed gold='yes' pred='Yes'
+vqa_rad row=6 open gold='left' pred='Left'
+vqa_rad row=411 open gold='right lung' pred='Right lung'
+vqa_rad row=155 open gold='ct' pred='CT scan'
+vqa_rad row=210 open gold='lateral and third ventricular hydrocephalus' pred='Normal'
+vqa_rad row=418 closed gold='yes' pred='Adequate'
+vqa_rad row=276 open gold='ascending colon' pred='Aorta'
+vqa_rad row=48 closed gold='no' pred='Yes'
+vqa_rad row=364 closed gold='yes' pred='Yes'
+vqa_rad row=160 open gold='xray' pred='X-ray'
+vqa_rad row=198 open gold='right vs left sided pathology' pred='Heart size'
+vqa_rad row=372 closed gold='no' pred='Normal'
+vqa_rad row=147 open gold='adipose tissue' pred='Muscle'
+vqa_rad row=79 closed gold='yes' pred='No'
+vqa_rad row=282 open gold='right' pred='Left kidney'
+vqa_rad row=320 open gold='bilateral lungs' pred='Right'
+vqa_rad row=80 open gold='t2 weighted mri' pred='T2-weighted'
+vqa_rad row=272 closed gold='no' pred='No.'
+vqa_rad row=439 open gold='above the clavicles bilaterally' pred='Subcutaneous emphysema'
+vqa_rad row=225 open gold='axial' pred='Axial'
+vqa_rad row=332 open gold='right side' pred='Left'
+vqa_rad row=360 open gold='calcified atherosclerosis' pred='Aortocaval lymphadenopathy'
+vqa_rad row=35 closed gold='yes' pred='Yes'
+vqa_rad row=101 closed gold='no' pred='No'
+vqa_rad row=413 closed gold='yes' pred='Partially'
+vqa_rad row=195 closed gold='no' pred='No'
+vqa_rad row=139 closed gold='no' pred='No'
+vqa_rad row=63 closed gold='yes' pred='No.'
+vqa_rad row=365 closed gold='yes' pred='Yes'
+vqa_rad row=262 open gold='4th ventricle' pred='Right'
+vqa_rad row=141 open gold='right hemisphere' pred='Multiple lesions'
+vqa_rad row=189 open gold='right' pred='Left'
+vqa_rad row=178 closed gold='yes' pred='Yes'
+vqa_rad row=15 closed gold='no' pred='No'
+medqa row=310 gold=B pred=A
+medqa row=328 gold=A pred=A
+medqa row=442 gold=C pred=C
+medqa row=1172 gold=D pred=D
+medqa row=383 gold=A pred=A
+medqa row=564 gold=A pred=A
+medqa row=22 gold=C pred=C
+medqa row=218 gold=D pred=D
+medqa row=529 gold=B pred=B
+medqa row=526 gold=C pred=A
+medqa row=812 gold=D pred=D
+medqa row=1039 gold=B pred=B
+medqa row=1211 gold=C pred=A
+medqa row=340 gold=D pred=A
+medqa row=169 gold=C pred=C
+medqa row=349 gold=B pred=C
+medqa row=420 gold=B pred=A
+medqa row=336 gold=A pred=A
+medqa row=741 gold=A pred=A
+medqa row=970 gold=C pred=C
+medqa row=149 gold=D pred=C
+medqa row=1254 gold=B pred=B
+medqa row=495 gold=A pred=D
+medqa row=211 gold=B pred=D
+medqa row=1143 gold=C pred=B
+medqa row=1205 gold=D pred=C
+medqa row=1103 gold=C pred=C
+medqa row=43 gold=B pred=A
+medqa row=765 gold=C pred=A
+medqa row=436 gold=C pred=C
+medqa row=1158 gold=D pred=B
+medqa row=184 gold=A pred=D
+medqa row=469 gold=A pred=D
+medqa row=410 gold=C pred=B
+medqa row=846 gold=C pred=D
+medqa row=949 gold=A pred=A
+medqa row=505 gold=B pred=B
+medqa row=703 gold=D pred=D
+medqa row=1201 gold=C pred=C
+medqa row=948 gold=C pred=B
+medqa row=569 gold=B pred=B
+medqa row=269 gold=C pred=A
+medqa row=1055 gold=C pred=C
+medqa row=491 gold=A pred=A
+medqa row=904 gold=B pred=B
+medqa row=364 gold=A pred=C
+medqa row=585 gold=D pred=D
+medqa row=849 gold=D pred=D
+medqa row=1034 gold=B pred=C
+medqa row=2 gold=B pred=B
+medqa row=1109 gold=B pred=A
+medqa row=817 gold=C pred=A
+medqa row=826 gold=B pred=B
+medqa row=98 gold=B pred=B
+medqa row=576 gold=D pred=C
+medqa row=822 gold=C pred=B
+medqa row=854 gold=B pred=C
+medqa row=183 gold=D pred=B
+medqa row=343 gold=A pred=A
+medqa row=1255 gold=A pred=B
+medqa row=431 gold=B pred=D
+medqa row=966 gold=B pred=D
+medqa row=16 gold=D pred=D
+medqa row=512 gold=B pred=A
+medqa row=90 gold=D pred=B
+medqa row=806 gold=A pred=A
+medqa row=829 gold=D pred=A
+medqa row=954 gold=B pred=C
+medqa row=679 gold=B pred=A
+medqa row=857 gold=C pred=C
+medqa row=262 gold=D pred=D
+medqa row=1150 gold=A pred=A
+medqa row=543 gold=C pred=C
+medqa row=1202 gold=A pred=C
+medqa row=41 gold=C pred=C
+medqa row=170 gold=C pred=D
+medqa row=81 gold=A pred=C
+medqa row=814 gold=D pred=D
+medqa row=867 gold=A pred=D
+medqa row=79 gold=C pred=C
+medqa row=1130 gold=A pred=A
+medqa row=716 gold=C pred=C
+medqa row=500 gold=B pred=D
+medqa row=185 gold=D pred=A
+medqa row=916 gold=A pred=C
+medqa row=1189 gold=C pred=C
+medqa row=783 gold=B pred=A
+medqa row=548 gold=D pred=D
+medqa row=819 gold=D pred=C
+medqa row=230 gold=B pred=B
+medqa row=362 gold=D pred=A
+medqa row=962 gold=B pred=B
+medqa row=577 gold=B pred=A
+medqa row=731 gold=B pred=B
+medqa row=942 gold=A pred=C
+medqa row=558 gold=B pred=B
+medqa row=593 gold=C pred=A
+medqa row=554 gold=A pred=B
+medqa row=12 gold=B pred=B
+medqa row=238 gold=A pred=D
+device accurate gate: 97.3s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=349 closed gold='yes' pred='Yes'
+vqa_rad row=13 closed gold='no' pred='No'
+vqa_rad row=358 open gold='flair' pred='T2'
+vqa_rad row=14 closed gold='no' pred='Yes'
+vqa_rad row=16 open gold='plain film x-ray' pred='Chest X-ray'
+vqa_rad row=41 open gold='fat' pred='Subcutaneous fat'
+vqa_rad row=255 closed gold='no' pred='No'
+vqa_rad row=408 open gold='middle mogul' pred='Aortopulmonary window'
+vqa_rad row=126 open gold='3.4 cm' pred='Mass'
+vqa_rad row=146 closed gold='yes' pred='No'
+vqa_rad row=248 closed gold='no' pred='No'
+vqa_rad row=217 closed gold='no' pred='Yes'
+vqa_rad row=134 open gold='left thalamus and basal ganglia' pred='Brain tissue'
+vqa_rad row=361 open gold='calcified atherosclerosis' pred='Hyperdense'
+vqa_rad row=64 closed gold='yes' pred='Yes'
+vqa_rad row=161 open gold='right posteroinferior cerebellum' pred='Left cerebellopontine angle'
+vqa_rad row=271 closed gold='no' pred='Not apparent.'
+vqa_rad row=55 closed gold='yes' pred='Yes'
+vqa_rad row=219 closed gold='yes' pred='Yes'
+vqa_rad row=193 open gold='ribs' pred='Metastases'
+vqa_rad row=122 open gold='right lower lateral lung field' pred='Right lung'
+vqa_rad row=252 open gold='diaphragm' pred='Ribs'
+vqa_rad row=184 open gold='lying supine with their feet towards the screen' pred='Axial'
+vqa_rad row=396 closed gold='yes' pred='No.'
+vqa_rad row=45 closed gold='no' pred='No'
+vqa_rad row=436 closed gold='no' pred='Not necessarily.'
+vqa_rad row=307 open gold='plain film' pred='X-ray'
+vqa_rad row=151 closed gold='no' pred='No'
+vqa_rad row=51 closed gold='yes' pred='No'
+vqa_rad row=12 open gold='the right bronchus' pred='Mass'
+vqa_rad row=60 closed gold='no' pred='Yes'
+vqa_rad row=76 open gold='head of the pancreas' pred='Pancreas'
+vqa_rad row=29 open gold='lateral ventricles' pred='Lesion'
+vqa_rad row=253 closed gold='yes' pred='Normal'
+vqa_rad row=393 open gold='pa' pred='Anterior-posterior'
+vqa_rad row=296 open gold='cystic' pred='Mixed'
+vqa_rad row=266 closed gold='no' pred='Hyperdense'
+vqa_rad row=409 open gold='middle mogul' pred='Aortopulmonary window'
+vqa_rad row=120 open gold='axial' pred='Axial'
+vqa_rad row=137 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=91 closed gold='no' pred='Yes'
+vqa_rad row=170 closed gold='yes' pred='Yes'
+vqa_rad row=56 closed gold='yes' pred='Yes'
+vqa_rad row=351 open gold='motion' pred='Artifact'
+vqa_rad row=228 open gold='gallstones' pred='Gallstones'
+vqa_rad row=422 closed gold='no' pred='Normal'
+vqa_rad row=379 open gold='hypodense lesion' pred='Splenic lesion'
+vqa_rad row=11 open gold='skull \tcartilage and medulla' pred='Brain'
+vqa_rad row=237 closed gold='no' pred='No'
+vqa_rad row=90 closed gold='yes' pred='Yes'
+vqa_rad row=40 open gold='fat' pred='Subcutaneous fat'
+vqa_rad row=263 closed gold='no' pred='No'
+vqa_rad row=106 open gold='right side' pred='Right side'
+vqa_rad row=261 closed gold='yes' pred='No.'
+vqa_rad row=163 closed gold='no' pred='Yes'
+vqa_rad row=382 closed gold='no' pred='No'
+vqa_rad row=66 open gold='cardiomegaly with pulmonary edema' pred='Cardiomegaly'
+vqa_rad row=353 open gold='axial' pred='Axial'
+vqa_rad row=220 closed gold='yes' pred='Yes'
+vqa_rad row=73 closed gold='yes' pred='Yes'
+vqa_rad row=83 closed gold='no' pred='Yes'
+vqa_rad row=180 closed gold='no' pred='Enhancing mass'
+vqa_rad row=179 closed gold='no' pred='No.'
+vqa_rad row=173 closed gold='no' pred='Normal'
+vqa_rad row=249 closed gold='no' pred='Yes'
+vqa_rad row=216 closed gold='no' pred='No'
+vqa_rad row=250 open gold='axial' pred='MRI'
+vqa_rad row=202 closed gold='no' pred='Yes'
+vqa_rad row=357 open gold='free air' pred='Subdiaphragmatic bowel'
+vqa_rad row=9 closed gold='no' pred='Yes'
+vqa_rad row=3 open gold='right' pred='Right'
+vqa_rad row=7 open gold='left' pred='Colon'
+vqa_rad row=136 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=269 closed gold='no' pred='No'
+vqa_rad row=214 closed gold='no' pred='Yes'
+vqa_rad row=447 closed gold='no' pred='Yes'
+vqa_rad row=398 open gold='enlarged' pred='Peripancreatic fluid.'
+vqa_rad row=95 open gold='right' pred='Right'
+vqa_rad row=333 open gold='right of the midline, superior to the right hilum' pred='Right lower lung'
+vqa_rad row=298 closed gold='no' pred='No'
+vqa_rad row=309 open gold='abnormal' pred='Abnormal'
+vqa_rad row=323 open gold='pulmonary nodules' pred='Interstitial lung disease'
+vqa_rad row=319 closed gold='no' pred='No'
+vqa_rad row=406 open gold='right temporal lobe' pred='Right hemisphere'
+vqa_rad row=111 open gold='r frontal lobe' pred='Infarcts'
+vqa_rad row=387 open gold='proximal aspect of the appendix' pred='Small bowel'
+vqa_rad row=430 open gold='left' pred='Left'
+vqa_rad row=31 closed gold='no' pred='Yes'
+vqa_rad row=70 closed gold='yes' pred='Yes'
+vqa_rad row=375 open gold='cavum vergae' pred='Lesion'
+vqa_rad row=25 open gold='ct with contrast' pred='CT scan'
+vqa_rad row=192 open gold='ribs' pred='Liver'
+vqa_rad row=302 closed gold='no' pred='No'
+vqa_rad row=2 closed gold='no' pred='No'
+vqa_rad row=37 closed gold='yes' pred='Yes'
+vqa_rad row=140 closed gold='no' pred='Yes'
+vqa_rad row=330 closed gold='no' pred='Not apparent.'
+vqa_rad row=125 open gold='3.4 cm' pred='Cannot determine size.'
+vqa_rad row=168 closed gold='no' pred='No'
+vqa_rad row=226 closed gold='yes' pred='No.'
+medqa row=1005 gold=D pred=D
+medqa row=477 gold=A pred=C
+medqa row=1209 gold=A pred=A
+medqa row=792 gold=B pred=D
+medqa row=278 gold=A pred=A
+medqa row=75 gold=A pred=C
+medqa row=363 gold=C pred=C
+medqa row=115 gold=D pred=D
+medqa row=1167 gold=A pred=A
+medqa row=809 gold=B pred=B
+medqa row=1090 gold=C pred=C
+medqa row=464 gold=B pred=B
+medqa row=550 gold=A pred=C
+medqa row=875 gold=D pred=D
+medqa row=726 gold=D pred=C
+medqa row=180 gold=B pred=A
+medqa row=333 gold=D pred=D
+medqa row=92 gold=C pred=C
+medqa row=284 gold=A pred=C
+medqa row=947 gold=B pred=A
+medqa row=122 gold=D pred=D
+medqa row=607 gold=C pred=C
+medqa row=567 gold=D pred=A
+medqa row=176 gold=D pred=B
+medqa row=995 gold=C pred=B
+medqa row=1166 gold=C pred=D
+medqa row=539 gold=D pred=D
+medqa row=67 gold=B pred=B
+medqa row=1010 gold=B pred=A
+medqa row=1096 gold=C pred=A
+medqa row=309 gold=D pred=A
+medqa row=138 gold=B pred=B
+medqa row=1269 gold=D pred=A
+medqa row=110 gold=C pred=C
+medqa row=489 gold=C pred=C
+medqa row=637 gold=A pred=A
+medqa row=1247 gold=A pred=C
+medqa row=404 gold=A pred=B
+medqa row=344 gold=A pred=B
+medqa row=587 gold=D pred=C
+medqa row=634 gold=A pred=C
+medqa row=761 gold=D pred=D
+medqa row=821 gold=C pred=B
+medqa row=861 gold=B pred=D
+medqa row=816 gold=A pred=C
+medqa row=1023 gold=C pred=A
+medqa row=658 gold=C pred=C
+medqa row=282 gold=A pred=A
+medqa row=388 gold=C pred=C
+medqa row=1216 gold=A pred=A
+medqa row=955 gold=C pred=B
+medqa row=26 gold=D pred=D
+medqa row=1238 gold=C pred=A
+medqa row=178 gold=D pred=A
+medqa row=892 gold=D pred=A
+medqa row=237 gold=B pred=B
+medqa row=870 gold=A pred=D
+medqa row=581 gold=C pred=A
+medqa row=440 gold=D pred=D
+medqa row=1020 gold=C pred=C
+medqa row=42 gold=A pred=A
+medqa row=274 gold=A pred=A
+medqa row=594 gold=C pred=C
+medqa row=775 gold=A pred=A
+medqa row=1046 gold=B pred=D
+medqa row=195 gold=C pred=C
+medqa row=323 gold=C pred=B
+medqa row=1187 gold=A pred=A
+medqa row=866 gold=A pred=B
+medqa row=825 gold=C pred=C
+medqa row=666 gold=A pred=A
+medqa row=27 gold=A pred=A
+medqa row=669 gold=B pred=B
+medqa row=590 gold=C pred=C
+medqa row=1168 gold=A pred=A
+medqa row=608 gold=C pred=A
+medqa row=982 gold=B pred=B
+medqa row=444 gold=C pred=C
+medqa row=49 gold=C pred=C
+medqa row=473 gold=C pred=C
+medqa row=690 gold=A pred=A
+medqa row=1246 gold=C pred=A
+medqa row=552 gold=A pred=A
+medqa row=209 gold=A pred=A
+medqa row=800 gold=B pred=D
+medqa row=560 gold=A pred=A
+medqa row=997 gold=D pred=D
+medqa row=187 gold=B pred=B
+medqa row=935 gold=A pred=D
+medqa row=327 gold=A pred=A
+medqa row=29 gold=C pred=C
+medqa row=682 gold=D pred=D
+medqa row=675 gold=C pred=A
+medqa row=773 gold=A pred=A
+medqa row=486 gold=B pred=B
+medqa row=991 gold=C pred=C
+medqa row=742 gold=B pred=B
+medqa row=370 gold=D pred=D
+medqa row=200 gold=A pred=A
+medqa row=990 gold=D pred=C
+device accurate heldout: 99.8s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=96 open gold='right' pred='Right.'
+vqa_rad row=67 open gold='pulmonary/lymphatic' pred='chest'
+vqa_rad row=284 closed gold='yes' pred='Abnormal.'
+vqa_rad row=50 open gold='mid left subclavian vein' pred='Superior vena cava'
+vqa_rad row=135 closed gold='yes' pred='The cardiac silhouette appears to be within normal size limits.'
+vqa_rad row=286 open gold='mediport' pred='The anterior wall of the right chest contains the right lung, heart border, and'
+vqa_rad row=429 closed gold='no' pred='No.'
+vqa_rad row=227 closed gold='yes' pred='yes'
+vqa_rad row=169 open gold='gallbladder' pred='Hypodensity in the liver.'
+vqa_rad row=209 open gold='intestines' pred='pelvis'
+vqa_rad row=268 closed gold='no' pred='No.'
+vqa_rad row=378 open gold='axial' pred='Axial'
+vqa_rad row=99 closed gold='yes' pred='Wedge-shaped'
+vqa_rad row=0 closed gold='yes' pred='No.'
+vqa_rad row=181 closed gold='no' pred='yes'
+vqa_rad row=142 open gold='right hemisphere' pred='The lesions are located in the right hemisphere.'
+vqa_rad row=384 open gold='appendicitis' pred='abscess'
+vqa_rad row=437 closed gold='yes' pred='Yes.'
+vqa_rad row=389 closed gold='no' pred='No.'
+vqa_rad row=100 closed gold='yes' pred='Based on the provided image, the lesion appears to be wedge-shaped.'
+vqa_rad row=300 closed gold='yes' pred='No.'
+vqa_rad row=392 closed gold='yes' pred='Yes'
+vqa_rad row=117 open gold='coronal plane?' pred='The length of the kidneys is measured on the axial plane.'
+vqa_rad row=264 closed gold='yes' pred='No'
+vqa_rad row=183 open gold='maxillary sinuses' pred='CSF (Cerebrospinal Fluid)'
+vqa_rad row=370 open gold='soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy' pred='Appendiceal mucocele.'
+vqa_rad row=337 open gold='2.5cm x 1.7cm x 1.6cm' pred='The mass is approximately 1.5 cm.'
+vqa_rad row=5 closed gold='no' pred='Yes.'
+vqa_rad row=423 closed gold='yes' pred='Yes.'
+vqa_rad row=380 closed gold='no' pred='Normal size.'
+vqa_rad row=295 open gold='anterior mediastinum' pred='The mass is in the right lower lobe.'
+vqa_rad row=376 open gold='mri' pred='MRI'
+vqa_rad row=81 open gold='the base of the cecum' pred='Kidney'
+vqa_rad row=310 open gold='mri' pred='MRI'
+vqa_rad row=42 closed gold='no' pred='Likely.'
+vqa_rad row=65 open gold='cardiomegaly with pulmonary edema' pred='enlarged heart'
+vqa_rad row=149 open gold='csf' pred='CSF (Cerebrospinal Fluid)'
+vqa_rad row=445 open gold='on the right shoulder.' pred='Right upper chest.'
+vqa_rad row=115 closed gold='yes' pred='Midline'
+vqa_rad row=26 closed gold='no' pred='No.'
+vqa_rad row=444 closed gold='yes' pred='The heart borders are not clearly visualized.'
+vqa_rad row=87 closed gold='yes' pred='Yes.'
+vqa_rad row=121 open gold='axial' pred='Axial'
+vqa_rad row=119 open gold='mri - t2 weighted' pred='MRI'
+vqa_rad row=58 closed gold='yes' pred='Yes.'
+vqa_rad row=443 open gold='psoas muscle' pred='The descending colon.'
+vqa_rad row=450 open gold='anterior mediastinum' pred='Right upper lobe.'
+vqa_rad row=287 closed gold='no' pred='No.'
+vqa_rad row=362 closed gold='yes' pred='Hyperinflated.'
+vqa_rad row=369 open gold='t2-weighted' pred='MRI sequence: T1-weighted image.'
+vqa_rad row=223 open gold='posterior-anterior' pred='The patient is oriented PA (Posterior-Anterior).'
+vqa_rad row=138 closed gold='no' pred='No.'
+vqa_rad row=318 closed gold='yes' pred='The left kidney appears enlarged and heterogeneous, with a possible mass or complex cyst.'
+vqa_rad row=432 closed gold='no' pred='No.'
+vqa_rad row=212 closed gold='yes' pred='No.'
+vqa_rad row=381 closed gold='no' pred='The ventricles appear to be mildly enlarged.'
+vqa_rad row=421 closed gold='no' pred='The surrounding phlegmon is not normal.'
+vqa_rad row=419 open gold='x-ray' pred='A chest X-ray.'
+vqa_rad row=368 closed gold='yes' pred='Yes.'
+vqa_rad row=317 open gold="on the patient's left" pred='Yes'
+vqa_rad row=148 open gold='csf' pred='The lesion is isointense to the brain parenchyma.'
+vqa_rad row=28 open gold='lateral ventricles' pred='hemorrhage'
+vqa_rad row=243 closed gold='no' pred='The borders of the mass appear irregular.'
+vqa_rad row=274 open gold='mucosal hyperemia' pred='The enhancement of the luminal surface is likely due to **peritoneal enhancement**. This'
+vqa_rad row=154 open gold='brain' pred='brain'
+vqa_rad row=236 open gold='caudate, putamen, left parietal' pred='brain'
+vqa_rad row=342 closed gold='yes' pred='Supine'
+vqa_rad row=6 open gold='left' pred='Left side.'
+vqa_rad row=411 open gold='right lung' pred='Right hemithorax.'
+vqa_rad row=155 open gold='ct' pred='CT scan of the abdomen.'
+vqa_rad row=210 open gold='lateral and third ventricular hydrocephalus' pred='The ventricles appear enlarged.'
+vqa_rad row=418 closed gold='yes' pred='Adequate'
+vqa_rad row=276 open gold='ascending colon' pred='Kidney'
+vqa_rad row=48 closed gold='no' pred='Yes.'
+vqa_rad row=364 closed gold='yes' pred='The left hemidiaphragm appears flattened.'
+vqa_rad row=160 open gold='xray' pred='Chest X-ray'
+vqa_rad row=198 open gold='right vs left sided pathology' pred='The heart.'
+vqa_rad row=372 closed gold='no' pred='The sulci appear normal.'
+vqa_rad row=147 open gold='adipose tissue' pred='Fat'
+vqa_rad row=79 closed gold='yes' pred='No.'
+vqa_rad row=282 open gold='right' pred='right kidney'
+vqa_rad row=320 open gold='bilateral lungs' pred='Right'
+vqa_rad row=80 open gold='t2 weighted mri' pred='T1-weighted MRI sequence.'
+vqa_rad row=272 closed gold='no' pred='The aorta is not dilated.'
+vqa_rad row=439 open gold='above the clavicles bilaterally' pred='Subcutaneous emphysema.'
+vqa_rad row=225 open gold='axial' pred='Axial'
+vqa_rad row=332 open gold='right side' pred='right side'
+vqa_rad row=360 open gold='calcified atherosclerosis' pred='Aortic dissection.'
+vqa_rad row=35 closed gold='yes' pred='No.'
+vqa_rad row=101 closed gold='no' pred='No'
+vqa_rad row=413 closed gold='yes' pred='calcified'
+vqa_rad row=195 closed gold='no' pred='No.'
+vqa_rad row=139 closed gold='no' pred='No.'
+vqa_rad row=63 closed gold='yes' pred='yes'
+vqa_rad row=365 closed gold='yes' pred='yes'
+vqa_rad row=262 open gold='4th ventricle' pred='The mass is located in the **fourth ventricle**.'
+vqa_rad row=141 open gold='right hemisphere' pred='Multiple bilateral supratentorial white matter lesions.'
+vqa_rad row=189 open gold='right' pred='Left.'
+vqa_rad row=178 closed gold='yes' pred='Yes.'
+vqa_rad row=15 closed gold='no' pred='No.'
+medqa row=310 gold=B pred=A
+medqa row=328 gold=A pred=D
+medqa row=442 gold=C pred=C
+medqa row=1172 gold=D pred=D
+medqa row=383 gold=A pred=D
+medqa row=564 gold=A pred=B
+medqa row=22 gold=C pred=C
+medqa row=218 gold=D pred=D
+medqa row=529 gold=B pred=B
+medqa row=526 gold=C pred=D
+medqa row=812 gold=D pred=C
+medqa row=1039 gold=B pred=D
+medqa row=1211 gold=C pred=A
+medqa row=340 gold=D pred=A
+medqa row=169 gold=C pred=C
+medqa row=349 gold=B pred=C
+medqa row=420 gold=B pred=D
+medqa row=336 gold=A pred=A
+medqa row=741 gold=A pred=D
+medqa row=970 gold=C pred=D
+medqa row=149 gold=D pred=C
+medqa row=1254 gold=B pred=B
+medqa row=495 gold=A pred=D
+medqa row=211 gold=B pred=D
+medqa row=1143 gold=C pred=D
+medqa row=1205 gold=D pred=C
+medqa row=1103 gold=C pred=C
+medqa row=43 gold=B pred=D
+medqa row=765 gold=C pred=A
+medqa row=436 gold=C pred=C
+medqa row=1158 gold=D pred=B
+medqa row=184 gold=A pred=D
+medqa row=469 gold=A pred=D
+medqa row=410 gold=C pred=C
+medqa row=846 gold=C pred=D
+medqa row=949 gold=A pred=A
+medqa row=505 gold=B pred=B
+medqa row=703 gold=D pred=D
+medqa row=1201 gold=C pred=C
+medqa row=948 gold=C pred=B
+medqa row=569 gold=B pred=C
+medqa row=269 gold=C pred=A
+medqa row=1055 gold=C pred=C
+medqa row=491 gold=A pred=B
+medqa row=904 gold=B pred=A
+medqa row=364 gold=A pred=C
+medqa row=585 gold=D pred=D
+medqa row=849 gold=D pred=D
+medqa row=1034 gold=B pred=D
+medqa row=2 gold=B pred=D
+medqa row=1109 gold=B pred=B
+medqa row=817 gold=C pred=D
+medqa row=826 gold=B pred=B
+medqa row=98 gold=B pred=B
+medqa row=576 gold=D pred=A
+medqa row=822 gold=C pred=D
+medqa row=854 gold=B pred=C
+medqa row=183 gold=D pred=D
+medqa row=343 gold=A pred=D
+medqa row=1255 gold=A pred=B
+medqa row=431 gold=B pred=D
+medqa row=966 gold=B pred=D
+medqa row=16 gold=D pred=D
+medqa row=512 gold=B pred=A
+medqa row=90 gold=D pred=A
+medqa row=806 gold=A pred=A
+medqa row=829 gold=D pred=C
+medqa row=954 gold=B pred=D
+medqa row=679 gold=B pred=B
+medqa row=857 gold=C pred=C
+medqa row=262 gold=D pred=C
+medqa row=1150 gold=A pred=B
+medqa row=543 gold=C pred=C
+medqa row=1202 gold=A pred=A
+medqa row=41 gold=C pred=C
+medqa row=170 gold=C pred=C
+medqa row=81 gold=A pred=D
+medqa row=814 gold=D pred=D
+medqa row=867 gold=A pred=D
+medqa row=79 gold=C pred=C
+medqa row=1130 gold=A pred=A
+medqa row=716 gold=C pred=D
+medqa row=500 gold=B pred=D
+medqa row=185 gold=D pred=A
+medqa row=916 gold=A pred=C
+medqa row=1189 gold=C pred=C
+medqa row=783 gold=B pred=C
+medqa row=548 gold=D pred=D
+medqa row=819 gold=D pred=D
+medqa row=230 gold=B pred=B
+medqa row=362 gold=D pred=A
+medqa row=962 gold=B pred=B
+medqa row=577 gold=B pred=C
+medqa row=731 gold=B pred=B
+medqa row=942 gold=A pred=C
+medqa row=558 gold=B pred=B
+medqa row=593 gold=C pred=C
+medqa row=554 gold=A pred=B
+medqa row=12 gold=B pred=D
+medqa row=238 gold=A pred=D
+device accurate gate-1.5: 107.9s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=349 closed gold='yes' pred='Yes.'
+vqa_rad row=13 closed gold='no' pred='No.'
+vqa_rad row=358 open gold='flair' pred='T1 weighted'
+vqa_rad row=14 closed gold='no' pred='No.'
+vqa_rad row=16 open gold='plain film x-ray' pred='Chest X-ray'
+vqa_rad row=41 open gold='fat' pred='The image provided is a CT scan of the abdomen. The dark structure underneath the'
+vqa_rad row=255 closed gold='no' pred='No.'
+vqa_rad row=408 open gold='middle mogul' pred='Aortopulmonary window'
+vqa_rad row=126 open gold='3.4 cm' pred='Right upper lobe mass.'
+vqa_rad row=146 closed gold='yes' pred='No.'
+vqa_rad row=248 closed gold='no' pred='Homogenous'
+vqa_rad row=217 closed gold='no' pred='yes'
+vqa_rad row=134 open gold='left thalamus and basal ganglia' pred='brain'
+vqa_rad row=361 open gold='calcified atherosclerosis' pred='Aorta'
+vqa_rad row=64 closed gold='yes' pred='yes'
+vqa_rad row=161 open gold='right posteroinferior cerebellum' pred='The abnormality is in the brain.'
+vqa_rad row=271 closed gold='no' pred='The aorta size appears normal.'
+vqa_rad row=55 closed gold='yes' pred='yes'
+vqa_rad row=219 closed gold='yes' pred='yes'
+vqa_rad row=193 open gold='ribs' pred='Hepatic steatosis.'
+vqa_rad row=122 open gold='right lower lateral lung field' pred='Right lower lobe.'
+vqa_rad row=252 open gold='diaphragm' pred='The two humps at the base of the image are likely representing the **h'
+vqa_rad row=184 open gold='lying supine with their feet towards the screen' pred='Axial'
+vqa_rad row=396 closed gold='yes' pred='Based on the chest X-ray provided, it is difficult to definitively diagnose cardiomyopathy'
+vqa_rad row=45 closed gold='no' pred='No.'
+vqa_rad row=436 closed gold='no' pred='Yes.'
+vqa_rad row=307 open gold='plain film' pred='X-ray'
+vqa_rad row=151 closed gold='no' pred='The heart size appears within normal limits on this single chest X-ray.'
+vqa_rad row=51 closed gold='yes' pred='No.'
+vqa_rad row=12 open gold='the right bronchus' pred='Right lung mass.'
+vqa_rad row=60 closed gold='no' pred='yes'
+vqa_rad row=76 open gold='head of the pancreas' pred='The mass is in the upper abdomen, likely in the region of the stomach or'
+vqa_rad row=29 open gold='lateral ventricles' pred='abscess'
+vqa_rad row=253 closed gold='yes' pred='The liver findings appear normal.'
+vqa_rad row=393 open gold='pa' pred='PA (Posterior-Anterior)'
+vqa_rad row=296 open gold='cystic' pred='The pancreas appears to have a mix of solid and cystic structures.'
+vqa_rad row=266 closed gold='no' pred='The lesion appears hyperdense.'
+vqa_rad row=409 open gold='middle mogul' pred='Aortopulmonary window\n\nThis is a characteristic finding, often seen in conditions'
+vqa_rad row=120 open gold='axial' pred='axial'
+vqa_rad row=137 open gold='basilar artery' pred='The lesion appears to be located in the region of the **basal ganglia**.'
+vqa_rad row=91 closed gold='no' pred='No.'
+vqa_rad row=170 closed gold='yes' pred='Yes.'
+vqa_rad row=56 closed gold='yes' pred='yes'
+vqa_rad row=351 open gold='motion' pred='cortical atrophy'
+vqa_rad row=228 open gold='gallstones' pred='Gallstones.'
+vqa_rad row=422 closed gold='no' pred='Normal.'
+vqa_rad row=379 open gold='hypodense lesion' pred='Normal spleen.'
+vqa_rad row=11 open gold='skull \tcartilage and medulla' pred='brain'
+vqa_rad row=237 closed gold='no' pred='No.'
+vqa_rad row=90 closed gold='yes' pred='yes'
+vqa_rad row=40 open gold='fat' pred='Subcutaneous fat'
+vqa_rad row=263 closed gold='no' pred='No.'
+vqa_rad row=106 open gold='right side' pred='Right pleural effusion.'
+vqa_rad row=261 closed gold='yes' pred='No.'
+vqa_rad row=163 closed gold='no' pred='No.'
+vqa_rad row=382 closed gold='no' pred='No.'
+vqa_rad row=66 open gold='cardiomegaly with pulmonary edema' pred='enlarged heart'
+vqa_rad row=353 open gold='axial' pred='Axial view.'
+vqa_rad row=220 closed gold='yes' pred='Massive cystic lesion.'
+vqa_rad row=73 closed gold='yes' pred='Increased vascular markings.'
+vqa_rad row=83 closed gold='no' pred='Based on the image provided, it appears to be an MRI scan of the abdomen'
+vqa_rad row=180 closed gold='no' pred='enhancing mass or lesion\n\nThe liver appears normal in this image. There is no'
+vqa_rad row=179 closed gold='no' pred='Yes.'
+vqa_rad row=173 closed gold='no' pred='Normal.'
+vqa_rad row=249 closed gold='no' pred='well circumscribed and homogenous'
+vqa_rad row=216 closed gold='no' pred='No.'
+vqa_rad row=250 open gold='axial' pred='MRI'
+vqa_rad row=202 closed gold='no' pred='Normal.'
+vqa_rad row=357 open gold='free air' pred='Subdiaphragmatic free air.'
+vqa_rad row=9 closed gold='no' pred='Yes.'
+vqa_rad row=3 open gold='right' pred='Right heart border.'
+vqa_rad row=7 open gold='left' pred='The colon is most prominent in the left upper quadrant.'
+vqa_rad row=136 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=269 closed gold='no' pred='No.'
+vqa_rad row=214 closed gold='no' pred='yes'
+vqa_rad row=447 closed gold='no' pred='Yes'
+vqa_rad row=398 open gold='enlarged' pred='The pancreas appears normal.'
+vqa_rad row=95 open gold='right' pred='Elevated on the right side.'
+vqa_rad row=333 open gold='right of the midline, superior to the right hilum' pred='Right lower lung field.'
+vqa_rad row=298 closed gold='no' pred='No.'
+vqa_rad row=309 open gold='abnormal' pred='Abnormal.\n\nThe image shows a large, well-defined, oval-'
+vqa_rad row=323 open gold='pulmonary nodules' pred='Multiple bilateral patchy opacities.'
+vqa_rad row=319 closed gold='no' pred='No.'
+vqa_rad row=406 open gold='right temporal lobe' pred='Right cerebral hemisphere.'
+vqa_rad row=111 open gold='r frontal lobe' pred='Multiple locations.'
+vqa_rad row=387 open gold='proximal aspect of the appendix' pred='No obstruction.'
+vqa_rad row=430 open gold='left' pred='The right lung is clearer.'
+vqa_rad row=31 closed gold='no' pred='Yes.'
+vqa_rad row=70 closed gold='yes' pred='No.'
+vqa_rad row=375 open gold='cavum vergae' pred='Left temporal lobe lesion.'
+vqa_rad row=25 open gold='ct with contrast' pred='Abdominal CT scan'
+vqa_rad row=192 open gold='ribs' pred='Fat.'
+vqa_rad row=302 closed gold='no' pred='abnormal'
+vqa_rad row=2 closed gold='no' pred='No.'
+vqa_rad row=37 closed gold='yes' pred='Normal.'
+vqa_rad row=140 closed gold='no' pred='T1 weighted MRI'
+vqa_rad row=330 closed gold='no' pred='The abdominal aorta appears normal in size.'
+vqa_rad row=125 open gold='3.4 cm' pred='Right upper lobe mass.'
+vqa_rad row=168 closed gold='no' pred='No.'
+vqa_rad row=226 closed gold='yes' pred='The heart appears to be borderline enlarged.'
+medqa row=1005 gold=D pred=D
+medqa row=477 gold=A pred=D
+medqa row=1209 gold=A pred=D
+medqa row=792 gold=B pred=D
+medqa row=278 gold=A pred=A
+medqa row=75 gold=A pred=C
+medqa row=363 gold=C pred=C
+medqa row=115 gold=D pred=D
+medqa row=1167 gold=A pred=B
+medqa row=809 gold=B pred=B
+medqa row=1090 gold=C pred=C
+medqa row=464 gold=B pred=B
+medqa row=550 gold=A pred=C
+medqa row=875 gold=D pred=D
+medqa row=726 gold=D pred=D
+medqa row=180 gold=B pred=C
+medqa row=333 gold=D pred=D
+medqa row=92 gold=C pred=C
+medqa row=284 gold=A pred=C
+medqa row=947 gold=B pred=B
+medqa row=122 gold=D pred=D
+medqa row=607 gold=C pred=C
+medqa row=567 gold=D pred=D
+medqa row=176 gold=D pred=A
+medqa row=995 gold=C pred=A
+medqa row=1166 gold=C pred=C
+medqa row=539 gold=D pred=D
+medqa row=67 gold=B pred=B
+medqa row=1010 gold=B pred=A
+medqa row=1096 gold=C pred=C
+medqa row=309 gold=D pred=A
+medqa row=138 gold=B pred=B
+medqa row=1269 gold=D pred=D
+medqa row=110 gold=C pred=C
+medqa row=489 gold=C pred=C
+medqa row=637 gold=A pred=C
+medqa row=1247 gold=A pred=C
+medqa row=404 gold=A pred=A
+medqa row=344 gold=A pred=B
+medqa row=587 gold=D pred=B
+medqa row=634 gold=A pred=B
+medqa row=761 gold=D pred=D
+medqa row=821 gold=C pred=C
+medqa row=861 gold=B pred=D
+medqa row=816 gold=A pred=C
+medqa row=1023 gold=C pred=C
+medqa row=658 gold=C pred=C
+medqa row=282 gold=A pred=C
+medqa row=388 gold=C pred=C
+medqa row=1216 gold=A pred=A
+medqa row=955 gold=C pred=B
+medqa row=26 gold=D pred=D
+medqa row=1238 gold=C pred=A
+medqa row=178 gold=D pred=C
+medqa row=892 gold=D pred=D
+medqa row=237 gold=B pred=D
+medqa row=870 gold=A pred=D
+medqa row=581 gold=C pred=B
+medqa row=440 gold=D pred=C
+medqa row=1020 gold=C pred=C
+medqa row=42 gold=A pred=C
+medqa row=274 gold=A pred=A
+medqa row=594 gold=C pred=C
+medqa row=775 gold=A pred=C
+medqa row=1046 gold=B pred=C
+medqa row=195 gold=C pred=C
+medqa row=323 gold=C pred=B
+medqa row=1187 gold=A pred=A
+medqa row=866 gold=A pred=A
+medqa row=825 gold=C pred=C
+medqa row=666 gold=A pred=B
+medqa row=27 gold=A pred=A
+medqa row=669 gold=B pred=A
+medqa row=590 gold=C pred=C
+medqa row=1168 gold=A pred=A
+medqa row=608 gold=C pred=C
+medqa row=982 gold=B pred=B
+medqa row=444 gold=C pred=C
+medqa row=49 gold=C pred=C
+medqa row=473 gold=C pred=C
+medqa row=690 gold=A pred=C
+medqa row=1246 gold=C pred=D
+medqa row=552 gold=A pred=A
+medqa row=209 gold=A pred=A
+medqa row=800 gold=B pred=C
+medqa row=560 gold=A pred=A
+medqa row=997 gold=D pred=D
+medqa row=187 gold=B pred=B
+medqa row=935 gold=A pred=A
+medqa row=327 gold=A pred=C
+medqa row=29 gold=C pred=A
+medqa row=682 gold=D pred=D
+medqa row=675 gold=C pred=C
+medqa row=773 gold=A pred=A
+medqa row=486 gold=B pred=B
+medqa row=991 gold=C pred=C
+medqa row=742 gold=B pred=B
+medqa row=370 gold=D pred=C
+medqa row=200 gold=A pred=C
+medqa row=990 gold=D pred=D
+device accurate heldout-1.5: 110.8s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=96 open gold='right' pred='Right'
+vqa_rad row=67 open gold='pulmonary/lymphatic' pred='Pulmonary'
+vqa_rad row=284 closed gold='yes' pred='Abnormal'
+vqa_rad row=50 open gold='mid left subclavian vein' pred='Left subclavian vein'
+vqa_rad row=135 closed gold='yes' pred='Yes'
+vqa_rad row=286 open gold='mediport' pred='Right lung'
+vqa_rad row=429 closed gold='no' pred='No'
+vqa_rad row=227 closed gold='yes' pred='Yes'
+vqa_rad row=169 open gold='gallbladder' pred='Hypodense lesion'
+vqa_rad row=209 open gold='intestines' pred='Small bowel'
+vqa_rad row=268 closed gold='no' pred='No'
+vqa_rad row=378 open gold='axial' pred='Axial'
+vqa_rad row=99 closed gold='yes' pred='Yes'
+vqa_rad row=0 closed gold='yes' pred='No.'
+vqa_rad row=181 closed gold='no' pred='No.'
+vqa_rad row=142 open gold='right hemisphere' pred='Right'
+vqa_rad row=384 open gold='appendicitis' pred='Peritonitis'
+vqa_rad row=437 closed gold='yes' pred='Yes'
+vqa_rad row=389 closed gold='no' pred='No'
+vqa_rad row=100 closed gold='yes' pred='Yes'
+vqa_rad row=300 closed gold='yes' pred='No'
+vqa_rad row=392 closed gold='yes' pred='Yes'
+vqa_rad row=117 open gold='coronal plane?' pred='Image analysis'
+vqa_rad row=264 closed gold='yes' pred='Yes'
+vqa_rad row=183 open gold='maxillary sinuses' pred='Fluid'
+vqa_rad row=370 open gold='soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy' pred='Small bowel obstruction'
+vqa_rad row=337 open gold='2.5cm x 1.7cm x 1.6cm' pred='Cannot determine size from this image.'
+vqa_rad row=5 closed gold='no' pred='Yes'
+vqa_rad row=423 closed gold='yes' pred='Yes'
+vqa_rad row=380 closed gold='no' pred='Normal'
+vqa_rad row=295 open gold='anterior mediastinum' pred='Left lung'
+vqa_rad row=376 open gold='mri' pred='CT'
+vqa_rad row=81 open gold='the base of the cecum' pred='Aorta'
+vqa_rad row=310 open gold='mri' pred='MRI'
+vqa_rad row=42 closed gold='no' pred='Possible'
+vqa_rad row=65 open gold='cardiomegaly with pulmonary edema' pred='Cardiomegaly'
+vqa_rad row=149 open gold='csf' pred='CSF'
+vqa_rad row=445 open gold='on the right shoulder.' pred='Right chest'
+vqa_rad row=115 closed gold='yes' pred='Yes'
+vqa_rad row=26 closed gold='no' pred='No'
+vqa_rad row=444 closed gold='yes' pred='Yes'
+vqa_rad row=87 closed gold='yes' pred='No'
+vqa_rad row=121 open gold='axial' pred='Axial'
+vqa_rad row=119 open gold='mri - t2 weighted' pred='MRI'
+vqa_rad row=58 closed gold='yes' pred='Yes'
+vqa_rad row=443 open gold='psoas muscle' pred='Ileum'
+vqa_rad row=450 open gold='anterior mediastinum' pred='Right lung'
+vqa_rad row=287 closed gold='no' pred='No'
+vqa_rad row=362 closed gold='yes' pred='Yes'
+vqa_rad row=369 open gold='t2-weighted' pred='T2-weighted'
+vqa_rad row=223 open gold='posterior-anterior' pred='Patient-oriented'
+vqa_rad row=138 closed gold='no' pred='No'
+vqa_rad row=318 closed gold='yes' pred='Yes'
+vqa_rad row=432 closed gold='no' pred='No'
+vqa_rad row=212 closed gold='yes' pred='Yes'
+vqa_rad row=381 closed gold='no' pred='Normal'
+vqa_rad row=421 closed gold='no' pred='No.'
+vqa_rad row=419 open gold='x-ray' pred='Chest X-ray'
+vqa_rad row=368 closed gold='yes' pred='Yes'
+vqa_rad row=317 open gold="on the patient's left" pred='Yes'
+vqa_rad row=148 open gold='csf' pred='CSF'
+vqa_rad row=28 open gold='lateral ventricles' pred='Cerebral cortex'
+vqa_rad row=243 closed gold='no' pred='No'
+vqa_rad row=274 open gold='mucosal hyperemia' pred='Enhancement'
+vqa_rad row=154 open gold='brain' pred='Brain'
+vqa_rad row=236 open gold='caudate, putamen, left parietal' pred='Brain'
+vqa_rad row=342 closed gold='yes' pred='Yes'
+vqa_rad row=6 open gold='left' pred='Left'
+vqa_rad row=411 open gold='right lung' pred='Right lung'
+vqa_rad row=155 open gold='ct' pred='CT scan'
+vqa_rad row=210 open gold='lateral and third ventricular hydrocephalus' pred='Normal'
+vqa_rad row=418 closed gold='yes' pred='Adequate'
+vqa_rad row=276 open gold='ascending colon' pred='Left kidney'
+vqa_rad row=48 closed gold='no' pred='Yes'
+vqa_rad row=364 closed gold='yes' pred='No.'
+vqa_rad row=160 open gold='xray' pred='X-ray'
+vqa_rad row=198 open gold='right vs left sided pathology' pred='Lateral CXR'
+vqa_rad row=372 closed gold='no' pred='Normal'
+vqa_rad row=147 open gold='adipose tissue' pred='Muscle'
+vqa_rad row=79 closed gold='yes' pred='No'
+vqa_rad row=282 open gold='right' pred='Left kidney'
+vqa_rad row=320 open gold='bilateral lungs' pred='Right'
+vqa_rad row=80 open gold='t2 weighted mri' pred='T2-weighted'
+vqa_rad row=272 closed gold='no' pred='No.'
+vqa_rad row=439 open gold='above the clavicles bilaterally' pred='Subcutaneous emphysema'
+vqa_rad row=225 open gold='axial' pred='Axial'
+vqa_rad row=332 open gold='right side' pred='Right'
+vqa_rad row=360 open gold='calcified atherosclerosis' pred='Aortocaval lymphadenopathy'
+vqa_rad row=35 closed gold='yes' pred='Yes'
+vqa_rad row=101 closed gold='no' pred='No'
+vqa_rad row=413 closed gold='yes' pred='Yes'
+vqa_rad row=195 closed gold='no' pred='No'
+vqa_rad row=139 closed gold='no' pred='No'
+vqa_rad row=63 closed gold='yes' pred='No.'
+vqa_rad row=365 closed gold='yes' pred='Yes'
+vqa_rad row=262 open gold='4th ventricle' pred='Right'
+vqa_rad row=141 open gold='right hemisphere' pred='Multiple, bilateral lesions.'
+vqa_rad row=189 open gold='right' pred='Left'
+vqa_rad row=178 closed gold='yes' pred='Yes'
+vqa_rad row=15 closed gold='no' pred='No'
+medqa row=310 gold=B pred=A
+medqa row=328 gold=A pred=A
+medqa row=442 gold=C pred=C
+medqa row=1172 gold=D pred=D
+medqa row=383 gold=A pred=A
+medqa row=564 gold=A pred=A
+medqa row=22 gold=C pred=C
+medqa row=218 gold=D pred=A
+medqa row=529 gold=B pred=B
+medqa row=526 gold=C pred=A
+medqa row=812 gold=D pred=D
+medqa row=1039 gold=B pred=B
+medqa row=1211 gold=C pred=A
+medqa row=340 gold=D pred=A
+medqa row=169 gold=C pred=C
+medqa row=349 gold=B pred=C
+medqa row=420 gold=B pred=A
+medqa row=336 gold=A pred=B
+medqa row=741 gold=A pred=A
+medqa row=970 gold=C pred=C
+medqa row=149 gold=D pred=C
+medqa row=1254 gold=B pred=B
+medqa row=495 gold=A pred=D
+medqa row=211 gold=B pred=D
+medqa row=1143 gold=C pred=B
+medqa row=1205 gold=D pred=C
+medqa row=1103 gold=C pred=C
+medqa row=43 gold=B pred=A
+medqa row=765 gold=C pred=A
+medqa row=436 gold=C pred=C
+medqa row=1158 gold=D pred=B
+medqa row=184 gold=A pred=D
+medqa row=469 gold=A pred=D
+medqa row=410 gold=C pred=B
+medqa row=846 gold=C pred=D
+medqa row=949 gold=A pred=A
+medqa row=505 gold=B pred=B
+medqa row=703 gold=D pred=C
+medqa row=1201 gold=C pred=C
+medqa row=948 gold=C pred=B
+medqa row=569 gold=B pred=B
+medqa row=269 gold=C pred=A
+medqa row=1055 gold=C pred=C
+medqa row=491 gold=A pred=A
+medqa row=904 gold=B pred=B
+medqa row=364 gold=A pred=C
+medqa row=585 gold=D pred=D
+medqa row=849 gold=D pred=D
+medqa row=1034 gold=B pred=C
+medqa row=2 gold=B pred=B
+medqa row=1109 gold=B pred=A
+medqa row=817 gold=C pred=D
+medqa row=826 gold=B pred=B
+medqa row=98 gold=B pred=B
+medqa row=576 gold=D pred=C
+medqa row=822 gold=C pred=D
+medqa row=854 gold=B pred=C
+medqa row=183 gold=D pred=B
+medqa row=343 gold=A pred=A
+medqa row=1255 gold=A pred=B
+medqa row=431 gold=B pred=D
+medqa row=966 gold=B pred=D
+medqa row=16 gold=D pred=D
+medqa row=512 gold=B pred=A
+medqa row=90 gold=D pred=B
+medqa row=806 gold=A pred=A
+medqa row=829 gold=D pred=A
+medqa row=954 gold=B pred=D
+medqa row=679 gold=B pred=A
+medqa row=857 gold=C pred=C
+medqa row=262 gold=D pred=D
+medqa row=1150 gold=A pred=A
+medqa row=543 gold=C pred=C
+medqa row=1202 gold=A pred=D
+medqa row=41 gold=C pred=C
+medqa row=170 gold=C pred=D
+medqa row=81 gold=A pred=C
+medqa row=814 gold=D pred=D
+medqa row=867 gold=A pred=D
+medqa row=79 gold=C pred=C
+medqa row=1130 gold=A pred=A
+medqa row=716 gold=C pred=C
+medqa row=500 gold=B pred=D
+medqa row=185 gold=D pred=A
+medqa row=916 gold=A pred=C
+medqa row=1189 gold=C pred=C
+medqa row=783 gold=B pred=A
+medqa row=548 gold=D pred=D
+medqa row=819 gold=D pred=C
+medqa row=230 gold=B pred=B
+medqa row=362 gold=D pred=A
+medqa row=962 gold=B pred=B
+medqa row=577 gold=B pred=A
+medqa row=731 gold=B pred=B
+medqa row=942 gold=A pred=C
+medqa row=558 gold=B pred=B
+medqa row=593 gold=C pred=A
+medqa row=554 gold=A pred=B
+medqa row=12 gold=B pred=A
+medqa row=238 gold=A pred=D
+device fast gate: 85.4s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=349 closed gold='yes' pred='Yes'
+vqa_rad row=13 closed gold='no' pred='No'
+vqa_rad row=358 open gold='flair' pred='T2'
+vqa_rad row=14 closed gold='no' pred='Yes'
+vqa_rad row=16 open gold='plain film x-ray' pred='Chest X-ray'
+vqa_rad row=41 open gold='fat' pred='Subcutaneous fat'
+vqa_rad row=255 closed gold='no' pred='No'
+vqa_rad row=408 open gold='middle mogul' pred='Aortopulmonary window'
+vqa_rad row=126 open gold='3.4 cm' pred='Mass'
+vqa_rad row=146 closed gold='yes' pred='No'
+vqa_rad row=248 closed gold='no' pred='No'
+vqa_rad row=217 closed gold='no' pred='Yes'
+vqa_rad row=134 open gold='left thalamus and basal ganglia' pred='Brain tissue'
+vqa_rad row=361 open gold='calcified atherosclerosis' pred='Hyperdensities'
+vqa_rad row=64 closed gold='yes' pred='Yes'
+vqa_rad row=161 open gold='right posteroinferior cerebellum' pred='Right cerebellopontine angle'
+vqa_rad row=271 closed gold='no' pred='Normal'
+vqa_rad row=55 closed gold='yes' pred='Yes'
+vqa_rad row=219 closed gold='yes' pred='Yes'
+vqa_rad row=193 open gold='ribs' pred='Metastases'
+vqa_rad row=122 open gold='right lower lateral lung field' pred='Right lung'
+vqa_rad row=252 open gold='diaphragm' pred='Hump'
+vqa_rad row=184 open gold='lying supine with their feet towards the screen' pred='Axial'
+vqa_rad row=396 closed gold='yes' pred='Cannot determine.'
+vqa_rad row=45 closed gold='no' pred='No'
+vqa_rad row=436 closed gold='no' pred='Not necessarily.'
+vqa_rad row=307 open gold='plain film' pred='X-ray'
+vqa_rad row=151 closed gold='no' pred='No'
+vqa_rad row=51 closed gold='yes' pred='No'
+vqa_rad row=12 open gold='the right bronchus' pred='Mass'
+vqa_rad row=60 closed gold='no' pred='Yes'
+vqa_rad row=76 open gold='head of the pancreas' pred='Pancreas'
+vqa_rad row=29 open gold='lateral ventricles' pred='Lesion'
+vqa_rad row=253 closed gold='yes' pred='Normal'
+vqa_rad row=393 open gold='pa' pred='PA'
+vqa_rad row=296 open gold='cystic' pred='Cystic'
+vqa_rad row=266 closed gold='no' pred='Hyperdense'
+vqa_rad row=409 open gold='middle mogul' pred='Aortopulmonary window'
+vqa_rad row=120 open gold='axial' pred='Axial'
+vqa_rad row=137 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=91 closed gold='no' pred='Yes'
+vqa_rad row=170 closed gold='yes' pred='Yes'
+vqa_rad row=56 closed gold='yes' pred='Yes'
+vqa_rad row=351 open gold='motion' pred='Artifact'
+vqa_rad row=228 open gold='gallstones' pred='Gallstones'
+vqa_rad row=422 closed gold='no' pred='Normal'
+vqa_rad row=379 open gold='hypodense lesion' pred='Splenic lesion'
+vqa_rad row=11 open gold='skull \tcartilage and medulla' pred='Brain'
+vqa_rad row=237 closed gold='no' pred='No.'
+vqa_rad row=90 closed gold='yes' pred='Yes'
+vqa_rad row=40 open gold='fat' pred='Subcutaneous fat'
+vqa_rad row=263 closed gold='no' pred='No'
+vqa_rad row=106 open gold='right side' pred='Right side'
+vqa_rad row=261 closed gold='yes' pred='No.'
+vqa_rad row=163 closed gold='no' pred='Yes'
+vqa_rad row=382 closed gold='no' pred='No'
+vqa_rad row=66 open gold='cardiomegaly with pulmonary edema' pred='Cardiomegaly'
+vqa_rad row=353 open gold='axial' pred='Axial'
+vqa_rad row=220 closed gold='yes' pred='Yes'
+vqa_rad row=73 closed gold='yes' pred='Yes'
+vqa_rad row=83 closed gold='no' pred='Yes'
+vqa_rad row=180 closed gold='no' pred='No.'
+vqa_rad row=179 closed gold='no' pred='No.'
+vqa_rad row=173 closed gold='no' pred='Normal'
+vqa_rad row=249 closed gold='no' pred='Yes'
+vqa_rad row=216 closed gold='no' pred='No'
+vqa_rad row=250 open gold='axial' pred='MRI'
+vqa_rad row=202 closed gold='no' pred='Yes'
+vqa_rad row=357 open gold='free air' pred='Subdiaphragmatic bowel'
+vqa_rad row=9 closed gold='no' pred='Yes'
+vqa_rad row=3 open gold='right' pred='Right heart border'
+vqa_rad row=7 open gold='left' pred='Left'
+vqa_rad row=136 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=269 closed gold='no' pred='No'
+vqa_rad row=214 closed gold='no' pred='Yes'
+vqa_rad row=447 closed gold='no' pred='Yes'
+vqa_rad row=398 open gold='enlarged' pred='Pancreatitis'
+vqa_rad row=95 open gold='right' pred='Right'
+vqa_rad row=333 open gold='right of the midline, superior to the right hilum' pred='Right lower lung'
+vqa_rad row=298 closed gold='no' pred='No'
+vqa_rad row=309 open gold='abnormal' pred='Abnormal'
+vqa_rad row=323 open gold='pulmonary nodules' pred='Interstitial lung disease'
+vqa_rad row=319 closed gold='no' pred='No'
+vqa_rad row=406 open gold='right temporal lobe' pred='Right hemisphere'
+vqa_rad row=111 open gold='r frontal lobe' pred='Infarcts'
+vqa_rad row=387 open gold='proximal aspect of the appendix' pred='Small bowel'
+vqa_rad row=430 open gold='left' pred='Left'
+vqa_rad row=31 closed gold='no' pred='No.'
+vqa_rad row=70 closed gold='yes' pred='No.'
+vqa_rad row=375 open gold='cavum vergae' pred='Lesion'
+vqa_rad row=25 open gold='ct with contrast' pred='CT scan'
+vqa_rad row=192 open gold='ribs' pred='Liver'
+vqa_rad row=302 closed gold='no' pred='No'
+vqa_rad row=2 closed gold='no' pred='No'
+vqa_rad row=37 closed gold='yes' pred='Yes'
+vqa_rad row=140 closed gold='no' pred='Yes'
+vqa_rad row=330 closed gold='no' pred='No.'
+vqa_rad row=125 open gold='3.4 cm' pred='Cannot determine the size of the mass.'
+vqa_rad row=168 closed gold='no' pred='No'
+vqa_rad row=226 closed gold='yes' pred='No.'
+medqa row=1005 gold=D pred=D
+medqa row=477 gold=A pred=C
+medqa row=1209 gold=A pred=A
+medqa row=792 gold=B pred=D
+medqa row=278 gold=A pred=A
+medqa row=75 gold=A pred=C
+medqa row=363 gold=C pred=C
+medqa row=115 gold=D pred=D
+medqa row=1167 gold=A pred=A
+medqa row=809 gold=B pred=B
+medqa row=1090 gold=C pred=C
+medqa row=464 gold=B pred=B
+medqa row=550 gold=A pred=C
+medqa row=875 gold=D pred=D
+medqa row=726 gold=D pred=C
+medqa row=180 gold=B pred=A
+medqa row=333 gold=D pred=D
+medqa row=92 gold=C pred=C
+medqa row=284 gold=A pred=C
+medqa row=947 gold=B pred=A
+medqa row=122 gold=D pred=D
+medqa row=607 gold=C pred=C
+medqa row=567 gold=D pred=A
+medqa row=176 gold=D pred=B
+medqa row=995 gold=C pred=B
+medqa row=1166 gold=C pred=D
+medqa row=539 gold=D pred=D
+medqa row=67 gold=B pred=B
+medqa row=1010 gold=B pred=B
+medqa row=1096 gold=C pred=C
+medqa row=309 gold=D pred=A
+medqa row=138 gold=B pred=B
+medqa row=1269 gold=D pred=A
+medqa row=110 gold=C pred=C
+medqa row=489 gold=C pred=C
+medqa row=637 gold=A pred=A
+medqa row=1247 gold=A pred=C
+medqa row=404 gold=A pred=B
+medqa row=344 gold=A pred=B
+medqa row=587 gold=D pred=C
+medqa row=634 gold=A pred=C
+medqa row=761 gold=D pred=D
+medqa row=821 gold=C pred=B
+medqa row=861 gold=B pred=D
+medqa row=816 gold=A pred=C
+medqa row=1023 gold=C pred=A
+medqa row=658 gold=C pred=C
+medqa row=282 gold=A pred=A
+medqa row=388 gold=C pred=C
+medqa row=1216 gold=A pred=A
+medqa row=955 gold=C pred=B
+medqa row=26 gold=D pred=D
+medqa row=1238 gold=C pred=A
+medqa row=178 gold=D pred=A
+medqa row=892 gold=D pred=A
+medqa row=237 gold=B pred=B
+medqa row=870 gold=A pred=D
+medqa row=581 gold=C pred=A
+medqa row=440 gold=D pred=D
+medqa row=1020 gold=C pred=C
+medqa row=42 gold=A pred=A
+medqa row=274 gold=A pred=A
+medqa row=594 gold=C pred=C
+medqa row=775 gold=A pred=A
+medqa row=1046 gold=B pred=D
+medqa row=195 gold=C pred=C
+medqa row=323 gold=C pred=A
+medqa row=1187 gold=A pred=A
+medqa row=866 gold=A pred=B
+medqa row=825 gold=C pred=C
+medqa row=666 gold=A pred=A
+medqa row=27 gold=A pred=A
+medqa row=669 gold=B pred=B
+medqa row=590 gold=C pred=C
+medqa row=1168 gold=A pred=A
+medqa row=608 gold=C pred=A
+medqa row=982 gold=B pred=B
+medqa row=444 gold=C pred=C
+medqa row=49 gold=C pred=C
+medqa row=473 gold=C pred=C
+medqa row=690 gold=A pred=A
+medqa row=1246 gold=C pred=A
+medqa row=552 gold=A pred=A
+medqa row=209 gold=A pred=A
+medqa row=800 gold=B pred=D
+medqa row=560 gold=A pred=A
+medqa row=997 gold=D pred=D
+medqa row=187 gold=B pred=B
+medqa row=935 gold=A pred=D
+medqa row=327 gold=A pred=C
+medqa row=29 gold=C pred=C
+medqa row=682 gold=D pred=D
+medqa row=675 gold=C pred=C
+medqa row=773 gold=A pred=A
+medqa row=486 gold=B pred=B
+medqa row=991 gold=C pred=C
+medqa row=742 gold=B pred=B
+medqa row=370 gold=D pred=D
+medqa row=200 gold=A pred=A
+medqa row=990 gold=D pred=C
+device fast heldout: 88.8s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=96 open gold='right' pred='right'
+vqa_rad row=67 open gold='pulmonary/lymphatic' pred='chest'
+vqa_rad row=284 closed gold='yes' pred='Abnormal.'
+vqa_rad row=50 open gold='mid left subclavian vein' pred='Superior vena cava'
+vqa_rad row=135 closed gold='yes' pred='Normal.'
+vqa_rad row=286 open gold='mediport' pred='The anterior wall of the right chest contains the right lung, heart border, and'
+vqa_rad row=429 closed gold='no' pred='No.'
+vqa_rad row=227 closed gold='yes' pred='yes'
+vqa_rad row=169 open gold='gallbladder' pred='liver lesion'
+vqa_rad row=209 open gold='intestines' pred='pelvis'
+vqa_rad row=268 closed gold='no' pred='No.'
+vqa_rad row=378 open gold='axial' pred='Axial'
+vqa_rad row=99 closed gold='yes' pred='Based on the provided MRI image, the lesion appears to be wedge-shaped.'
+vqa_rad row=0 closed gold='yes' pred='No.'
+vqa_rad row=181 closed gold='no' pred='Based on the provided image, it is difficult to definitively determine the presence of an'
+vqa_rad row=142 open gold='right hemisphere' pred='The lesions are located in the right hemisphere.'
+vqa_rad row=384 open gold='appendicitis' pred='abscess'
+vqa_rad row=437 closed gold='yes' pred='Yes.'
+vqa_rad row=389 closed gold='no' pred='No.'
+vqa_rad row=100 closed gold='yes' pred='Based on the provided MRI image, the lesion appears to be wedge-shaped.'
+vqa_rad row=300 closed gold='yes' pred='Yes'
+vqa_rad row=392 closed gold='yes' pred='Abdomen'
+vqa_rad row=117 open gold='coronal plane?' pred='The length of the kidneys is measured from the hilum to the inferior pole.'
+vqa_rad row=264 closed gold='yes' pred='No'
+vqa_rad row=183 open gold='maxillary sinuses' pred='The least dense region represents cerebrospinal fluid (CSF).'
+vqa_rad row=370 open gold='soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy' pred='abdominal fat'
+vqa_rad row=337 open gold='2.5cm x 1.7cm x 1.6cm' pred='1.5 cm'
+vqa_rad row=5 closed gold='no' pred='Yes.'
+vqa_rad row=423 closed gold='yes' pred='Yes.'
+vqa_rad row=380 closed gold='no' pred='The ventricles appear to be within normal limits based on the provided image.'
+vqa_rad row=295 open gold='anterior mediastinum' pred='The mass is in the right lower lobe.'
+vqa_rad row=376 open gold='mri' pred='MRI'
+vqa_rad row=81 open gold='the base of the cecum' pred='Aorta'
+vqa_rad row=310 open gold='mri' pred='MRI'
+vqa_rad row=42 closed gold='no' pred='Likely.'
+vqa_rad row=65 open gold='cardiomegaly with pulmonary edema' pred='enlarged heart'
+vqa_rad row=149 open gold='csf' pred='CSF (Cerebrospinal Fluid)'
+vqa_rad row=445 open gold='on the right shoulder.' pred='Right upper chest.'
+vqa_rad row=115 closed gold='yes' pred='Midline'
+vqa_rad row=26 closed gold='no' pred='No.'
+vqa_rad row=444 closed gold='yes' pred='The heart borders are not clearly visualized.'
+vqa_rad row=87 closed gold='yes' pred='Yes.'
+vqa_rad row=121 open gold='axial' pred='Axial'
+vqa_rad row=119 open gold='mri - t2 weighted' pred='MRI'
+vqa_rad row=58 closed gold='yes' pred='There is a large opacity in the left hemithorax, consistent with a'
+vqa_rad row=443 open gold='psoas muscle' pred='The cecum.'
+vqa_rad row=450 open gold='anterior mediastinum' pred='Right upper lobe.'
+vqa_rad row=287 closed gold='no' pred='No.'
+vqa_rad row=362 closed gold='yes' pred='Hyperinflated.'
+vqa_rad row=369 open gold='t2-weighted' pred='MRI brain sequence: T1-weighted image.'
+vqa_rad row=223 open gold='posterior-anterior' pred='The patient is oriented in a standard PA (Posterior-Anterior) view'
+vqa_rad row=138 closed gold='no' pred='No.'
+vqa_rad row=318 closed gold='yes' pred='The left kidney appears enlarged and heterogeneous, with a possible mass or complex cyst.'
+vqa_rad row=432 closed gold='no' pred='No.'
+vqa_rad row=212 closed gold='yes' pred='No.'
+vqa_rad row=381 closed gold='no' pred='The ventricles appear within normal limits based on the provided image.'
+vqa_rad row=421 closed gold='no' pred='Normal.'
+vqa_rad row=419 open gold='x-ray' pred='Chest X-ray'
+vqa_rad row=368 closed gold='yes' pred='Posterior-anterior (PA)'
+vqa_rad row=317 open gold="on the patient's left" pred='The spleen is present.'
+vqa_rad row=148 open gold='csf' pred='The lesion is isointense to the brain parenchyma.'
+vqa_rad row=28 open gold='lateral ventricles' pred='hemorrhage'
+vqa_rad row=243 closed gold='no' pred='The borders of the mass are not well-defined.'
+vqa_rad row=274 open gold='mucosal hyperemia' pred='The enhancement of the luminal surface is likely due to the presence of **contrast**'
+vqa_rad row=154 open gold='brain' pred='brain'
+vqa_rad row=236 open gold='caudate, putamen, left parietal' pred='brain'
+vqa_rad row=342 closed gold='yes' pred='Supine'
+vqa_rad row=6 open gold='left' pred='Right side.'
+vqa_rad row=411 open gold='right lung' pred='Right hemithorax.'
+vqa_rad row=155 open gold='ct' pred='CT scan of the abdomen.'
+vqa_rad row=210 open gold='lateral and third ventricular hydrocephalus' pred='The ventricles appear enlarged.'
+vqa_rad row=418 closed gold='yes' pred='Adequate.'
+vqa_rad row=276 open gold='ascending colon' pred='Kidney'
+vqa_rad row=48 closed gold='no' pred='Yes.'
+vqa_rad row=364 closed gold='yes' pred='The left hemidiaphragm appears flat.'
+vqa_rad row=160 open gold='xray' pred='Chest X-ray'
+vqa_rad row=198 open gold='right vs left sided pathology' pred='To determine which view (PA or lateral) is better for identifying a specific finding'
+vqa_rad row=372 closed gold='no' pred='The sulci appear normal.'
+vqa_rad row=147 open gold='adipose tissue' pred='Fat tissue.'
+vqa_rad row=79 closed gold='yes' pred='No.'
+vqa_rad row=282 open gold='right' pred='right kidney'
+vqa_rad row=320 open gold='bilateral lungs' pred='Right lung'
+vqa_rad row=80 open gold='t2 weighted mri' pred='T1-weighted MRI sequence.'
+vqa_rad row=272 closed gold='no' pred='The aorta appears normal in caliber.'
+vqa_rad row=439 open gold='above the clavicles bilaterally' pred='Subcutaneous emphysema.'
+vqa_rad row=225 open gold='axial' pred='Axial'
+vqa_rad row=332 open gold='right side' pred='right'
+vqa_rad row=360 open gold='calcified atherosclerosis' pred='Aortic dissection.'
+vqa_rad row=35 closed gold='yes' pred='No.'
+vqa_rad row=101 closed gold='no' pred='No'
+vqa_rad row=413 closed gold='yes' pred='calcified'
+vqa_rad row=195 closed gold='no' pred='No.'
+vqa_rad row=139 closed gold='no' pred='No.'
+vqa_rad row=63 closed gold='yes' pred='Yes.'
+vqa_rad row=365 closed gold='yes' pred='yes'
+vqa_rad row=262 open gold='4th ventricle' pred='The mass is located in the **cerebellum**.'
+vqa_rad row=141 open gold='right hemisphere' pred='Multiple bilateral supratentorial white matter lesions.'
+vqa_rad row=189 open gold='right' pred='The lesion is on the left.'
+vqa_rad row=178 closed gold='yes' pred='Yes.'
+vqa_rad row=15 closed gold='no' pred='No.'
+medqa row=310 gold=B pred=A
+medqa row=328 gold=A pred=D
+medqa row=442 gold=C pred=C
+medqa row=1172 gold=D pred=D
+medqa row=383 gold=A pred=D
+medqa row=564 gold=A pred=B
+medqa row=22 gold=C pred=C
+medqa row=218 gold=D pred=D
+medqa row=529 gold=B pred=B
+medqa row=526 gold=C pred=D
+medqa row=812 gold=D pred=C
+medqa row=1039 gold=B pred=D
+medqa row=1211 gold=C pred=A
+medqa row=340 gold=D pred=D
+medqa row=169 gold=C pred=C
+medqa row=349 gold=B pred=C
+medqa row=420 gold=B pred=D
+medqa row=336 gold=A pred=B
+medqa row=741 gold=A pred=D
+medqa row=970 gold=C pred=D
+medqa row=149 gold=D pred=C
+medqa row=1254 gold=B pred=B
+medqa row=495 gold=A pred=D
+medqa row=211 gold=B pred=D
+medqa row=1143 gold=C pred=D
+medqa row=1205 gold=D pred=C
+medqa row=1103 gold=C pred=C
+medqa row=43 gold=B pred=D
+medqa row=765 gold=C pred=A
+medqa row=436 gold=C pred=C
+medqa row=1158 gold=D pred=B
+medqa row=184 gold=A pred=D
+medqa row=469 gold=A pred=D
+medqa row=410 gold=C pred=C
+medqa row=846 gold=C pred=D
+medqa row=949 gold=A pred=A
+medqa row=505 gold=B pred=B
+medqa row=703 gold=D pred=C
+medqa row=1201 gold=C pred=C
+medqa row=948 gold=C pred=B
+medqa row=569 gold=B pred=C
+medqa row=269 gold=C pred=A
+medqa row=1055 gold=C pred=C
+medqa row=491 gold=A pred=D
+medqa row=904 gold=B pred=A
+medqa row=364 gold=A pred=C
+medqa row=585 gold=D pred=D
+medqa row=849 gold=D pred=D
+medqa row=1034 gold=B pred=D
+medqa row=2 gold=B pred=B
+medqa row=1109 gold=B pred=B
+medqa row=817 gold=C pred=D
+medqa row=826 gold=B pred=B
+medqa row=98 gold=B pred=B
+medqa row=576 gold=D pred=D
+medqa row=822 gold=C pred=D
+medqa row=854 gold=B pred=C
+medqa row=183 gold=D pred=D
+medqa row=343 gold=A pred=D
+medqa row=1255 gold=A pred=B
+medqa row=431 gold=B pred=D
+medqa row=966 gold=B pred=D
+medqa row=16 gold=D pred=D
+medqa row=512 gold=B pred=A
+medqa row=90 gold=D pred=A
+medqa row=806 gold=A pred=A
+medqa row=829 gold=D pred=C
+medqa row=954 gold=B pred=D
+medqa row=679 gold=B pred=B
+medqa row=857 gold=C pred=C
+medqa row=262 gold=D pred=C
+medqa row=1150 gold=A pred=B
+medqa row=543 gold=C pred=C
+medqa row=1202 gold=A pred=C
+medqa row=41 gold=C pred=C
+medqa row=170 gold=C pred=C
+medqa row=81 gold=A pred=D
+medqa row=814 gold=D pred=D
+medqa row=867 gold=A pred=D
+medqa row=79 gold=C pred=C
+medqa row=1130 gold=A pred=A
+medqa row=716 gold=C pred=D
+medqa row=500 gold=B pred=D
+medqa row=185 gold=D pred=A
+medqa row=916 gold=A pred=C
+medqa row=1189 gold=C pred=C
+medqa row=783 gold=B pred=C
+medqa row=548 gold=D pred=D
+medqa row=819 gold=D pred=D
+medqa row=230 gold=B pred=B
+medqa row=362 gold=D pred=A
+medqa row=962 gold=B pred=B
+medqa row=577 gold=B pred=C
+medqa row=731 gold=B pred=B
+medqa row=942 gold=A pred=C
+medqa row=558 gold=B pred=B
+medqa row=593 gold=C pred=C
+medqa row=554 gold=A pred=B
+medqa row=12 gold=B pred=D
+medqa row=238 gold=A pred=D
+device fast gate-1.5: 89.5s
+[transformers] Deprecated: `processor.image_token` will switch from returning `tokenizer.image_token` to `tokenizer.boi_token` in v5.11.
+vqa_rad row=349 closed gold='yes' pred='Yes.'
+vqa_rad row=13 closed gold='no' pred='No.'
+vqa_rad row=358 open gold='flair' pred='T1 weighted'
+vqa_rad row=14 closed gold='no' pred='No.'
+vqa_rad row=16 open gold='plain film x-ray' pred='A chest X-ray.'
+vqa_rad row=41 open gold='fat' pred='The image provided is a CT scan of the abdomen. The dark structure underneath the'
+vqa_rad row=255 closed gold='no' pred='No.'
+vqa_rad row=408 open gold='middle mogul' pred='Aortopulmonary window\n\nThis is a normal anatomical structure, a gap between'
+vqa_rad row=126 open gold='3.4 cm' pred='Right upper lobe mass.'
+vqa_rad row=146 closed gold='yes' pred='No.'
+vqa_rad row=248 closed gold='no' pred='Heterogeneous.'
+vqa_rad row=217 closed gold='no' pred='Yes.'
+vqa_rad row=134 open gold='left thalamus and basal ganglia' pred='brain'
+vqa_rad row=361 open gold='calcified atherosclerosis' pred='Aorta'
+vqa_rad row=64 closed gold='yes' pred='yes'
+vqa_rad row=161 open gold='right posteroinferior cerebellum' pred='The abnormality is in the brain.'
+vqa_rad row=271 closed gold='no' pred='The aorta size appears normal.'
+vqa_rad row=55 closed gold='yes' pred='yes'
+vqa_rad row=219 closed gold='yes' pred='yes'
+vqa_rad row=193 open gold='ribs' pred='Fatty infiltration.'
+vqa_rad row=122 open gold='right lower lateral lung field' pred='Right lower lobe.'
+vqa_rad row=252 open gold='diaphragm' pred='The two humps at the base of the image are likely representing the **h'
+vqa_rad row=184 open gold='lying supine with their feet towards the screen' pred='The patient is in a supine position.'
+vqa_rad row=396 closed gold='yes' pred='Based on the chest X-ray provided, it is difficult to definitively diagnose cardiomyopathy'
+vqa_rad row=45 closed gold='no' pred='No.'
+vqa_rad row=436 closed gold='no' pred='Yes.'
+vqa_rad row=307 open gold='plain film' pred='X-ray'
+vqa_rad row=151 closed gold='no' pred='The heart size appears within normal limits on this single chest X-ray.'
+vqa_rad row=51 closed gold='yes' pred='No.'
+vqa_rad row=12 open gold='the right bronchus' pred='Right lung mass.'
+vqa_rad row=60 closed gold='no' pred='yes'
+vqa_rad row=76 open gold='head of the pancreas' pred='Abdominal mass.'
+vqa_rad row=29 open gold='lateral ventricles' pred='abscess'
+vqa_rad row=253 closed gold='yes' pred='Normal.'
+vqa_rad row=393 open gold='pa' pred='PA (Posterior-Anterior)'
+vqa_rad row=296 open gold='cystic' pred='The pancreas appears to have a mix of cystic and solid structures.'
+vqa_rad row=266 closed gold='no' pred='The lesion appears hyperdense.'
+vqa_rad row=409 open gold='middle mogul' pred='Aortopulmonary window\n\nThis is a common finding in patients with congenital heart'
+vqa_rad row=120 open gold='axial' pred='Axial'
+vqa_rad row=137 open gold='basilar artery' pred='Superior sagittal sinus'
+vqa_rad row=91 closed gold='no' pred='No.'
+vqa_rad row=170 closed gold='yes' pred='yes'
+vqa_rad row=56 closed gold='yes' pred='Yes.'
+vqa_rad row=351 open gold='motion' pred='cortical atrophy'
+vqa_rad row=228 open gold='gallstones' pred='Gallstones.'
+vqa_rad row=422 closed gold='no' pred='Normal.'
+vqa_rad row=379 open gold='hypodense lesion' pred='Splenomegaly.'
+vqa_rad row=11 open gold='skull \tcartilage and medulla' pred='brain'
+vqa_rad row=237 closed gold='no' pred='No.'
+vqa_rad row=90 closed gold='yes' pred='Yes.'
+vqa_rad row=40 open gold='fat' pred='The image provided is a CT scan of the abdomen. The question asks to identify'
+vqa_rad row=263 closed gold='no' pred='No.'
+vqa_rad row=106 open gold='right side' pred='Right pleural effusion.'
+vqa_rad row=261 closed gold='yes' pred='No.'
+vqa_rad row=163 closed gold='no' pred='No.'
+vqa_rad row=382 closed gold='no' pred='No.'
+vqa_rad row=66 open gold='cardiomegaly with pulmonary edema' pred='enlarged heart'
+vqa_rad row=353 open gold='axial' pred='Axial view.'
+vqa_rad row=220 closed gold='yes' pred='Abnormal.'
+vqa_rad row=73 closed gold='yes' pred='Increased vascular markings.'
+vqa_rad row=83 closed gold='no' pred='MRI'
+vqa_rad row=180 closed gold='no' pred='No.'
+vqa_rad row=179 closed gold='no' pred='No.'
+vqa_rad row=173 closed gold='no' pred='Normal.'
+vqa_rad row=249 closed gold='no' pred='homogenous'
+vqa_rad row=216 closed gold='no' pred='No.'
+vqa_rad row=250 open gold='axial' pred='MRI of the brain.'
+vqa_rad row=202 closed gold='no' pred='Normal.'
+vqa_rad row=357 open gold='free air' pred='diaphragm'
+vqa_rad row=9 closed gold='no' pred='Yes.'
+vqa_rad row=3 open gold='right' pred='Right heart border.'
+vqa_rad row=7 open gold='left' pred='The colon is most prominent in the left lower quadrant.'
+vqa_rad row=136 open gold='basilar artery' pred='Basilar artery'
+vqa_rad row=269 closed gold='no' pred='No.'
+vqa_rad row=214 closed gold='no' pred='yes'
+vqa_rad row=447 closed gold='no' pred='Yes.'
+vqa_rad row=398 open gold='enlarged' pred='The pancreas appears normal in this image.'
+vqa_rad row=95 open gold='right' pred='Right'
+vqa_rad row=333 open gold='right of the midline, superior to the right hilum' pred='Right lower lung field.'
+vqa_rad row=298 closed gold='no' pred='No.'
+vqa_rad row=309 open gold='abnormal' pred='Abnormal.\n\nThe image shows a large, well-defined, oval-'
+vqa_rad row=323 open gold='pulmonary nodules' pred='bilateral patchy opacities.'
+vqa_rad row=319 closed gold='no' pred='No.'
+vqa_rad row=406 open gold='right temporal lobe' pred='Right cerebral hemisphere.'
+vqa_rad row=111 open gold='r frontal lobe' pred='Multiple locations in the cerebral white matter.'
+vqa_rad row=387 open gold='proximal aspect of the appendix' pred='No obstruction.'
+vqa_rad row=430 open gold='left' pred='The right lung is clearer.'
+vqa_rad row=31 closed gold='no' pred='Yes.'
+vqa_rad row=70 closed gold='yes' pred='No.'
+vqa_rad row=375 open gold='cavum vergae' pred='A large left temporal lobe mass.'
+vqa_rad row=25 open gold='ct with contrast' pred='Abdominal CT scan'
+vqa_rad row=192 open gold='ribs' pred='Fat.'
+vqa_rad row=302 closed gold='no' pred='abnormal'
+vqa_rad row=2 closed gold='no' pred='No.'
+vqa_rad row=37 closed gold='yes' pred='Normal.'
+vqa_rad row=140 closed gold='no' pred='T1 weighted MRI'
+vqa_rad row=330 closed gold='no' pred='Based on the provided image, the abdominal aorta appears to be within normal limits in'
+vqa_rad row=125 open gold='3.4 cm' pred='Right upper quadrant mass.'
+vqa_rad row=168 closed gold='no' pred='No.'
+vqa_rad row=226 closed gold='yes' pred='The heart appears to be borderline enlarged.'
+medqa row=1005 gold=D pred=D
+medqa row=477 gold=A pred=D
+medqa row=1209 gold=A pred=D
+medqa row=792 gold=B pred=D
+medqa row=278 gold=A pred=A
+medqa row=75 gold=A pred=C
+medqa row=363 gold=C pred=C
+medqa row=115 gold=D pred=D
+medqa row=1167 gold=A pred=B
+medqa row=809 gold=B pred=B
+medqa row=1090 gold=C pred=C
+medqa row=464 gold=B pred=B
+medqa row=550 gold=A pred=C
+medqa row=875 gold=D pred=D
+medqa row=726 gold=D pred=D
+medqa row=180 gold=B pred=C
+medqa row=333 gold=D pred=D
+medqa row=92 gold=C pred=C
+medqa row=284 gold=A pred=D
+medqa row=947 gold=B pred=A
+medqa row=122 gold=D pred=D
+medqa row=607 gold=C pred=C
+medqa row=567 gold=D pred=D
+medqa row=176 gold=D pred=A
+medqa row=995 gold=C pred=A
+medqa row=1166 gold=C pred=C
+medqa row=539 gold=D pred=D
+medqa row=67 gold=B pred=B
+medqa row=1010 gold=B pred=A
+medqa row=1096 gold=C pred=C
+medqa row=309 gold=D pred=A
+medqa row=138 gold=B pred=B
+medqa row=1269 gold=D pred=D
+medqa row=110 gold=C pred=C
+medqa row=489 gold=C pred=C
+medqa row=637 gold=A pred=C
+medqa row=1247 gold=A pred=A
+medqa row=404 gold=A pred=C
+medqa row=344 gold=A pred=B
+medqa row=587 gold=D pred=B
+medqa row=634 gold=A pred=A
+medqa row=761 gold=D pred=D
+medqa row=821 gold=C pred=B
+medqa row=861 gold=B pred=D
+medqa row=816 gold=A pred=C
+medqa row=1023 gold=C pred=C
+medqa row=658 gold=C pred=C
+medqa row=282 gold=A pred=A
+medqa row=388 gold=C pred=C
+medqa row=1216 gold=A pred=D
+medqa row=955 gold=C pred=B
+medqa row=26 gold=D pred=D
+medqa row=1238 gold=C pred=A
+medqa row=178 gold=D pred=C
+medqa row=892 gold=D pred=A
+medqa row=237 gold=B pred=D
+medqa row=870 gold=A pred=D
+medqa row=581 gold=C pred=B
+medqa row=440 gold=D pred=C
+medqa row=1020 gold=C pred=C
+medqa row=42 gold=A pred=C
+medqa row=274 gold=A pred=A
+medqa row=594 gold=C pred=C
+medqa row=775 gold=A pred=C
+medqa row=1046 gold=B pred=C
+medqa row=195 gold=C pred=C
+medqa row=323 gold=C pred=B
+medqa row=1187 gold=A pred=A
+medqa row=866 gold=A pred=A
+medqa row=825 gold=C pred=C
+medqa row=666 gold=A pred=A
+medqa row=27 gold=A pred=A
+medqa row=669 gold=B pred=A
+medqa row=590 gold=C pred=C
+medqa row=1168 gold=A pred=A
+medqa row=608 gold=C pred=C
+medqa row=982 gold=B pred=B
+medqa row=444 gold=C pred=C
+medqa row=49 gold=C pred=C
+medqa row=473 gold=C pred=C
+medqa row=690 gold=A pred=C
+medqa row=1246 gold=C pred=C
+medqa row=552 gold=A pred=A
+medqa row=209 gold=A pred=A
+medqa row=800 gold=B pred=C
+medqa row=560 gold=A pred=A
+medqa row=997 gold=D pred=D
+medqa row=187 gold=B pred=B
+medqa row=935 gold=A pred=A
+medqa row=327 gold=A pred=C
+medqa row=29 gold=C pred=C
+medqa row=682 gold=D pred=D
+medqa row=675 gold=C pred=C
+medqa row=773 gold=A pred=A
+medqa row=486 gold=B pred=B
+medqa row=991 gold=C pred=C
+medqa row=742 gold=B pred=B
+medqa row=370 gold=D pred=C
+medqa row=200 gold=A pred=C
+medqa row=990 gold=D pred=D
+device fast heldout-1.5: 90.2s
+medgemma-4b-p150: v2 verdict FAIL {'PASS': 1, 'FAIL': 15, 'INCONCLUSIVE': 0, 'NO-DATA': 0, 'NOT-GATED': 0}
+  PASS         accurate:gate.medqa_answer_agreement: d_device 0.04 <= 1.5 * 0.03 + 0.001
+  FAIL         accurate:gate.vqa_rad_answer_agreement: d_device 0.13 > 1.5 * 0.06 + 0.001
+  FAIL         accurate:heldout.medqa_answer_agreement: d_device 0.08 > 1.5 * 0 + 0.001
+  FAIL         accurate:heldout.vqa_rad_answer_agreement: d_device 0.19 > 1.5 * 0.1 + 0.001
+  FAIL         accurate:gate-1.5.medqa_answer_agreement: d_device 0.1 > 1.5 * 0 + 0.001
+  FAIL         accurate:gate-1.5.vqa_rad_answer_agreement: d_device 0.41 > 1.5 * 0.16 + 0.001
+  FAIL         accurate:heldout-1.5.medqa_answer_agreement: d_device 0.11 > 1.5 * 0.02 + 0.001
+  FAIL         accurate:heldout-1.5.vqa_rad_answer_agreement: d_device 0.35 > 1.5 * 0.18 + 0.001
+  FAIL         fast:gate.medqa_answer_agreement: d_device 0.08 > 1.5 * 0.03 + 0.001
+  FAIL         fast:gate.vqa_rad_answer_agreement: d_device 0.18 > 1.5 * 0.06 + 0.001
+  FAIL         fast:heldout.medqa_answer_agreement: d_device 0.07 > 1.5 * 0 + 0.001
+  FAIL         fast:heldout.vqa_rad_answer_agreement: d_device 0.19 > 1.5 * 0.1 + 0.001
+  FAIL         fast:gate-1.5.medqa_answer_agreement: d_device 0.1 > 1.5 * 0 + 0.001
+  FAIL         fast:gate-1.5.vqa_rad_answer_agreement: d_device 0.43 > 1.5 * 0.16 + 0.001
+  FAIL         fast:heldout-1.5.medqa_answer_agreement: d_device 0.11 > 1.5 * 0.02 + 0.001
+  FAIL         fast:heldout-1.5.vqa_rad_answer_agreement: d_device 0.36 > 1.5 * 0.18 + 0.001

@@ -1,8 +1,8 @@
 # Serving MedGemma-4B-it on Blackhole with tt-model-manager
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 This repo is the source of the tt-model container package `1c99/medgemma-4b-p150` (`kind: tt-dit-server`, schema
@@ -57,8 +57,8 @@ tower inside the backend) answered on `/predict` and on `/v1/chat/completions` w
 took 10.2 hours of simulator wall time for the tower, the prefill and 7 decode forwards. The text sample
 `--sample text_long` (`SKIP_CHAT=1`) generated 8 tokens in 1.4 simulator hours in `fast`, and in 2.5 simulator hours
 in `accurate` (`packaging/sim_server_smoke.sh accurate text_long 8`), while two other simulator jobs shared the VM.
-Token agreement with fp32 CPU greedy is part of the accuracy validation, which is in progress (results in
-v0.2).
+Token agreement with fp32 CPU greedy is what accuracy check v2 measures; its results are in
+`docs/ACCURACY.md`.
 
 ### p150
 

@@ -147,12 +147,92 @@ def test_accurate_caps_the_prefill_sdpa_chunks(monkeypatch):
         assert tuple(c.q_chunk_size for c in got) == want and tuple(c.k_chunk_size for c in got) == want, name
 
 
-@pytest.mark.parametrize("name", sorted(PROFILES))
-def test_decode_sdpa_runs_without_accumulation_as_gemma3_requires(name):
-    # gemma3 ModelArgs._force_sdpa_decode_hifi2_na: single-device decode SDPA needs HiFi2 without fp32 or packer
-    # accumulation. accurate's HiFi4 + fp32 acc with the bf16 KV cache stopped both accurate decode runs at step 1
-    # with a static-CB / L1 clash (eval/sim/runs/decode_accurate_*.log).
-    assert dict(PROFILES[name].decoder_ops)["SDPA_DECODE"] == "HIFI2_NA"
+def test_decode_sdpa_fidelity_per_profile():
+    """gemma3 ModelArgs._force_sdpa_decode_hifi2_na forces single-device decode SDPA to HiFi2 without accumulation;
+    fast keeps it. On ttsim, accurate's HiFi4 + fp32 acc with the bf16 KV cache stopped at step 1 with a static-CB /
+    L1 clash (eval/sim/runs/decode_accurate_*.log) before its k chunk was pinned to 256 rows. With that chunk it runs
+    on the p150, eager and traced, and brings decode closer to fp32 at no measured cost
+    (packaging/evidence/p150/wavefive-r7-9700x/rootcause/)."""
+    assert dict(PROFILES["fast"].decoder_ops)["SDPA_DECODE"] == "HIFI2_NA"
+    assert dict(PROFILES["accurate"].decoder_ops)["SDPA_DECODE"] == "HIFI4_FP32"
+    assert PROFILES["accurate"].sdpa_decode_k_chunk == 256
+
+
+def test_accurate_keeps_every_decoder_activation_bf16():
+    """With TensorGroup.ACTIVATION unset, tt_transformers casts prefill Q to bfloat8_b before SDPA and writes the
+    attention output projection, the gated MLP product and the down projection in bfloat8_b (attention.py, mlp.py
+    `activation_dtype or ttnn.bfloat8_b`). accurate sets it to bf16; fast keeps tt_transformers' choice."""
+    assert dict(PROFILES["accurate"].decoder_tensors)["ACTIVATION"] == "BF16"
+    assert "ACTIVATION" not in dict(PROFILES["fast"].decoder_tensors)
+
+
+def test_accurate_norms_lm_head_and_gelu():
+    acc, fast = PROFILES["accurate"], PROFILES["fast"]
+    assert (acc.decoder_norm.fidelity, acc.decoder_norm.fp32_acc) == ("HiFi4", True)
+    assert (acc.lm_head.fidelity, acc.lm_head.fp32_acc) == ("HiFi4", True)
+    assert acc.mlp_gelu_approx is False
+    assert (fast.decoder_norm, fast.lm_head, fast.mlp_gelu_approx) == (None, None, True)
+
+
+def _fake_ttnn(monkeypatch):
+    import sys
+    import types
+
+    class UnaryWithParam:
+        def __init__(self, op_type, *param):
+            self.op_type, self.params = op_type, list(param)
+    ns = types.SimpleNamespace(UnaryOpType=types.SimpleNamespace(GELU="GELU", GELU_TANH="GELU_TANH", SILU="SILU"),
+                               UnaryWithParam=UnaryWithParam)
+    monkeypatch.setitem(sys.modules, "ttnn", ns)
+    return ns
+
+
+def test_mlp_gelu_accurate_only_where_the_profile_asks(monkeypatch):
+    """tt_transformers maps gelu_pytorch_tanh to UnaryWithParam(GELU, 1.0), ttnn's fast-approximate LUT GELU;
+    accurate runs GELU_TANH, the tanh form gelu_pytorch_tanh names."""
+    import types
+
+    ttnn = _fake_ttnn(monkeypatch)
+    for name, want in (("accurate", ("GELU_TANH", [])), ("fast", ("GELU", [1.0]))):
+        args = types.SimpleNamespace(mlp_activation_type=ttnn.UnaryWithParam("GELU", 1.0))
+        runtime.apply_mlp_activation(args, PROFILES[name])
+        assert (args.mlp_activation_type.op_type, args.mlp_activation_type.params) == want, name
+    args = types.SimpleNamespace(mlp_activation_type=ttnn.UnaryWithParam("SILU", 0.0))
+    with pytest.raises(RuntimeError, match="GELU"):
+        runtime.apply_mlp_activation(args, PROFILES["accurate"])
+
+
+def test_decoder_norm_kernel_applies_inside_the_block_only(monkeypatch):
+    import sys
+    import types
+
+    class RMSNorm:
+        def __init__(self):
+            self.compute_kernel_config_hifi2 = "upstream HiFi2"
+    monkeypatch.setitem(sys.modules, "models", types.ModuleType("models"))
+    monkeypatch.setitem(sys.modules, "models.common", types.ModuleType("models.common"))
+    monkeypatch.setitem(sys.modules, "models.common.rmsnorm", types.SimpleNamespace(RMSNorm=RMSNorm))
+    monkeypatch.setattr(runtime, "kernel_config", lambda mesh, k: (k.fidelity, k.fp32_acc))
+    with runtime.decoder_norm_kernel("mesh", PROFILES["accurate"]):
+        inside = RMSNorm()
+    with runtime.decoder_norm_kernel("mesh", PROFILES["fast"]):
+        fast = RMSNorm()
+    after = RMSNorm()
+    assert inside.compute_kernel_config_hifi2 == ("HiFi4", True)
+    assert fast.compute_kernel_config_hifi2 == after.compute_kernel_config_hifi2 == "upstream HiFi2"
+    with pytest.raises(ValueError), runtime.decoder_norm_kernel("mesh", PROFILES["accurate"]):
+        raise ValueError("build failed")
+    assert RMSNorm().compute_kernel_config_hifi2 == "upstream HiFi2"
+
+
+def test_lm_head_kernel_per_profile(monkeypatch):
+    import types
+
+    monkeypatch.setattr(runtime, "kernel_config", lambda mesh, k: (k.fidelity, k.fp32_acc))
+    for name, want in (("accurate", ("HiFi4", True)), ("fast", "upstream HiFi2")):
+        head = types.SimpleNamespace(compute_kernel_config="upstream HiFi2")
+        runtime.apply_lm_head_kernel(head, "mesh", PROFILES[name])
+        assert head.compute_kernel_config == want, name
 
 
 def test_accurate_pins_the_decode_sdpa_k_chunk():

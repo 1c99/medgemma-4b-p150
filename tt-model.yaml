@@ -56,9 +56,12 @@ source:
 runtime:
   app: "tt_medgemma.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
-  # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the auto-pinned torch. numpy stays < 2
+  # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the pinned torch. numpy stays < 2
   # (ttnn); transformers is the version tt-metal 18b718f8 pins.
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - safetensors
@@ -83,7 +86,7 @@ serve_profiles:
     env:
       MEDGEMMA_PROFILE: fast
   - name: accurate
-    description: "bf16 weights and KV cache (one prefill, then KV-cache decode per token); HiFi4 matmuls and prefill attention with fp32 accumulation, decode attention at HiFi2 without accumulation (gemma3 requires it on one device); vision LayerNorm accumulated in fp32"
+    description: "bf16 weights, activations and KV cache (one prefill, then KV-cache decode per token); every matmul, attention (prefill and decode), decoder RMSNorm and the LM head at HiFi4 with fp32 accumulation; MLP GELU in its tanh form (gelu_pytorch_tanh); vision LayerNorm accumulated in fp32"
     env:
       MEDGEMMA_PROFILE: accurate
 default_profile: fast
@@ -102,6 +105,7 @@ verify:
   - "from pathlib import Path; from tt_medgemma.tt.overlay import check_pre_images; check_pre_images(Path('/opt/tt-metal'))"
   - "import tempfile; from pathlib import Path; from tt_medgemma.tt import overlay; ps = overlay.patch_files(); overlay._build(Path(tempfile.mkdtemp()) / 'o', Path('/opt/tt-metal'), ps, sorted({f for p in ps for f in overlay.touched(p)}), 'verify')"
   - "import ttnn; assert hasattr(ttnn, 'open_mesh_device') and hasattr(ttnn, 'DispatchCoreConfig')"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   # The published README.md is generated from this block (render_model_card). Every number in performance and
@@ -184,18 +188,18 @@ card:
     revision, and the image pre-downloads only MedGemma-4B's weights, so MedGemma-1.5-4B's are fetched at startup with
     the HF login. MedGemma-1.5-4B ran on the p150 from the source tree; it was not run inside the image.
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict FAIL; `accurate` 1 PASS, 7 FAIL; `fast` 8 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-17, does not replace it: FAIL; `accurate` 6 PASS, 2 FAIL; `fast` 8 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-4b-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
     Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
 
-    - Vision tower and projector, one image (p50, N=10): 270.1 ms (`fast`), 271.9 ms (`accurate`)
-    - Prefill, 295-token image prompt (p50, N=10): 66.2 ms (`fast`), 85.5 ms (`accurate`)
-    - Decode, one token, traced (p50, N=96): 20.0 ms (`fast`), 29.8 ms (`accurate`)
-    - Time to first token, Python `model(...)`, image prompt (p50, N=10): 355.5 ms (`fast`), 375.7 ms (`accurate`)
-    - Served `POST /predict`, chest X-ray, 8 new tokens, client wall (p50, N=10): 561.7 ms (`fast`), 650.7 ms (`accurate`)
-    - MedGemma-1.5-4B decode, one token, traced (p50, N=96): 19.9 ms (`fast`), 29.6 ms (`accurate`)
+    - Vision tower and projector, one image (p50, N=10): 270.1 ms (`fast`), 272.5 ms (`accurate`)
+    - Prefill, 295-token image prompt (p50, N=10): 66.2 ms (`fast`), 89.1 ms (`accurate`)
+    - Decode, one token, traced (p50, N=96): 20.0 ms (`fast`), 32.2 ms (`accurate`)
+    - Time to first token, Python `model(...)`, image prompt (p50, N=10): 355.5 ms (`fast`), 379.9 ms (`accurate`)
+    - Served `POST /predict`, chest X-ray, 8 new tokens, client wall (p50, N=10): 561.7 ms (`fast`), 670.0 ms (`accurate`)
+    - MedGemma-1.5-4B decode, one token, traced (p50, N=96): 19.9 ms (`fast`), 32.1 ms (`accurate`)
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. Do not use its outputs as a MedGemma accuracy benchmark.
@@ -213,11 +217,12 @@ card:
     - Samples: `code/tt_medgemma/samples/vqa_rad_test_0000.png` is VQA-RAD test row 0 (`flaviagiammarino/vqa-rad`, CC0-1.0); `vqa_rad_test_0000.request.json` carries that row's question (CC0-1.0); `chest_xray_pa_3-8-2010.png` is from Wikimedia Commons (CC0); `text_question.request.json` was written for this package (Apache-2.0); the `*.medgemma-1.5-4b-it.reference.json` files are outputs of the fp32 CPU reference of MedGemma-1.5-4B (`google/medgemma-1.5-4b-it`), the `*.standin-tiny.reference.json` files outputs of a random-weight stand-in, and the other `*.reference.json` files outputs of the fp32 CPU reference of MedGemma-4B.
     - Media: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
+    - [1c99/gr00t-h-p150](https://huggingface.co/1c99/gr00t-h-p150): GR00T-H-N1.7 surgical vision-language-action policy on the p150.
+    - [1c99/cosmos-h-dreams-p150](https://huggingface.co/1c99/cosmos-h-dreams-p150): Cosmos-H-Dreams surgical world model on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
   license:
     id: other
     name: Health AI Developer Foundations
