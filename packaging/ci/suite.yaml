@@ -1,5 +1,5 @@
 # Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs
-# (jobs/p150_wavefive.jobs: pcc_device, e2e_fast, e2e_accurate, m15_pcc_device, speed_dev_*).
+# (the test PC's job list: pcc_device, e2e_fast, e2e_accurate, m15_pcc_device, speed_dev_*).
 schema: tt-med-ci/1
 port: medgemma-4b-p150
 env:
