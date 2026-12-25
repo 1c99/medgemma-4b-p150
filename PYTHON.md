@@ -144,5 +144,5 @@ From the repository root, with `code/` on `PYTHONPATH` (or the package installed
 - Batch 1, one chip, one image per call, 4096 tokens of prompt plus output, greedy decoding only.
 - Device outputs differ slightly from the fp32 CPU reference: an answer whose two most likely tokens are close can
   change (the model card's Limitations section has the measured numbers).
-- Speed was measured on one p150a (WAVEFIVE test PC, `docs/PERFORMANCE.md`); accuracy check v2 results are in `docs/ACCURACY.md`.
+- Speed was measured on one p150a (the test PC, `docs/PERFORMANCE.md`); accuracy check v2 results are in `docs/ACCURACY.md`.
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.

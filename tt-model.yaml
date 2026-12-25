@@ -58,7 +58,7 @@ runtime:
   mesh_shape_env: TT_MESH_SHAPE
   # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the pinned torch. numpy stays < 2
   # (ttnn); transformers is the version tt-metal 18b718f8 pins.
-  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # torch==2.11.0 (CPU wheel) is the test PC's reference environment and tt-metal 18b718f8's own pin. tt-model reads
   # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
     - "torch==2.11.0"
@@ -79,6 +79,8 @@ serve:
     # Code defaults, pinned (verify: below asserts each one)
     MEDGEMMA_WARMUP: "text"
     MEDGEMMA_MAX_BODY_MB: "32"
+    # The code default is eth, and a p150a does not open with Ethernet dispatch on the pinned tt-metal
+    TT_DISPATCH_CORE_TYPE: "worker"
 
 serve_profiles:
   - name: fast
@@ -188,11 +190,11 @@ card:
     revision, and the image pre-downloads only MedGemma-4B's weights, so MedGemma-1.5-4B's are fetched at startup with
     the HF login. MedGemma-1.5-4B ran on the p150 from the source tree; it was not run inside the image.
   performance: |
-    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict FAIL; `accurate` 1 PASS, 7 FAIL; `fast` 8 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-17, does not replace it: FAIL; `accurate` 6 PASS, 2 FAIL; `fast` 8 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-4b-p150/blob/main/docs/ACCURACY.md
+    Accuracy check v2 on the test PC's p150a, scored 2026-12-17: port verdict FAIL; `accurate` 1 PASS, 7 FAIL; `fast` 8 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-17, does not replace it: FAIL; `accurate` 6 PASS, 2 FAIL; `fast` 8 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-4b-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
 
     - Vision tower and projector, one image (p50, N=10): 270.1 ms (`fast`), 272.5 ms (`accurate`)
     - Prefill, 295-token image prompt (p50, N=10): 66.2 ms (`fast`), 89.1 ms (`accurate`)

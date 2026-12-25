@@ -62,7 +62,7 @@ Token agreement with fp32 CPU greedy is what accuracy check v2 measures; its res
 
 ### p150
 
-Served on the p150a of the WAVEFIVE test PC; speed in [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The commands are the ttsim ones without the simulator variables and with the
+Served on the p150a of the test PC; speed in [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The commands are the ttsim ones without the simulator variables and with the
 warm-up on (`MEDGEMMA_WARMUP=text`, the default); the device tests are
 `python -m pytest -q code/tt_medgemma/tests/test_pcc_device.py code/tt_medgemma/tests/test_e2e_device.py`.
 
@@ -154,7 +154,7 @@ after a failed start, 500 for an inference failure (with its detail) or a non-fi
 
 ## 4. Caveats
 
-- The `tt` backend was served on the p150a of the WAVEFIVE test PC (`docs/PERFORMANCE.md`); the container image was not
+- The `tt` backend was served on the p150a of the test PC (`docs/PERFORMANCE.md`); the container image was not
   built and `container_smoke.sh` was not run.
 - Generation prefills once (filling each layer's KV cache) and then runs one decode forward per further token
   (tt_transformers' decode path at the pinned tag). KV decode keeps all 34 decoder layers resident on the device,

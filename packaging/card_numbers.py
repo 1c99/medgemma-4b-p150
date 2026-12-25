@@ -6,7 +6,7 @@
 
 Not shipped. Sources: eval/results_fp32_cpu.json (fp32 CPU, phase 1), eval/sim/*.json and eval/sim/runs/*.jsonl
 (ttsim), packaging/evidence/sim_tt.*.smoke.json (the tt server run), code/tt_medgemma/tests/*.gates.json, and the
-p150 runs: packaging/evidence/p150/wavefive-r7-9700x/ (the WAVEFIVE test PC; speed under its speed/). The `accurate`
+p150 runs: packaging/evidence/p150/wavefive-r7-9700x/ (the test PC; speed under its speed/). The `accurate`
 columns of the p150 tables read accurate-fix-2026-12-17/ under it: the accurate row of commit adfb639, measured
 2026-12-17 (the 2026-12-11 accurate files measured the old row and only feed the before/after speed table).
 """

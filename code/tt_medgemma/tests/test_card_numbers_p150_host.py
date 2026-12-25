@@ -1,4 +1,4 @@
-"""packaging/card_numbers.py p150 tables: built from the committed p150 evidence of the WAVEFIVE test PC, every number
+"""packaging/card_numbers.py p150 tables: built from the committed p150 evidence of the test PC, every number
 cited to its file."""
 
 import importlib.util

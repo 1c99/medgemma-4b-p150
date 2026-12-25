@@ -6,6 +6,21 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
+### Changed
+
+- The docs, the model card and two docstrings now call the measuring machine "the test PC", earlier CHANGELOG entries
+  included. Wording only: no number, path or verdict changed.
+
+### Fixed
+
+- The packaged server (`tt-model serve`) could not open a p150a: `serve.env` in `tt-model.yaml` did not set
+  `TT_DISPATCH_CORE_TYPE`, the code default is Ethernet dispatch, and the boot failed with `No core coordinate found
+  at location: (0, 12, ETH, LOGICAL)`. `serve.env` now sets `worker`.
+- The manual uvicorn start in the README already set it and was not affected.
+- No model, kernel, accuracy or speed change.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
@@ -14,7 +29,7 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
   development scripts of the root-cause run of the `accurate` profile (the fp32 reference tokens teacher-forced through
   the CPU references and through the device, with every decoder layer read back). The package does not use them at
   run time.
-- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+- Accuracy check v2 results from the test PC's p150a: every row with its numbers in
   [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
   the reference manifest `eval/v2/reference_manifest.v2.json`.
 - The post-fix measurement of the fixed `accurate` profile, a separate run of the same check that does not replace the
@@ -66,7 +81,7 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 ### Added
 
 - `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
-  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the test PC's
   evidence, the baseline for the 15% regression check.
 
 ### Changed
@@ -88,5 +103,5 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 - TTNN port of `google/medgemma-4b-it` for one Tenstorrent p150a, pinned to tt-metal v0.81.0-rc1 (`18b718f8`), with the `tt` and `cpu_fp32` backends and the `fast` and `accurate` profiles.
 - MedGemma-1.5-4B (`google/medgemma-1.5-4b-it`) through `MEDGEMMA_MODEL=medgemma-1.5-4b-it`.
 - Python API (`tt_medgemma.MedGemma`) and a FastAPI server with `POST /predict` and a non-streaming `POST /v1/chat/completions` subset.
-- Device speed evidence from one p150a in the WAVEFIVE test PC, measured on 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/`.
+- Device speed evidence from one p150a in the test PC, measured on 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/`.
 - README in the public layout, `docs/VALIDATION.md` (accuracy validation in progress; results in v0.2), `docs/PERFORMANCE.md`, `LICENSE` (Apache-2.0), `CONTRIBUTING.md`, `SECURITY.md` and a CI workflow for ruff and the host tests.
