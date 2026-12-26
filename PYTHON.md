@@ -74,8 +74,11 @@ The pip project is the repository's top-level `pyproject.toml`; it installs the 
 |---|---|
 | the Python API | none |
 | the HTTP server (`tt_medgemma.server.app`, see `SERVING.md`) | `server` |
-| host tests (no device; device tests skip): `PYTHONPATH=code python -m pytest -q code/tt_medgemma/tests -m "not device"` | `server,test` |
+| host tests (no device; device tests skip): `PYTHONPATH=code python -m pytest -q code/tt_medgemma/tests -m "not device"` | `server,test,eval` |
 | device tests: `python -m pytest -q code/tt_medgemma/tests/test_pcc_device.py code/tt_medgemma/tests/test_e2e_device.py` | `server,test` |
+
+With `torchvision` installed, `test_host.py::test_pixels_match_documented_contract` fails (the resize differs by one
+8-bit level).
 
 The `cpu_fp32` backend (the fp32 CPU reference) needs no `ttnn`; it does need `torch` (above). Its fp32 weights take
 17 GB of memory (4.3B parameters x 4 bytes).
@@ -159,8 +162,8 @@ forward per further token at the next position. On hardware that decode forward 
 
 ```json
 {"model": "medgemma-4b-p150", "weights": "google/medgemma-4b-it@290cda5eeccbee130f987c4ad74a59ae6f196408",
- "backend": "tt", "profile": "fast", "text": "No", "token_ids": [3771, 107, 106], "finish_reason": "stop",
- "usage": {"prompt_tokens": 295, "completion_tokens": 3, "total_tokens": 298},
+ "backend": "tt", "profile": "fast", "text": "No.", "token_ids": [3771, 236761, 107, 106], "finish_reason": "stop",
+ "usage": {"prompt_tokens": 295, "completion_tokens": 4, "total_tokens": 299},
  "timing_ms": {"preprocess": "...", "generate": "...", "postprocess": "...", "model_total": "..."}}
 ```
 

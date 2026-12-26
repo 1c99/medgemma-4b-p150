@@ -23,20 +23,19 @@ Research use only. Not a medical device, not for diagnosis, and not for any clin
 
 ### Any machine, `cpu_fp32` backend (no device)
 
-The fp32 CPU reference of the same weights behind the same app. The package's own Mac smoke run used these commands on
-port 20301 instead of 20000.
+The fp32 CPU reference of the same weights behind the same app. The package's own Mac smoke run used port 20301.
 
 `torch` is not declared by this package, so install it first ([PYTHON.md](PYTHON.md#on-any-machine-cpu_fp32-backend-no-card)).
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
-uv pip install --python .venv/bin/python -e '.[server,test]'
+python3 -m venv .venv
+.venv/bin/pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/pip install -e '.[server,test]'
 .venv/bin/hf auth login
 MEDGEMMA_BACKEND=cpu_fp32 MEDGEMMA_PROFILE=fast PYTHONPATH=code \
   .venv/bin/python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_medgemma.server.app:app &
-S=$!; .venv/bin/python code/tt_medgemma/server/smoke_test.py --url http://127.0.0.1:20000 --wait 600 \
-  --expect-backend cpu_fp32 --profile fast --out smoke.json; R=$?; kill -TERM $S; wait $S; echo exit=$R
+S=$!; until curl -s http://127.0.0.1:20000/health | grep -q '"ok"'; do kill -0 $S || break; sleep 5; done
+curl -s http://127.0.0.1:20000/predict -H 'Content-Type: application/json' -d @code/tt_medgemma/samples/text_question.request.json; echo; kill -TERM $S; wait $S
 ```
 
 ### ttsim simulator, `tt` backend
@@ -50,13 +49,13 @@ Simulator times are not hardware latency. Run it detached and with the warm-up o
 ```bash
 export PYTHONPATH=$PWD/code:$TT_METAL_HOME HF_HUB_OFFLINE=1   # weights already in the HF cache
 MEDGEMMA_BACKEND=tt MEDGEMMA_PROFILE=fast MEDGEMMA_WARMUP=none \
-  setsid nohup python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_medgemma.server.app:app > server.log 2>&1 &
-python code/tt_medgemma/server/smoke_test.py --url http://127.0.0.1:20000 --wait 21600 --expect-backend tt \
-  --profile fast --sample text --max-new-tokens 1 --out smoke.json
+  nohup python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_medgemma.server.app:app > server.log 2>&1 &
+S=$!; until curl -s http://127.0.0.1:20000/health | grep -q '"ok"'; do kill -0 $S || break; sleep 5; done
+curl -s http://127.0.0.1:20000/predict -H 'Content-Type: application/json' -d @code/tt_medgemma/samples/text_question.request.json; echo; kill -TERM $S; wait $S
 ```
 
 Multi-token runs with KV decode (`fast`, port 20301, `packaging/sim_server_smoke.sh fast <sample> 8 <stem>`,
-evidence in `packaging/evidence/decode/`): the chest X-ray sample (`--sample cxr`, base64 PNG, the device vision
+that evidence is not in this release): the chest X-ray sample (`--sample cxr`, base64 PNG, the device vision
 tower inside the backend) answered on `/predict` and on `/v1/chat/completions` with the same 8 tokens. `/predict`
 took 10.2 hours of simulator wall time for the tower, the prefill and 7 decode forwards. The text sample
 `--sample text_long` (`SKIP_CHAT=1`) generated 8 tokens in 1.4 simulator hours in `fast`, and in 2.5 simulator hours
@@ -86,6 +85,7 @@ Run every `tt-model` command from this directory (`source.tt_metal` and `extra_c
 the working directory) and point `--out` outside it.
 
 ```bash
+# needs tt-model-manager (the tt_kernel module and the tt-model command), which this repository does not install
 # offline validation (no Docker, no device): must print VALID
 python -c "from tt_kernel.container_manifest import load_container_manifest as L; m=L('tt-model.yaml', check_sources=True); p=m.resolve_profile(); print('VALID', m.name, m.kind, p.hardware, p.mesh_device)"
 

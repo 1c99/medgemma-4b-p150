@@ -187,7 +187,7 @@ Cite the MedGemma Technical Report as its authors give it: [arXiv:2507.05201](ht
   the pinned commit:
 
   ```bash
-  pip install -U "huggingface_hub[cli]"
+  # hf comes with the Quickstart install (activate that environment first)
   hf auth login          # your own Hugging Face token, from the account that accepted the terms
   hf download google/medgemma-4b-it --revision 290cda5eeccbee130f987c4ad74a59ae6f196408
   hf download google/medgemma-1.5-4b-it --revision 91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b   # optional
