@@ -35,18 +35,19 @@ Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.
 
 ## Quickstart
 
-**Install.**
+**Install.** On a p150a, first set up tt-metal `18b718f8` and its `python_env` ([PYTHON.md](PYTHON.md#on-a-p150a-tt-backend); it has `ttnn` and `torch`, and `uv` but no `pip`). Without a card, follow [PYTHON.md](PYTHON.md#on-any-machine-cpu_fp32-backend-no-card) instead: this package does not declare `torch`.
 
 ```bash
-git clone https://github.com/1c99/medgemma-4b-p150
-cd medgemma-4b-p150
-pip install -e ".[server]"
+export TT_METAL_HOME=$HOME/tt-metal TT_DISPATCH_CORE_TYPE=worker && source $TT_METAL_HOME/python_env/bin/activate
+git clone https://github.com/1c99/medgemma-4b-p150 && cd medgemma-4b-p150
+uv pip install -e ".[server]"
 hf auth login    # an account that accepted the google/medgemma-4b-it terms
 ```
 
 **Run.**
 
 ```python
+import os; os.environ.setdefault("TT_DISPATCH_CORE_TYPE", "worker")   # a p150a needs worker dispatch
 from tt_medgemma import MedGemma
 
 with MedGemma.from_pretrained(device_id=0) as model:     # backend="cpu_fp32" without a p150a

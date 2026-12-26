@@ -13,14 +13,59 @@ Research use only. Not a medical device, not for diagnosis, and not for any clin
 
 ## Install
 
-Install the package on top of an environment that already has `ttnn` (a tt-metal `python_env` at
-`18b718f8cc9c9f15ecec754e28489d1dc915dd81`, v0.81.0-rc1, or the tt-model container). From the root of the model
-repository (the directory that holds `pyproject.toml` and `code/`):
+This package does not declare `ttnn` or `torch`. On a p150a both come from tt-metal's `python_env`; without a card you
+install `torch` yourself. Follow one of the two blocks below from the top.
+
+### On a p150a (`tt` backend)
+
+You need Linux with the p150a's driver, firmware and hugepages already set up (`tt-smi` shows the card; see
+"Prerequisites" in [tt-metal's INSTALLING.md](https://github.com/tenstorrent/tt-metal/blob/18b718f8cc9c9f15ecec754e28489d1dc915dd81/INSTALLING.md)).
+The port was measured on Ubuntu 24.04.5.
+
+Once, build tt-metal at the pinned commit (tt-metal's own source install):
 
 ```bash
-pip install -e .                        # the Python API
-pip install -e ".[server,test]"         # + the HTTP server and the tests
+git clone https://github.com/tenstorrent/tt-metal.git ~/tt-metal
+cd ~/tt-metal
+git checkout 18b718f8cc9c9f15ecec754e28489d1dc915dd81     # v0.81.0-rc1
+git submodule update --init --recursive
+sudo ./install_dependencies.sh
+./build_metal.sh
+./create_venv.sh
+```
+
+In every new shell:
+
+```bash
+export TT_METAL_HOME=$HOME/tt-metal PYTHONPATH=$HOME/tt-metal
+export TT_DISPATCH_CORE_TYPE=worker     # a p150a does not open with the default, Ethernet dispatch
+source $TT_METAL_HOME/python_env/bin/activate
+```
+
+Then install this package into that environment. It has `uv` but no `pip`:
+
+```bash
+git clone https://github.com/1c99/medgemma-4b-p150 ~/medgemma-4b-p150
+cd ~/medgemma-4b-p150
+uv pip install -e ".[server]"           # ".[server,test]" adds the test tools
 hf auth login                           # an account that accepted the google/medgemma-4b-it terms
+python examples/quickstart.py           # the shipped sample on the p150a
+```
+
+### On any machine (`cpu_fp32` backend, no card)
+
+You need Python 3.10, 3.11 or 3.12 (the package needs `numpy<2`) and about 17 GB of free memory for the fp32 weights.
+Install `torch` first, at the version tt-metal `18b718f8` uses. `torchvision` gives the same image preprocessing as on
+the card; without it `transformers` falls back to its PIL image processor and the pixel values differ slightly.
+
+```bash
+git clone https://github.com/1c99/medgemma-4b-p150
+cd medgemma-4b-p150
+python3 -m venv .venv && . .venv/bin/activate          # Ubuntu: sudo apt-get install python3-venv first
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[server]"
+hf auth login                                          # an account that accepted the google/medgemma-4b-it terms
+python examples/quickstart.py --backend cpu_fp32
 ```
 
 The pip project is the repository's top-level `pyproject.toml`; it installs the package from `code/tt_medgemma`.
@@ -32,12 +77,14 @@ The pip project is the repository's top-level `pyproject.toml`; it installs the 
 | host tests (no device; device tests skip): `PYTHONPATH=code python -m pytest -q code/tt_medgemma/tests -m "not device"` | `server,test` |
 | device tests: `python -m pytest -q code/tt_medgemma/tests/test_pcc_device.py code/tt_medgemma/tests/test_e2e_device.py` | `server,test` |
 
-The `cpu_fp32` backend (the fp32 CPU reference) needs no `ttnn`; use it to try the API on any machine; its fp32
-weights take 17 GB of memory (4.3B parameters x 4 bytes).
+The `cpu_fp32` backend (the fp32 CPU reference) needs no `ttnn`; it does need `torch` (above). Its fp32 weights take
+17 GB of memory (4.3B parameters x 4 bytes).
 
 ## Quickstart
 
 ```python
+import os
+os.environ.setdefault("TT_DISPATCH_CORE_TYPE", "worker")   # a p150a does not open with the default Ethernet dispatch
 from tt_medgemma import MedGemma
 
 with MedGemma.from_pretrained(device_id=0) as model:     # weights -> HF cache, device open, warm-up
@@ -71,7 +118,8 @@ chat-template files), loads the processor of that snapshot, then builds the back
 
 - `tt`: applies the two tt-metal patches of this package in-process (`tt_medgemma.tt.overlay`: copies of the nine
   patched tt-metal files, each checked against the blob its patch was made from), opens the chip (mesh 1x1, ETH
-  dispatch by default; `TT_DISPATCH_CORE_TYPE=worker|auto` changes it), and builds tt-metal's Gemma 3 model arguments with the profile's precision from
+  dispatch by default, which does not open a p150a on the unpatched pinned tt-metal: set
+  `TT_DISPATCH_CORE_TYPE=worker`; `auto` also works), and builds tt-metal's Gemma 3 model arguments with the profile's precision from
   `tt_medgemma/tt/profiles.py`. The converted device weights are cached under
   `$TT_MEDGEMMA_DATA/tt_cache/<profile>-<weights fingerprint>` (default `~/.cache/tt_medgemma`; `$MEDGEMMA_TT_CACHE`
   moves it). The fingerprint covers config.json and the sha256 of each safetensors shard, so other weights never

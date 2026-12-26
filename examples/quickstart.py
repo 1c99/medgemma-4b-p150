@@ -2,12 +2,14 @@
 # SPDX-License-Identifier: Apache-2.0
 """Quickstart: the model card's Python snippet on the shipped sample.
 
-    pip install -e .                                  # once, from the repo root, in an environment that has ttnn
+    uv pip install -e .      # once, from the repo root, in tt-metal's python_env (PYTHON.md, "Install")
+    export TT_DISPATCH_CORE_TYPE=worker               # p150a: the default, Ethernet dispatch, does not open the card
     python examples/quickstart.py [--backend tt|cpu_fp32] [--profile fast|accurate] [--out-dir examples/output]
 
 Writes <out-dir>/quickstart.json (the same JSON as POST /predict, minus the server's timings). The default input is
 the shipped VQA-RAD sample code/tt_medgemma/samples/vqa_rad_test_0000.png (CC0-1.0), found relative to this file.
-`--backend cpu_fp32` runs the fp32 CPU reference of the same weights on any machine.
+`--backend cpu_fp32` runs the fp32 CPU reference of the same weights on any machine; it needs `torch`, which this
+package does not declare (PYTHON.md, "Install").
 """
 import argparse
 import json

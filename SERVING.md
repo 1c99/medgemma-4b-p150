@@ -26,9 +26,13 @@ Research use only. Not a medical device, not for diagnosis, and not for any clin
 The fp32 CPU reference of the same weights behind the same app. The package's own Mac smoke run used these commands on
 port 20301 instead of 20000.
 
+`torch` is not declared by this package, so install it first ([PYTHON.md](PYTHON.md#on-any-machine-cpu_fp32-backend-no-card)).
+
 ```bash
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[server,test]'
-hf auth login
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/bin/python -e '.[server,test]'
+.venv/bin/hf auth login
 MEDGEMMA_BACKEND=cpu_fp32 MEDGEMMA_PROFILE=fast PYTHONPATH=code \
   .venv/bin/python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_medgemma.server.app:app &
 S=$!; .venv/bin/python code/tt_medgemma/server/smoke_test.py --url http://127.0.0.1:20000 --wait 600 \
@@ -65,6 +69,10 @@ Token agreement with fp32 CPU greedy is what accuracy check v2 measures; its res
 Served on the p150a of the test PC; speed in [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The commands are the ttsim ones without the simulator variables and with the
 warm-up on (`MEDGEMMA_WARMUP=text`, the default); the device tests are
 `python -m pytest -q code/tt_medgemma/tests/test_pcc_device.py code/tt_medgemma/tests/test_e2e_device.py`.
+
+On a p150a, also `export TT_DISPATCH_CORE_TYPE=worker` (the default, Ethernet dispatch, does not open the card on the
+unpatched pinned tt-metal), run inside tt-metal's `python_env`, and install with `uv pip` (that environment has no
+`pip`). The setup commands are in [PYTHON.md](PYTHON.md#on-a-p150a-tt-backend).
 
 Boot: weights (snapshot download at the pinned commit), then the patch overlay, the device open and the weight
 conversion into the tt weight cache (`$TT_MEDGEMMA_DATA/tt_cache/<profile>-<weights fingerprint>`, default `~/.cache/tt_medgemma`; the fingerprint hashes
@@ -149,7 +157,7 @@ after a failed start, 500 for an inference failure (with its detail) or a non-fi
 | `MEDGEMMA_DECODE_TRACE` | `1` (default on hardware: decode replays a captured ttnn trace) or `0` (untraced decode, the same logits); off on ttsim. `/info` `device.decode_trace` reports it |
 | `TT_MESH_SHAPE` | must be `1x1` |
 | `TT_DEVICE_ID` | must be 0; choose the chip with `TT_METAL_VISIBLE_DEVICES` |
-| `TT_DISPATCH_CORE_TYPE` | `eth` (default), `worker` or `auto`. ETH fast dispatch has never run: every simulator run used `TT_METAL_SLOW_DISPATCH_MODE=1`. If the p150 does not open or misbehaves with `eth`, `worker` (stock Tensix-column dispatch, 11x10 grid) is the first fallback; `auto` picks `eth` only when the tt-metal tree has the Blackhole ETH-dispatch patch. `/info` `device.dispatch` and `device.grid` report what opened |
+| `TT_DISPATCH_CORE_TYPE` | `eth` (default), `worker` or `auto`. On a p150a with the unpatched pinned tt-metal, `eth` does not open the card: set `worker` (stock Tensix-column dispatch, 11x10 grid). Release v0.2.1 sets it in the packaged server's `serve.env`. `auto` picks `eth` only when the tt-metal tree has the Blackhole ETH-dispatch patch. `/info` `device.dispatch` and `device.grid` report what opened |
 | `TT_MEDGEMMA_DATA`, `MEDGEMMA_TT_CACHE` | data dir (patched-module overlay, tt weight cache) and the tt weight cache alone |
 
 ## 4. Caveats

@@ -6,6 +6,10 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Docs only: the README and `PYTHON.md` give install steps a clean machine can follow, on a p150a (inside tt-metal's `python_env`, with worker dispatch) and on a CPU (install `torch` yourself). `SERVING.md` and the Python examples set `TT_DISPATCH_CORE_TYPE=worker` for a p150a, which does not open with the default. No code line, number or result changed. `code/PYTHON.md` changed too, so `code_sha256` in `build_info.json` changed.
+
 ## [0.2.1] - 2026-12-25
 
 ### Changed
