@@ -39,3 +39,36 @@ Data
   The repository holds no patient data beyond these public, de-identified dataset images.
 
 Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_medgemma/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_medgemma/tt/patches/0001-gemma3-bidirectional-image-prefill-mask.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_e2e_model.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/prefill_mask.py (added by the patch): "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/attention.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/decoder.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/model.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."
+  patches/0001-gemma3-bidirectional-image-prefill-mask.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_e2e_model.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/prefill_mask.py (added by the patch): "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/attention.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/decoder.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/model.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."
+  packaging/upstream/gemma3-image-mask/0001-gemma3-bidirectional-image-prefill-mask.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_e2e_model.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/prefill_mask.py (added by the patch): "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/attention.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/decoder.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/model.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."
+  code/tt_medgemma/tt/patches/0002-gemma3-vision-layernorm-fp32-accumulation.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_image_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/gemma_vision_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/model_config.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/multimodal/llama_layernorm.py: "SPDX-FileCopyrightText: © 2023 Tenstorrent USA, Inc."
+  patches/0002-gemma3-vision-layernorm-fp32-accumulation.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_image_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/gemma_vision_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/model_config.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/multimodal/llama_layernorm.py: "SPDX-FileCopyrightText: © 2023 Tenstorrent USA, Inc."
+  packaging/upstream/gemma3-vision-layernorm/0002-gemma3-vision-layernorm-fp32-accumulation.patch: from tt-metal models/demos/multimodal/gemma3/tt/gemma_image_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/gemma_vision_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/model_config.py: "SPDX-FileCopyrightText: © 2024 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/multimodal/llama_layernorm.py: "SPDX-FileCopyrightText: © 2023 Tenstorrent USA, Inc."
+  code/tt_medgemma/tt/vision.py: from tt-metal models/demos/multimodal/gemma3/tt/siglip_vision_embedding.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/gemma_image_block.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."; tt-metal models/tt_transformers/tt/multimodal/llama_layernorm.py: "SPDX-FileCopyrightText: © 2023 Tenstorrent USA, Inc."; tt-metal models/demos/multimodal/gemma3/tt/multi_modal_projector.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."
+  code/tt_medgemma/host/prompts.py: from Google-Health/medgemma (a60a660) notebooks/evaluate_on_medqa.ipynb: "Copyright 2026 Google LLC"; Google-Health/medgemma (a60a660) notebooks/quick_start_with_hugging_face.ipynb: "Copyright 2025 Google LLC"
+  code/tt_medgemma/host/postprocess.py: from Google-Health/medgemma (a60a660) notebooks/evaluate_on_medqa.ipynb: "Copyright 2026 Google LLC"
+
+tt-metal's NOTICE (18b718f8):
+
+  Copyright 2026 Tenstorrent USA, Inc.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
