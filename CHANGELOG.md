@@ -8,8 +8,7 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 
 ### Changed
 
-- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section
-  4(d)).
+- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs only, after an install test that followed these pages: `SERVING.md` sends a `curl` request instead of running `smoke_test.py` (that needs reference files this release does not ship), uses `venv` and `pip` for the CPU steps and drops `setsid`; the host tests need the `eval` extra; the example output in `PYTHON.md` is what a p150a printed on 2026-12-26.
 - Docs only: the README and `PYTHON.md` give install steps a clean machine can follow, on a p150a (inside tt-metal's `python_env`, with worker dispatch) and on a CPU (install `torch` yourself). `SERVING.md` and the Python examples set `TT_DISPATCH_CORE_TYPE=worker` for a p150a, which does not open with the default. No code line, number or result changed. `code/PYTHON.md` changed too, so `code_sha256` in `build_info.json` changed.
 
