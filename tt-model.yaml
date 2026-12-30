@@ -134,7 +134,7 @@ card:
     Send the VQA-RAD sample image shipped in this repo with its question to `/predict` on the serving port (20000 by default):
 
     ```bash
-    curl -sLO https://huggingface.co/1c99/medgemma-4b-p150/resolve/main/code/tt_medgemma/samples/vqa_rad_test_0000.png
+    curl -sLO https://raw.githubusercontent.com/1c99/medgemma-4b-p150/v0.2.2/code/tt_medgemma/samples/vqa_rad_test_0000.png
     printf '{"system": "You are an expert radiologist.", "prompt": "is there evidence of an aortic aneurysm?\\nAnswer with a single word or short phrase.", "image": {"data": "%s"}, "max_new_tokens": 8}' \
       "$(base64 -w0 vqa_rad_test_0000.png)" > req.json
     curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json

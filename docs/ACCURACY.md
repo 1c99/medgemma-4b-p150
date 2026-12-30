@@ -217,9 +217,12 @@ The reference tensors themselves are not shipped; the manifest records the sha25
 
 ## Reproduce
 
-The run needs this port installed in the tt-metal Python environment and a p150a. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`. The references ran with torch `2.11.0+cpu`.
+The run needs this port installed in the tt-metal Python environment and a p150a. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`. The references ran with torch `2.11.0+cpu`. All
+three steps read the VQA-RAD and MedQA test splits, so fetch them first; both model checkpoints are needed.
 
 ```bash
+uv pip install -e ".[eval]"
+bash code/scripts/fetch_samples.sh     # the two test splits, into ${TT_MEDGEMMA_DATA:-~/.cache/tt_medgemma}; leave MEDGEMMA_SAMPLES unset
 export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2,STRICT ONEDNN_MAX_CPU_ISA=AVX2 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 python code/scripts/cleanroom_v2.py refs     # fp32 and bf16 CPU references and their manifest
 python code/scripts/cleanroom_v2.py device   # every profile on the p150a, then the scores

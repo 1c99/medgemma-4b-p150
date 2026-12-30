@@ -41,9 +41,10 @@ Per layer (MedGemma-4B, mean of 6 samples); "old" is `old_accurate_knobs/*.none.
 | 30 | 0.2802 / 0.0547 / 0.0549 | 0.0225 / 0.0038 / 0.0040 | 0.2005 / 0.0512 / 0.0467 |
 | 33 | 0.2772 / 0.0579 / 0.0612 | 0.0159 / 0.0038 / 0.0044 | 0.2070 / 0.0551 / 0.0500 |
 
-The old row's error entered in every layer (each layer alone 3-10x bf16 CPU's) and in prefill as much as in decode,
-so the decode SDPA was not the main source. The device vision features were within bf16 CPU's error on 5 of 6 VQA
-samples (`embed` records). Per op on the fp32 layer input (MedQA rows):
+The old row's error entered in every layer (each layer alone 1.9-11.8x bf16 CPU's, mean 6.1x) and in prefill as much
+as in decode, so the decode SDPA was not the main source. The device vision features' error was at most 1.22x bf16
+CPU's on 5 of 6 VQA samples and 1.6x on MedGemma-1.5 VQA-RAD row 3 (`embed` records, `dev_image` / `bf16_image`;
+wording corrected 2026-12-31 to match the records). Per op on the fp32 layer input (MedQA rows):
 
 | layer.op (fp32 layer input) | old accurate | old + MLP GELU fix (erf form) | old + bf16 activations | new accurate | bf16 CPU |
 |---|---|---|---|---|---|
@@ -101,7 +102,7 @@ MedGemma-1.5-4B, the same rows (`old_accurate_knobs/medgemma-1.5-4b-it_heldout-1
 | new accurate | 0.1155 / 0.0814 (1.42x) | 0.93 (1.06) | 0.0899 / 0.0715 (1.26x) | 0.0220 / 0.0082 | 0.00293 / 0.00161 | 10/11 / 11/11 | 0.58 / 0.20 |
 
 Every MedGemma-1.5 layer alone is at bf16 CPU's level, but the chained drift stays above it (1.42x at the last layer,
-KL 2.7x), most of it from VQA-RAD row 13 (last-row error 0.27 vs 0.09; its step-2 token still differs from fp32, as
+KL 2.7x), most of it from VQA-RAD row 13 (last-row error 0.29 vs 0.09; its step-2 token still differs from fp32, as
 it did with the old row). Not localized further here.
 
 ## Speed (traced decode, `bench/`)

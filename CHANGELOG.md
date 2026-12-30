@@ -6,8 +6,26 @@ All notable changes to medgemma-4b-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-31
+
+### Fixed
+
+- The `eval` extra pins `pyarrow<26`. Checked on 2026-12-31 in two clean venvs: `uv pip install --python <venv python> -e '.[eval]'`
+  without the pin got pyarrow 27.0.0 with numpy 1.26.4, and `import pyarrow` failed with `ImportError: pyarrow requires NumPy 2.0 or
+  newer, found 1.26.4`; with the pin it got pyarrow 25.0.1, and a parquet file was written and read back. The container
+  image does not install this extra.
+- `docs/ACCURACY.md`: the reproduce commands now fetch the two test splits first.
+- `SERVING.md`: it did not say that the simulator chest X-ray smoke test FAILED its first-token check.
+- The model card's quickstart downloaded its sample image from a Hugging Face repository that is not public. It now uses
+  the file of this tag on GitHub.
+- `packaging/evidence/p150/wavefive-r7-9700x/rootcause/README.md`: three statements did not match its `jsonl` records
+  (the per-layer error range, the vision feature errors, one last-row error: 0.29, not 0.27). No record or verdict
+  changed.
+
 ### Changed
 
+- `__version__` is 0.2.2, equal to the release tag. It is the only file under `code/` that this commit changes; the
+  entries below also changed `code/PYTHON.md`.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs only, after an install test that followed these pages: `SERVING.md` sends a `curl` request instead of running `smoke_test.py` (that needs reference files this release does not ship), uses `venv` and `pip` for the CPU steps and drops `setsid`; the host tests need the `eval` extra; the example output in `PYTHON.md` is what a p150a printed on 2026-12-26.
 - Docs only: the README and `PYTHON.md` give install steps a clean machine can follow, on a p150a (inside tt-metal's `python_env`, with worker dispatch) and on a CPU (install `torch` yourself). `SERVING.md` and the Python examples set `TT_DISPATCH_CORE_TYPE=worker` for a p150a, which does not open with the default. No code line, number or result changed. `code/PYTHON.md` changed too, so `code_sha256` in `build_info.json` changed.

@@ -31,7 +31,7 @@ dependencies = [
 [project.optional-dependencies]
 server = ["fastapi", "uvicorn", "pydantic>=2"]
 test = ["pytest", "httpx"]
-eval = ["pandas", "pyarrow", "datasets"]   # code/scripts/eval.py and fetch_samples.py (not in the image)
+eval = ["pandas", "pyarrow<26", "datasets"]   # code/scripts/eval.py and fetch_samples.py (not in the image)
 
 [project.urls]
 "Weights" = "https://huggingface.co/google/medgemma-4b-it"

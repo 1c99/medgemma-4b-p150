@@ -55,8 +55,10 @@ curl -s http://127.0.0.1:20000/predict -H 'Content-Type: application/json' -d @c
 ```
 
 Multi-token runs with KV decode (`fast`, port 20301, `packaging/sim_server_smoke.sh fast <sample> 8 <stem>`,
-that evidence is not in this release): the chest X-ray sample (`--sample cxr`, base64 PNG, the device vision
-tower inside the backend) answered on `/predict` and on `/v1/chat/completions` with the same 8 tokens. `/predict`
+that evidence is not in this release): on the chest X-ray sample (`--sample cxr`, base64 PNG, the device vision
+tower inside the backend) the smoke test FAILED its first-token check: the first token differed from the fp32 CPU
+reference's (the simulator answered "This is a standard anteroposterior", fp32 "Okay, based on the provided chest
+X"). `/predict` and `/v1/chat/completions` answered with the same 8 tokens. `/predict`
 took 10.2 hours of simulator wall time for the tower, the prefill and 7 decode forwards. The text sample
 `--sample text_long` (`SKIP_CHAT=1`) generated 8 tokens in 1.4 simulator hours in `fast`, and in 2.5 simulator hours
 in `accurate` (`packaging/sim_server_smoke.sh accurate text_long 8`), while two other simulator jobs shared the VM.
